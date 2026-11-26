@@ -10,6 +10,10 @@
 
 **강의실 열기:** GitHub에서 HTML 파일의 **Download raw file**로 내려받은 뒤 브라우저에서 열면 된다. 별도 서버나 배포는 필요 없다. 전 차시 대본, 화면 지시, 135개 O/X 문항·해설 및 공개 출처가 들어 있다.
 
+## 바로 촬영할 1주차
+
+[25분 촬영표 3편](docs/week01/recording-guide.md) · [학생 활동지와 채점표](docs/week01/student-worksheet.md) · [원문 대조 출처 대장](docs/week01/sources.md). 기존 HTML 대본과 함께 읽는다.
+
 ## 수업에서 남길 세 가지
 
 1. **제품 비교표:** 삼성디스플레이·LG디스플레이·BOE·Visionox 공개 사례를 밝기 숫자만이 아니라 적용처·측정 조건·양산 여부로 비교한다.

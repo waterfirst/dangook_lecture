@@ -14,6 +14,8 @@
 
 공식 프로그램은 발표 예정의 근거, 기업 보도자료는 공개 주장, 특허는 문헌의 공개 범위를 확인하는 근거다. 실제 양산 적용·현장 참관·수율·고객 관계를 추정하지 않는다. 측정 예시·시험 기준은 실습용 가정으로 표시한다.
 
+**1주차 촬영 키트:** [25분 촬영표 3편](week01/recording-guide.md), [학생 활동지와 채점표](week01/student-worksheet.md), [출처 대장](week01/sources.md).
+
 ## 1주차 · 같은 화면이라도 고객의 요구가 다르다
 
 ### 1차시 · SID 전시장에서는 무엇을 먼저 볼까?
@@ -34,7 +36,7 @@
 
 - **목표:** 제품군과 기술 층위를 분리하고, 데모에서 양산까지 추가로 필요한 근거를 말한다.
 - **25분:** 문제 3 / 공개 사례 5 / 근거 읽기 5 / 실습 5 / 정리 3 / O/X 4.
-- **화면·사례:** SID 2026 후보에 등장한 BOE UB Cell 5.0 RGBX Ultra와 Visionox Super ViP를 각각 LCD 계열 제품 접근과 OLED 기술 접근의 공개 사례로 배치한다. “화질·화소 구조·균일도·검사·수율” 다섯 칸에서 확인된 것과 자료 없음에 다른 색을 표시한다. [SID 2026 관람객상 및 후보](https://www.sid.org/Awards/Peoples-Choice-Awards), [BOE 2026 공개 발표](https://www.prnewswire.com/news-releases/boe-presents-cutting-edge-products-at-sid-display-week-2026-co-creating-an-ai-powered-future-of-display-302764044.html)
+- **화면·사례:** SID 2026 관람객상 수상 목록에 실린 BOE UB Cell 5.0 RGBX Ultra와 Visionox Super ViP를 각각 LCD 계열 제품 접근과 OLED 기술 접근의 공개 사례로 배치한다. “화질·화소 구조·균일도·검사·수율” 다섯 칸에서 확인된 것과 자료 없음에 다른 색을 표시한다. [SID 2026 관람객상 및 후보](https://www.sid.org/Awards/Peoples-Choice-Awards), [BOE 2026 공개 발표](https://www.prnewswire.com/news-releases/boe-presents-cutting-edge-products-at-sid-display-week-2026-co-creating-an-ai-powered-future-of-display-302764044.html)
 - **토론·산출물:** 전시품에서 색 표현이나 화소 패턴이 인상적이었다면, 장비 정밀도와 양산 변동성은 무엇으로 판별할까? 확인되지 않은 수율·고객명·상용 채택은 빈칸으로 표시한다.
 
 ## 2주차 · 제품 선택에서 특허로
