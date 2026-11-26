@@ -1,0 +1,5 @@
+status,angle_deg,intended_luminance_cd_m2,opposite_view_luminance_cd_m2,ratio_pct
+synthetic,-30,200,4,2
+synthetic,-20,190,5.7,3
+synthetic,-10,170,8.5,5
+synthetic,0,150,12,8

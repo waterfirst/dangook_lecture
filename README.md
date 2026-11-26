@@ -12,7 +12,7 @@
 
 ## 바로 촬영할 1주차
 
-[25분 촬영표 3편](docs/week01/recording-guide.md) · [학생 활동지와 채점표](docs/week01/student-worksheet.md) · [원문 대조 출처 대장](docs/week01/sources.md). 기존 HTML 대본과 함께 읽는다. 1차시 촬영 슬라이드: [편집용 PowerPoint](slides/week01-lesson01.pptx) · [PDF 미리보기](slides/week01-lesson01.pdf).
+[25분 촬영표 3편](docs/week01/recording-guide.md) · [학생 활동지와 채점표](docs/week01/student-worksheet.md) · [원문 대조 출처 대장](docs/week01/sources.md). 기존 HTML 대본과 함께 읽는다. 1차시 [낭독용 대본](docs/week01/lesson01-teleprompter.md) · [그래프 가상 데이터 CSV](docs/week01/lesson01-figures-data.csv) · [촬영 품질 기준과 남은 범위](docs/recording-quality-checklist.md). 촬영 슬라이드: [편집용 PowerPoint](slides/week01-lesson01.pptx) · [PDF 미리보기](slides/week01-lesson01.pdf).
 
 ## 수업에서 남길 세 가지
 

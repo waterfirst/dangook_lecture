@@ -52,8 +52,28 @@ const source=(g,title,url)=>tx(g,title,.76,6.64,11.8,.24,{fontSize:10,color:c.te
  card(g,4.80,2.69,3.72,'기업 공개자료','설명한 원리와 제품 콘셉트',c.pale);
  card(g,8.80,2.69,3.72,'별도 측정','조건이 기록된 재현 데이터',c.cream);
  tx(g,'발표·시연 기록만으로 모든 좌석에서 잘 보인다고 말하지 않는다.',.84,5.32,11.72,.70,{fontSize:22,bold:true});
- source(g,'출처: SID Display Week 2026 공식 심포지엄 프로그램','https://www.displayweek.org/wp-content/uploads/2026/02/2026-Symposium-Program.pdf');
+ source(g,'출처: SID Display Week 2026 공식 프로그램 · 세션 54.1','https://www.displayweek.org/wp-content/uploads/2026/02/2026-Symposium-Program.pdf');
  g.addNotes('기업의 공개 주장을 원문 요약으로 옮기되, 무조건 맞다고 하거나 반대로 가치 없다고 하지 않는다. 차량에서 필요한 측정 조건을 학생에게 연결한다.');
+}
+{
+ const g=slide('방향 분리의 절충: 넓은 시야와 낮은 누설','관측 위치를 바꾸면서 서로 다른 두 축을 함께 본다.','08:00–13:00');
+ const q=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 310"><rect width="660" height="310" rx="22" fill="#DCF2EB"/><path d="M65 80 380 22 332 163Z" fill="#17AA94" opacity=".38"/><path d="M65 169 588 165 550 284Z" fill="#E2A15D" opacity=".38"/><path d="M150 103 330 79M150 160 532 223" stroke="#15333D" stroke-width="5" stroke-dasharray="8 7"/><rect x="47" y="43" width="23" height="166" rx="8" fill="#102B34"/><circle cx="383" cy="67" r="25" fill="#007B6E"/><circle cx="435" cy="111" r="25" fill="#F9EBD9" stroke="#955418" stroke-width="5"/><circle cx="564" cy="218" r="25" fill="#955418"/></svg>`;
+ g.addImage({data:'image/svg+xml;base64,'+Buffer.from(q).toString('base64'),x:.77,y:2.40,w:5.95,h:2.80});
+ tx(g,'자체 개념도: 기준 시점 ● / 이동 시점 ○',.88,5.28,5.7,.29,{fontSize:13,color:c.muted});
+ tx(g,'가상 시야각 스윕 · 누설/의도 (%)',7.02,2.36,5.34,.38,{fontSize:16,bold:true});
+ const xl=7.46, yt=3.02, ww=4.59, hh=2.02;
+ const xx=a=>xl+(a-(-30))/30*ww, yy=v=>yt+hh-v/10*hh;
+ [0,5,10].forEach(v=>{rule(g,xl,yy(v),xl+ww,yy(v));tx(g,String(v),7.03,yy(v)-.13,.32,.25,{fontSize:10,color:c.muted,align:'right'});});
+ const arr=[[-30,2],[-20,3],[-10,5],[0,8]];
+ arr.forEach(([a,v],i)=>{if(i){const [aa,vv]=arr[i-1]; // Draw upward lines with flipV rather than negative dimensions.
+ g.addShape(S.line,{x:xx(aa),y:yy(v),w:xx(a)-xx(aa),h:yy(vv)-yy(v),flipV:true,line:{color:c.teal,width:2.6}});}
+ g.addShape(S.ellipse,{x:xx(a)-.054,y:yy(v)-.054,w:.108,h:.108,line:{color:c.teal,transparency:100},fill:{color:c.teal}});
+ tx(g,String(a)+'°',xx(a)-.25,5.09,.50,.28,{fontSize:11,color:c.muted,align:'center'});
+ });
+ tx(g,'각도는 패널 법선 기준의 가상 좌표',7.18,5.48,5.12,.25,{fontSize:10,color:c.muted});
+ tx(g,'방향 제한을 강화했을 때: 반대 영상은 덜 보이지만 필요한 영상도 어두워질 수 있다.',.84,5.97,11.85,.48,{fontSize:18,bold:true});
+ source(g,'관련 읽을거리: Blankenbach(2026), 전환형 프라이버시 측정 (다른 기술 사례)','https://doi.org/10.1002/jsid.70091');
+ g.addNotes('자체 개념도와 시야각 추세는 실습용이다. 마지막 두 좌석 사례는 그래프의 -30도와 0도에 대응하는 가상 조건으로 본다. 개별 점은 법규나 시제품 실측이 아니다.');
 }
 {
  const g=slide('1분 30초 실습: 위치별 누설을 계산한다','가상 값이며 배경 보정 후 값이다. 두 패턴은 따로 켰다.','13:00–18:00');
@@ -73,6 +93,13 @@ const source=(g,title,url)=>tx(g,title,.76,6.64,11.8,.24,{fontSize:10,color:c.te
  });
  tx(g,'다음 시험: 주변광·측정 기하를 통제하고 좌석 시점만 바꾼다.',1.12,5.22,11.2,.72,{fontSize:22,bold:true});
  g.addNotes('의도 영상값도 함께 낮아졌으므로 누설 절대값과 상대비율을 같이 본다. 예시에서는 둘 다 바뀌었다. 안전·승인은 별도의 기준과 시험이 필요하다.');
+}
+{
+ const g=slide('오답의 원인: 무엇이 몇 배인가','상대 비율만 적으면 원래 휘도가 어떻게 바뀌었는지 잃는다.','18:00–21:00');
+ card(g,.89,2.61,5.55,'절대 누설은 3배','4 → 12 cd/m². 반대 영상만 놓고 본 값.',c.pale);
+ card(g,6.89,2.61,5.55,'상대 비율은 4배','2% → 8%. 의도 영상도 200 → 150으로 어두워졌다.',c.cream);
+ tx(g,'오답: “8%니까 불합격” → 수업에는 실제 허용 기준과 지각 검증이 없다.',.94,5.23,11.6,.80,{fontSize:21,bold:true});
+ g.addNotes('두 값 모두 관측으로 보이지만 가상값이다. 단위와 분모를 병기한다. 과제 평가에선 “절대 누설, 상대 누설, 아직 필요한 승인 근거”가 모두 있는지 확인한다.');
 }
 {
  const g=slide('내가 써야 할 결론은 두 줄이다','화면을 멈추고 O/X를 푼 다음, 활동지를 제출한다.','21:00–25:00');

@@ -1,6 +1,6 @@
 # 1주차 촬영 실행안 | 공개 근거를 시험으로 바꾸기
 
-25분 × 3편. [기존 1–3차시 대본과 O/X](../../lecture/dankook_display_vod_27_lessons.html#lesson-1)는 유지하며, 이 파일을 화면 제작·촬영·검수에 사용한다. 멈춰 생각하거나 실습하는 구간을 포함한다. 화면 자료는 자체 도형·표·그래프를 원칙으로 하고 원문 사진·논문 그림을 복제하지 않는다. [학생 활동지](student-worksheet.md)와 [출처 대장](sources.md)을 함께 쓴다.
+25분 × 3편. 1차시는 [낭독용 촬영 정본](lesson01-teleprompter.md)과 [8장 촬영 PPT](../../slides/week01-lesson01.pptx)를 우선 사용한다. [기존 1–3차시 대본과 O/X](../../lecture/dankook_display_vod_27_lessons.html#lesson-1)는 유지하며, 이 파일을 화면 제작·촬영·검수에 사용한다. 멈춰 생각하거나 실습하는 구간을 포함한다. 화면 자료는 자체 도형·표·그래프를 원칙으로 하고 원문 사진·논문 그림을 복제하지 않는다. [학생 활동지](student-worksheet.md)와 [출처 대장](sources.md)을 함께 쓴다.
 
 ## 1차시 | 듀얼뷰 LCD: 자리가 바뀌면 무슨 일이 생기나
 
