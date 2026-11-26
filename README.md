@@ -6,7 +6,7 @@
 | --- | --- | --- |
 | 제안용 핵심 과정 | 3주 9차시, 차시당 25분. 전시·산업지도 1.5주, 특허 1주, 직무·취업 0.5주 | [9차시 강의계획](docs/3week-9lessons.md) |
 | 확장 과정 | 9주 27차시, 11시간 15분. 25분은 실습·정지 질문·퀴즈를 포함 | [27차시 강의 지도](docs/9week-27lessons.md) · [상세 HTML 강의실](lecture/dankook_display_vod_27_lessons.html) |
-| 보강 실습 | 2013년 OLED TV의 면적·밝기, 실제 채용 통계·공고 읽기 | [OLED 실습](docs/2013-oled-apl-exercise.md) · [채용 근거 실습](docs/hiring-evidence.md) |
+| 보강 실습 | 2013년 OLED TV의 면적·밝기, 실제 채용 통계·공고 읽기 | [OLED 실습](docs/2013-oled-apl-exercise.md) · [채용 근거 실습](docs/hiring-evidence.md) · [구동회로 마진 실습](docs/oled-gip-margin-exercise.md) |
 
 **강의실 열기:** GitHub에서 HTML 파일의 **Download raw file**로 내려받은 뒤 브라우저에서 열면 된다. 별도 서버나 배포는 필요 없다. 전 차시 대본, 화면 지시, 135개 O/X 문항·해설 및 공개 출처가 들어 있다.
 
