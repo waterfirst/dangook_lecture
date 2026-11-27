@@ -1,0 +1,13 @@
+status,candidate,white_window_area_pct,elapsed_s,center_white_cd_m2
+synthetic,A,5,10,1800
+synthetic,A,10,10,1500
+synthetic,A,25,10,950
+synthetic,A,50,10,650
+synthetic,A,100,10,380
+synthetic,A,100,60,300
+synthetic,B,5,10,1050
+synthetic,B,10,10,980
+synthetic,B,25,10,800
+synthetic,B,50,10,670
+synthetic,B,100,10,520
+synthetic,B,100,60,450

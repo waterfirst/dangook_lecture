@@ -14,6 +14,9 @@
 
 [25분 촬영표 3편](docs/week01/recording-guide.md) · [학생 활동지와 채점표](docs/week01/student-worksheet.md) · [원문 대조 출처 대장](docs/week01/sources.md). 기존 HTML 대본과 함께 읽는다. 1차시 [낭독용 대본](docs/week01/lesson01-teleprompter.md) · [그래프 가상 데이터 CSV](docs/week01/lesson01-figures-data.csv) · [촬영 품질 기준과 남은 범위](docs/recording-quality-checklist.md). 촬영 슬라이드: [편집용 PowerPoint](slides/week01-lesson01.pptx) · [PDF 미리보기](slides/week01-lesson01.pdf).
 
+
+**2차시: 3,000 nit와 1,200 nit는 같은 비교인가?** [낭독 대본](docs/week01/lesson02-teleprompter.md) · [학생 활동지·채점표](docs/week01/lesson02-worksheet.md) · [가상 데이터 CSV](docs/week01/lesson02-figures-data.csv) · [편집용 PowerPoint](slides/week01-lesson02.pptx) · [PDF 미리보기](slides/week01-lesson02.pdf). 25분 구성, 낭독 리허설 전.
+
 ## 수업에서 남길 세 가지
 
 1. **제품 비교표:** 삼성디스플레이·LG디스플레이·BOE·Visionox 공개 사례를 밝기 숫자만이 아니라 적용처·측정 조건·양산 여부로 비교한다.
