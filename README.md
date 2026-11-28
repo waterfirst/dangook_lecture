@@ -17,6 +17,8 @@
 
 **2차시: 3,000 nit와 1,200 nit는 같은 비교인가?** [낭독 대본](docs/week01/lesson02-teleprompter.md) · [학생 활동지·채점표](docs/week01/lesson02-worksheet.md) · [가상 데이터 CSV](docs/week01/lesson02-figures-data.csv) · [편집용 PowerPoint](slides/week01-lesson02.pptx) · [PDF 미리보기](slides/week01-lesson02.pdf). 25분 구성, 낭독 리허설 전.
 
+**3차시: 색역 130%와 양산 발표를 어떻게 읽을까?** [낭독 대본](docs/week01/lesson03-teleprompter.md) · [활동지·채점표](docs/week01/lesson03-worksheet.md) · [그래프·가상 계산 CSV](docs/week01/lesson03-figures-data.csv) · [편집용 PowerPoint](slides/week01-lesson03.pptx) · [PDF 미리보기](slides/week01-lesson03.pdf). 25분 구성, 낭독 리허설 전.
+
 ## 수업에서 남길 세 가지
 
 1. **제품 비교표:** 삼성디스플레이·LG디스플레이·BOE·Visionox 공개 사례를 밝기 숫자만이 아니라 적용처·측정 조건·양산 여부로 비교한다.

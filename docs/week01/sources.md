@@ -14,3 +14,14 @@
 [Blankenbach, JSID 2026](https://doi.org/10.1002/jsid.70091)은 전환형 프라이버시라는 다른 기술의 읽을거리. 관측각과 주변광을 기록하는 평가 발상만 참고하고 수치나 합격 기준은 가져오지 않는다. [1차시 각도 스윕 CSV](lesson01-figures-data.csv)의 전 행은 가상이다.
 
 [2차시 원자료 CSV](lesson02-figures-data.csv)는 전 행 가상이다. Kelley의 측정값을 옮기지 않았으며 어느 후보도 특정 제품을 대표하지 않는다. 공개 휘도 수치와 가상 합격 기준도 서로 별개다.
+
+## 3차시 추가 근거 | 2026-11-28 대조
+
+| 원문 | 지지하는 판단 | 한계 |
+| --- | --- | --- |
+| [BOE America 2026-05-08, Display Innovation](https://boe-us.com/news/boe-at-sid-2026-advances-in-display-color-speed-and-comfort/) | 85인치 UB Cell 5.0 RGBX Ultra와 RGBC 구조, BT.2020 대비 130%를 발표했다. | 발표문에는 좌표계와 지표의 산식이 없다. |
+| [Nakano 외, SID 2025 P-96, 표 1](https://sid.org/Portals/sid/Files/SID-Digest/docs/P-96.pdf#page=2) | 별도 PC용 OLED, 암실, Adobe RGB 기준, 정면과 45°의 면적비 및 포함률을 비교했다. | BOE 시료나 BT.2020 검증이 아니다. |
+| [Visionox 2026-04-15, 허페이 라인 발표](https://www.visionox.com/en/contents/190/666.html) · [4월 9일 중국어 회사 발표](https://www.visionox.com/cn/contents/13/1235.html) | 회사가 G6 ViP의 Honor 웨어러블 소자 공급을 보고했다. | 해당 고객 제품 범위를 넘어 G8.6 수율을 말할 수 없다. |
+| [Visionox 2026-11-05 투자자 문답, 문항 5](https://static.cninfo.com.cn/finalpage/2026-11-06/1225660850.PDF) | 질의 시점에 G8.6 장비 반입이 진행 중이라고 답했다. | 최신 생산 실적이나 확정 수율로 읽지 않는다. |
+
+[3차시 CSV](lesson03-figures-data.csv)의 angle 행 두 개만 P-96 표 1의 지표를 옮겼다. 도형과 패널·기판 수율은 수업용 가상 데이터다.

@@ -1,0 +1,6 @@
+case,record,angle_deg,reference_area_cells,candidate_area_cells,intersection_area_cells,area_ratio_pct,reference_coverage_pct,pass_count,total_count,pass_rate_pct,provenance
+gamut_geometry,rectangles,,100,130,90,130,90,,,,synthetic
+angle,OLED_sample,0,,,,112,96,,,,SID_2025_P96_Table_1_Adobe_RGB
+angle,OLED_sample,45,,,,111,100,,,,SID_2025_P96_Table_1_Adobe_RGB
+yield,panel,,,,,,,92,100,92,synthetic
+yield,all_panels_pass_per_substrate,,,,,,,14,20,70,synthetic
