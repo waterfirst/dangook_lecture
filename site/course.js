@@ -20,6 +20,7 @@
     $('skip-extra').hidden=!$('include-extra').checked||adjacent(1)===adjacent(1,false);
   }
   function body(s){
+    if(s.scene||s.chart)return window.renderVisualEvidence(s,originalBody(s));
     if(s.kind==='worked'||s.kind==='extension')return `<p class="lead">${esc(s.problem)}</p><details class="case-answer"><summary>풀이와 판단 근거</summary><p>${esc(s.answer)}</p><p>${esc(s.extension)}</p></details>`;
     if(s.angleLab)return '<view-angle-lab></view-angle-lab>';
     if(s.illustration){
@@ -32,7 +33,7 @@
   function originalBody(s){
     if(s.kind==='visual')return window.renderTeachingVisual(s);
     if(s.kind==='video')return window.renderLectureVideo(s);
-    if(s.kind==='photo')return `<div class="panel-photos ${s.images.length===1?'single':''}">${s.images.map(p=>`<figure class="${/\/(?:patent-|paper-|abstract-|vip-sid25-fig|fmm-three-routes|ai-hud-85-4)/.test(p.src)?'reference-figure':'lecture-photo'}"><a href="${esc(p.src)}" target="_blank" rel="noopener" title="원본 사진 크게 보기"><img src="${esc(p.src)}" alt="${esc(p.year+' · '+p.title)}"></a><figcaption><b>${esc(p.year+' · '+p.title)}</b><span>${esc(p.caption)}</span><a href="${esc(p.source)}" target="_blank" rel="noopener noreferrer">자료: ${esc(p.credit)} · 원문 ↗</a></figcaption></figure>`).join('')}</div>`;
+    if(s.kind==='photo')return window.renderLecturePhotos(s.images);
     if(s.kind==='cover')return window.renderSIDOpening(lessons[lessonIndex]);
     if(s.kind==='question')return `<p class="lead">${esc(s.lead)}</p><p class="question-box">${esc(s.hint)}</p>`;
     if(s.kind==='columns')return `<div class="columns">${s.columns.map(c=>`<section class="column"><h3>${esc(c[0])}</h3><p>${esc(c[1])}</p><p class="muted">${esc(c[2])}</p></section>`).join('')}</div>`;
@@ -62,7 +63,7 @@
   $('menu').onclick=()=>{location.hash='';};$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);const jump=()=>{const n=Number($('slide-number').value);if(Number.isFinite(n))go(lessonIndex,n-1);};$('jump').onclick=jump;$('slide-number').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();jump();}};$('sources').onclick=openSources;$('close-sources').onclick=()=>$('source-dialog').close();$('presenter').onclick=openPresenter;$('inline-notes').onclick=()=>{const l=lessons[lessonIndex],s=current();$('dialog-title').textContent='이 화면의 강사용 대본';$('source-list').innerHTML=(s.notes||l.scripts[s.part].paragraphs).map(t=>`<p>${esc(t)}</p>`).join('');$('source-dialog').showModal();};
   $('fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch{notify('이 환경에서는 브라우저의 전체 화면 기능을 사용해 주세요.');}};
   function blank(){if($('presentation').hidden)return;$('blackout').hidden=!$('blackout').hidden;}$('unblank').onclick=blank;
-  document.addEventListener('keydown',e=>{if($('presentation').hidden||$('source-dialog').open)return;if(e.target.closest('input,textarea,select,button,a'))return;let handled=true;switch(e.key){case'ArrowRight':case'PageDown':case' ':move(1);break;case'ArrowLeft':case'PageUp':move(-1);break;case's':case'S':skip();break;case'Home':go(lessonIndex,0);break;case'End':go(lessonIndex,lessons[lessonIndex].slides.length-1);break;case'a':case'A':showAnswer();break;case'n':case'N':openPresenter();break;case'b':case'B':blank();break;case'f':case'F':$('fullscreen').click();break;default:handled=false;}if(handled)e.preventDefault();});
+  document.addEventListener('keydown',e=>{if($('presentation').hidden||$('source-dialog').open)return;if(e.target.closest('input,textarea,select,button,a,summary'))return;let handled=true;switch(e.key){case'ArrowRight':case'PageDown':case' ':move(1);break;case'ArrowLeft':case'PageUp':move(-1);break;case's':case'S':skip();break;case'Home':go(lessonIndex,0);break;case'End':go(lessonIndex,lessons[lessonIndex].slides.length-1);break;case'a':case'A':showAnswer();break;case'n':case'N':openPresenter();break;case'b':case'B':blank();break;case'f':case'F':$('fullscreen').click();break;default:handled=false;}if(handled)e.preventDefault();});
   window.addEventListener('message',e=>{if(e.source!==presenterWindow)return;if(e.data?.type==='presenter-ready')syncPresenter();if(e.data?.type==='lecture-command'){if(e.data.command==='next')move(1);if(e.data.command==='prev')move(-1);if(e.data.command==='skip')skip();if(e.data.command==='answer')showAnswer();}});
   $('skip-extra').onclick=skip;
   $('include-extra').onchange=()=>{updateRoute();syncPresenter();$('include-extra').blur();};

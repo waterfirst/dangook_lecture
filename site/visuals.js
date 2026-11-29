@@ -1,5 +1,33 @@
 'use strict';
 (()=>{const e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+window.renderLecturePhotos = images => {
+  const figures = images.map(p => {
+    const sentences = p.caption.split(/(?<=[.!?])\s+/);
+    const intro = sentences.find(line => line.length > 20) || sentences[0];
+    const detail = sentences.filter(line => line !== intro).join(' ');
+    return `<figure><a href="${e(p.src)}" target="_blank" rel="noopener"><img src="${e(p.src)}" alt="${e(p.title)}"></a><figcaption><strong>${e(intro)}</strong>${detail ? `<details><summary>그림 해설</summary><p>${e(p.caption)}</p></details>` : ''}<small>${e(p.year)} · <a href="${e(p.source)}" target="_blank" rel="noopener">${e(p.credit)}</a></small></figcaption></figure>`;
+  });
+  return `<div class="evidence-photos ${images.length > 1 ? 'paired' : ''}">${figures.join('')}</div>`;
+};
+
+window.renderVisualEvidence = (s, full) => {
+  let visual, caption;
+  if (s.scene) {
+    const p = s.scene;
+    caption = p.caption;
+    visual = `<a href="${e(p.src)}" target="_blank" rel="noopener"><img src="${e(p.src)}" alt="${e(caption)}"></a><small><a href="${e(p.source)}" target="_blank" rel="noopener">${e(p.credit)}</a></small>`;
+  } else {
+    caption = s.chart.caption;
+    if (s.chart.kind === 'refresh') {
+      const bands = [120, 1].map(hz => `<div><b>${hz} Hz</b><div class="refresh-band" aria-label="1초에 ${hz}번 기록">${'<i></i>'.repeat(hz)}</div></div>`).join('');
+      visual = `<div class="refresh-diagram">${bands}<small>같은 1초 · 세로선 하나가 데이터 기록 한 번</small></div>`;
+    } else {
+      visual = '<div class="candidate-chart"><div>약 160만 분자 <b>탐색 공간</b></div><div>40만 개 이상 <b>양자화학 계산</b></div><div>선별 후보 <b>합성·소자 시험</b></div></div><small>Gómez-Bombarelli 외 · 논문의 선별 순서를 재구성한 개념도</small>';
+    }
+  }
+  return `<div class="evidence-scene"><figure>${visual}<figcaption>${e(caption)}</figcaption></figure><details><summary>실험 조건과 자세한 설명</summary>${full}</details></div>`;
+};
+
 window.renderSIDOpening = lesson => {
   const {photo, observation, topics} = lesson.opening;
   const links = topics.map(topic => `<li><a href="#lesson-${lesson.number}/slide-${topic.slide}">${e(topic.title)}</a></li>`).join('');
