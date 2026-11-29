@@ -1,0 +1,31 @@
+{
+  "reviewed_on": "2026-11-29",
+  "assets": [
+    {
+      "id": "F1",
+      "file": "lecture/assets/sid/2026-la-evening.jpg",
+      "source_repository": "waterfirst/sid-display-week-2026",
+      "source_commit": "120b88cc6ddc5805cd1a4a665e35d4a85cae92ac",
+      "source_path": "img/day0_lalive_evening.jpg",
+      "source_url": "https://github.com/waterfirst/sid-display-week-2026/blob/120b88cc6ddc5805cd1a4a665e35d4a85cae92ac/img/day0_lalive_evening.jpg",
+      "sha256": "9d211eecba0c5938104a6d6631745cc221b41564884fdb2aa9acacea97340aa3",
+      "caption": "2026년 LA 출장 기록에 수록된 LA LIVE 저녁 거리와 대형 옥외 화면. SID 부스 사진이 아니다. 화면의 제조사·발광 구조·휘도는 이 사진으로 확인할 수 없다.",
+      "prompt": "이 화면의 야외 가독성을 검사하려면 주변광·관측 거리·표시 내용 중 무엇을 고정할까?",
+      "provenance": "저장소 수록 사진; 사용자 요청과 index.html 출장 기록으로 2026 맥락 확인. EXIF 촬영일·촬영자 및 카메라 원본은 확인하지 못함.",
+      "review": "전체 해상도 육안 검토: 식별 가능한 얼굴·명찰·개인 연락처·예약 정보 없음. 사진은 변경 없이 복사. 사용자 요청에 따른 해당 강의 재사용이며 공개 라이선스 부여를 뜻하지 않음."
+    },
+    {
+      "id": "F2",
+      "file": "lecture/assets/sid/2026-la-transit.jpg",
+      "source_repository": "waterfirst/sid-display-week-2026",
+      "source_commit": "120b88cc6ddc5805cd1a4a665e35d4a85cae92ac",
+      "source_path": "img/day0_metro_station.jpg",
+      "source_url": "https://github.com/waterfirst/sid-display-week-2026/blob/120b88cc6ddc5805cd1a4a665e35d4a85cae92ac/img/day0_metro_station.jpg",
+      "sha256": "eebe994368250736fc31ab9d084177e4a685a5776b72b5dd65504fd33d1b818f",
+      "caption": "2026년 LA 출장 기록에 수록된 Metro 승강장 안내 화면과 열차 행선 표시. SID 전시품이 아니다. 패널 제조사·해상도·TFT 종류는 미확인이다.",
+      "prompt": "움직이는 승객이 읽어야 하는 정보라면 밝기 외에 글자 크기·거리·갱신 지연을 어떻게 시험할까?",
+      "provenance": "저장소 수록 사진; 사용자 요청과 index.html 출장 기록으로 2026 맥락 확인. EXIF 촬영일·촬영자 및 카메라 원본은 확인하지 못함.",
+      "review": "전체 해상도 육안 검토: 식별 가능한 얼굴·명찰·개인 연락처·예약 정보 없음. 사진은 변경 없이 복사. 사용자 요청에 따른 해당 강의 재사용이며 공개 라이선스 부여를 뜻하지 않음."
+    }
+  ]
+}

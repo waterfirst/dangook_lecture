@@ -10,6 +10,12 @@
 
 **강의실 열기:** GitHub에서 HTML 파일의 **Download raw file**로 내려받은 뒤 브라우저에서 열면 된다. 별도 서버나 배포는 필요 없다. 전 차시 대본, 화면 지시, 135개 O/X 문항·해설 및 공개 출처가 들어 있다.
 
+## SID 2025·2026 현장 자료
+
+**주요 전시품 중심:** [전시 9개·학회 발표 7개 수업 화면](lecture/sid-exhibits-research.html) · [발표 해설과 출처](docs/sid-exhibits-research.md). 기존 9차시에서도 해당 사례로 바로 이동한다. 공식 전시품 설명과 사용자 촬영 사진을 구분했다.
+
+[연도 비교·사진·9차시 질문·출처 대장](docs/sid-2025-2026.md)을 추가했다. 2025 현장 사진 원본은 확보하지 못했고, 2026 저장소 수록 사진 2장과 두 해의 공개 프로그램·초록을 구분해 사용한다. 사진이 포함된 HTML은 **저장소 전체를 내려받아** `lecture/dankook_display_vod_27_lessons.html`을 열어야 한다. HTML만 내려받으면 사진이 표시되지 않는다. 기존 슬라이드 파일은 변경하지 않았다.
+
 ## 바로 촬영할 1주차
 
 [25분 촬영표 3편](docs/week01/recording-guide.md) · [학생 활동지와 채점표](docs/week01/student-worksheet.md) · [원문 대조 출처 대장](docs/week01/sources.md). 기존 HTML 대본과 함께 읽는다. 1차시 [낭독용 대본](docs/week01/lesson01-teleprompter.md) · [그래프 가상 데이터 CSV](docs/week01/lesson01-figures-data.csv) · [촬영 품질 기준과 남은 범위](docs/recording-quality-checklist.md). 촬영 슬라이드: [편집용 PowerPoint](slides/week01-lesson01.pptx) · [PDF 미리보기](slides/week01-lesson01.pdf).

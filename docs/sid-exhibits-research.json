@@ -1,0 +1,327 @@
+{
+  "reviewed_on": "2026-11-29",
+  "selection": "주요는 공식 순위가 아니라 9차시 학습목표에 맞춘 교육용 선별이다.",
+  "sources": {
+    "SD25": {
+      "title": "삼성디스플레이 SID 2025 전시 발표",
+      "url": "https://news.samsungdisplay.com/34337"
+    },
+    "SD26": {
+      "title": "삼성디스플레이 SID 2026 전시 발표",
+      "url": "https://global.samsungdisplay.com/31450"
+    },
+    "LG25": {
+      "title": "LG디스플레이 SID 2025 전시 발표",
+      "url": "https://www.lgdisplay.com/eng/company/media-center/latest-news?contentId=5436"
+    },
+    "LG26": {
+      "title": "LG디스플레이 SID 2026 전시 발표",
+      "url": "https://www.lgdisplay.com/eng/company/media-center/latest-news?contentId=5536"
+    },
+    "V25": {
+      "title": "Visionox SID 2025 전시 발표",
+      "url": "https://www.visionox.com/en/contents/191/641.html"
+    },
+    "V26": {
+      "title": "Visionox SID 2026 전시 발표",
+      "url": "https://www.visionox.com/en/contents/191/672.html"
+    },
+    "BO26": {
+      "title": "BOE RGBX 기술 설명 · SID 2026 최초 공개 명시",
+      "url": "https://www.boe.com/company/dynamic-c8bb22dc91e74a03abc9f9febbd19091"
+    },
+    "AW26": {
+      "title": "SID 2026 관람객상 전시품 목록",
+      "url": "https://www.sid.org/Awards/Peoples-Choice-Awards"
+    },
+    "P25": {
+      "title": "2025 공식 프로그램 · 저장소 수록본",
+      "url": "https://github.com/waterfirst/2025_SID/blob/187d7e61765ba91f1731a37c84f66ef567586516/2025-Symposium-Advance-Program.pdf"
+    },
+    "P26": {
+      "title": "2026 공식 심포지엄 프로그램",
+      "url": "https://www.displayweek.org/wp-content/uploads/2026/02/2026-Symposium-Program.pdf"
+    },
+    "B25": {
+      "title": "2025 69-3 · 출판사 공개 초록",
+      "url": "https://sid.onlinelibrary.wiley.com/doi/abs/10.1002/sdtp.18325"
+    },
+    "T613": {
+      "title": "2026 61-3 · 저장소 수록 원문 초록",
+      "url": "https://github.com/waterfirst/sid-display-week-2026/blob/120b88cc6ddc5805cd1a4a665e35d4a85cae92ac/papers/61-3.txt"
+    },
+    "T693": {
+      "title": "2026 69-3 · 저장소 수록 원문 초록",
+      "url": "https://github.com/waterfirst/sid-display-week-2026/blob/120b88cc6ddc5805cd1a4a665e35d4a85cae92ac/papers/69-3.txt"
+    },
+    "T772": {
+      "title": "2026 77-2 · 저장소 수록 원문 초록",
+      "url": "https://github.com/waterfirst/sid-display-week-2026/blob/120b88cc6ddc5805cd1a4a665e35d4a85cae92ac/papers/77-2.txt"
+    }
+  },
+  "exhibits": [
+    {
+      "id": "E1",
+      "title": "대형 OLED TV · LG디스플레이",
+      "a": "2025 · 4세대 Primary RGB Tandem, 최대 4,000 nit 발표.",
+      "b": "2026 · Primary RGB Tandem 2.0, 피크 4,500 nit·반사율 0.3% 발표.",
+      "point": "발광 구조와 외광 반사를 함께 보는 TV 사례.",
+      "question": "4,000과 4,500을 비교하기 전에 APL·지속 시간·온도를 어떻게 맞출까?",
+      "limit": "업체 발표 수치다. 서로 다른 세대이며 동일 조건의 독립 측정은 아니다.",
+      "refs": [
+        "LG25",
+        "LG26"
+      ],
+      "lessons": "1·2차시",
+      "basis": "제조사 공개 발표"
+    },
+    {
+      "id": "E2",
+      "title": "EL-QD · 삼성디스플레이",
+      "a": "2025 · 18형 400 nit.",
+      "b": "2026 · 18형 500 nit.",
+      "point": "QD가 전기적으로 발광하는 전시 사례. QD-OLED와 구분한다.",
+      "question": "25%라는 발표치 증가만으로 수명·전력도 개선됐다고 말할 수 있을까?",
+      "limit": "두 해 업체 발표값의 비교다. 같은 시험 조건인지 별도 확인한다.",
+      "refs": [
+        "SD25",
+        "SD26"
+      ],
+      "lessons": "1·2·5차시",
+      "basis": "제조사 공개 발표"
+    },
+    {
+      "id": "E3",
+      "title": "Sensor OLED · 삼성디스플레이",
+      "a": "2025 · 374 PPI. 이 값은 2026 보도자료의 전년 비교에 근거한다.",
+      "b": "2026 · 500 PPI, Flex Magic Pixel 결합.",
+      "point": "발광과 광센싱을 한 패널에 배치하는 전시 사례.",
+      "question": "센서 화소가 들어오면 표시 면적·감도·광학 간섭 중 무엇을 함께 검사할까?",
+      "limit": "고해상도 시연과 생체 측정 정확도 검증은 별개다.",
+      "refs": [
+        "SD26"
+      ],
+      "lessons": "2·5·9차시",
+      "basis": "제조사 공개 발표"
+    },
+    {
+      "id": "E4",
+      "title": "Stretchable Display · 삼성디스플레이",
+      "a": "2025 · 120 PPI. 2026 보도자료의 전년 비교값.",
+      "b": "2026 · 200 PPI, 차량 계기판 형태.",
+      "point": "늘어나는 화면에서 화소와 연결부의 관계를 살핀다.",
+      "question": "화면을 늘린 상태와 반복 변형 후에 무엇을 측정할까?",
+      "limit": "해상도만으로 반복 변형 신뢰성을 확인할 수 없다.",
+      "refs": [
+        "SD26"
+      ],
+      "lessons": "4·5차시",
+      "basis": "제조사 공개 발표"
+    },
+    {
+      "id": "E5",
+      "title": "RGB OLEDoS · 삼성디스플레이",
+      "a": "2025 · 1.4형 5,000 PPI 전시품.",
+      "b": "2026 · 같은 시료·조건의 대응 자료는 이번 선별에서 미확보.",
+      "point": "실리콘 기판 OLED를 XR의 화소 밀도와 연결한다.",
+      "question": "패널 PPI가 높으면 눈에 보이는 해상도도 반드시 같게 증가할까?",
+      "limit": "별도의 4,200 PPI·20,000 nit 전시품과 수치를 합쳐 쓰지 않는다.",
+      "refs": [
+        "SD25"
+      ],
+      "lessons": "4차시",
+      "basis": "제조사 공개 발표"
+    },
+    {
+      "id": "E6",
+      "title": "UB Cell 5.0 RGBX Ultra · BOE",
+      "a": "2025 · 동일 명칭 전시품의 대응 자료 미확보.",
+      "b": "2026 · SID LCD 부문 목록 등재. BOE는 패널·백라이트의 RGBC 구조를 설명.",
+      "point": "LCD의 화소·백라이트를 OLED 발광 구조와 분리해 비교한다.",
+      "question": "기업의 색역 비율을 비교하려면 좌표계·면적비·커버리지를 왜 구분해야 할까?",
+      "limit": "수상·전시 등재가 양산 수율이나 시장 우위를 입증하지 않는다.",
+      "refs": [
+        "AW26",
+        "BO26"
+      ],
+      "lessons": "3차시",
+      "basis": "제조사 공개 발표"
+    },
+    {
+      "id": "E7",
+      "title": "ViP AMOLED · Visionox",
+      "a": "2025 · 시계·스마트폰·노트북용 ViP 전시. 14.2형 노트북 사례 포함.",
+      "b": "2026 · FMM-free ViP+ 확장 전시.",
+      "point": "화소 형성 공정과 적용 제품군을 비교한다.",
+      "question": "광패터닝 공정의 결함 밀도·균일도·재작업성을 어떻게 확인할까?",
+      "limit": "제조사 전시 설명이다. 동일 제품의 개선율·고객 채택으로 확대하지 않는다.",
+      "refs": [
+        "V25",
+        "V26"
+      ],
+      "lessons": "3·6·7차시",
+      "basis": "제조사 공개 발표"
+    },
+    {
+      "id": "E8",
+      "title": "135형 TFT 기반 MicroLED · Visionox",
+      "a": "2025 · 이번 선별에서는 같은 제품의 비교 자료 미확보.",
+      "b": "2026 · 135형 P0.7 타일형 화면 전시. 제조사는 production-ready로 설명.",
+      "point": "대형 화면의 접합부·결함·수리 문제를 연결한다.",
+      "question": "타일 하나가 통과해도 전체 화면의 균일도가 같을까? 검사 단위는 무엇인가?",
+      "limit": "전시와 제조사 양산 준비 표현만 확인. 출하량·수율 미확인.",
+      "refs": [
+        "V26"
+      ],
+      "lessons": "3·5·9차시",
+      "basis": "제조사 공개 발표"
+    },
+    {
+      "id": "E9",
+      "title": "차량용 Tandem·Slidable OLED · LG디스플레이",
+      "a": "2025 · 차량용 P-OLED·ATO·LTPS LCD 콘셉트카 전시.",
+      "b": "2026 · 3세대 차량용 Tandem OLED, 32형 천장 수납 Slidable OLED 전시.",
+      "point": "같은 차량 안에서도 위치·가동부에 따라 요구가 달라진다.",
+      "question": "수납 반복, 진동, 고온, 시야 위치 중 우선 시험 두 개와 이유를 고르자.",
+      "limit": "2026년 보도자료의 양산 계획을 양산 완료로 바꾸어 쓰지 않는다.",
+      "refs": [
+        "LG25",
+        "LG26"
+      ],
+      "lessons": "4·8·9차시",
+      "basis": "제조사 공개 발표"
+    }
+  ],
+  "presentations": [
+    {
+      "id": "R1",
+      "year": "2025",
+      "number": "69-3",
+      "title": "폴더블 OLED의 BPDL·하프톤 스페이서",
+      "authors": "Nakcho Choi 외 · Samsung Display",
+      "scope": "출판사 공개 초록",
+      "problem": "스타일러스 대응 폴더블 OLED에서 광학 특성과 기계적 안정성을 함께 확보하는 문제.",
+      "method": "BPDL과 하프톤 스페이서 구조를 결합했다. 공개 초록이 두 특성의 개선을 설명한다.",
+      "finding": "제품 적용은 초록의 저자 주장으로 구분한다. 세부 시험 조건·수명·재현성까지 이번 확인 범위에서 검증한 것은 아니다.",
+      "question": "필기 하중과 광학 반사를 각각 어떤 시험으로 확인할까?",
+      "refs": [
+        "B25"
+      ],
+      "link": "E7",
+      "lessons": "5·7차시",
+      "basis": "출판사 공개 초록"
+    },
+    {
+      "id": "R2",
+      "year": "2025",
+      "number": "19-2",
+      "title": "잉크젯 인쇄 QD-LED · 264 ppi",
+      "authors": "Dongjin Kang · Samsung Display · 프로그램 기재자",
+      "scope": "공식 프로그램 제목·우수논문 표기 및 기업 공개 설명",
+      "problem": "용액 공정 발광 소자의 고해상도 패터닝.",
+      "method": "프로그램은 전층 잉크젯 인쇄 QD-LED와 264 ppi를 제목에 명시한다.",
+      "finding": "이는 발표 주제·제목상의 해상도 확인이다. 18형 전시품과 같은 시료라는 근거, 수율·인쇄 오차 분포는 미확인이다.",
+      "question": "액적 위치·건조 후 균일도·인접 화소 혼색을 어떤 순서로 검사할까?",
+      "refs": [
+        "P25",
+        "SD25"
+      ],
+      "link": "E2",
+      "lessons": "2·5차시",
+      "basis": "공식 프로그램 제목·우수논문 표기 및 기업 공개 설명"
+    },
+    {
+      "id": "R3",
+      "year": "2026",
+      "number": "61-3",
+      "title": "MicroLED를 이용한 Hidden Display",
+      "authors": "Heumeil Baek · LG Display · 공식 프로그램 기재자",
+      "scope": "저장소 원문 초록 + 공식 프로그램 제목·소속 대조",
+      "problem": "차량 내장재와 정보 화면을 함께 설계하는 스마트 표면.",
+      "method": "작은 발광 영역을 활용한 숨김 화면 구조를 제안하고 개념 검증(PoC)을 수행했다고 초록에 설명한다.",
+      "finding": "초록의 제안·PoC 범위다. 양산 차량 탑재나 보편적 효율 우위를 입증한 것으로 쓰지 않는다.",
+      "question": "꺼졌을 때의 외관과 켜졌을 때의 가독성을 별도 지표로 만들자.",
+      "refs": [
+        "P26",
+        "T613"
+      ],
+      "link": "E9",
+      "lessons": "4·8차시",
+      "basis": "저장소 원문 초록 + 공식 프로그램 제목·소속 대조"
+    },
+    {
+      "id": "R4",
+      "year": "2026",
+      "number": "69-3",
+      "title": "차량용 다층 광학 필름의 편광 시뮬레이션",
+      "authors": "David Rosen 외 · 3M",
+      "scope": "저장소 원문 초록 + 공식 프로그램 대조",
+      "problem": "일반 광선 추적으로 복잡한 편광 효과를 표현하는 문제.",
+      "method": "Mueller matrix 데이터를 광선 추적 도구에 결합하고 교차 편광자 모델과 차량 사례 두 가지로 검증했다는 초록 내용.",
+      "finding": "특정 모델·사례의 연구다. 모든 광학계에서의 정확도를 보장하지 않는다. 2025 69-3과는 다른 문헌이다.",
+      "question": "실측과 모델이 다르면 파장·입사각·편광 중 어떤 입력부터 확인할까?",
+      "refs": [
+        "P26",
+        "T693"
+      ],
+      "link": "E9",
+      "lessons": "4·6·8차시",
+      "basis": "저장소 원문 초록 + 공식 프로그램 대조"
+    },
+    {
+      "id": "R5",
+      "year": "2026",
+      "number": "77-2",
+      "title": "눈 추적을 결합한 차량용 라이트필드 HUD",
+      "authors": "Kang Jin 외 · Zhejiang Chief Technology; 프로그램 기재자는 Yunfan Wang",
+      "scope": "저장소 원문 초록 + 공식 프로그램 대조",
+      "problem": "운전자 눈 위치에 맞춰 입체 정보와 해상도를 제공하는 문제.",
+      "method": "라이트필드와 눈 추적을 결합한다. 초록은 시야각 15° × 5°, 각해상도 76.8 PPD, 크로스토크 1.7%를 보고한다.",
+      "finding": "저자의 연구 조건에서 보고한 값이다. 눈 추적 지연·위치 이탈·실차 안전성의 검증 완료를 뜻하지 않는다.",
+      "question": "정지한 눈에서 얻은 결과를 움직이는 운전자에게 적용하려면 무엇을 추가할까?",
+      "refs": [
+        "P26",
+        "T772"
+      ],
+      "link": "E9",
+      "lessons": "4·9차시",
+      "basis": "저장소 원문 초록 + 공식 프로그램 대조"
+    },
+    {
+      "id": "R6",
+      "year": "2026",
+      "number": "P-99",
+      "title": "레이저 가공 유리의 응력 복굴절·균열 검출",
+      "authors": "Nakcho Choi · Samsung Display · 프로그램 기재자",
+      "scope": "공식 프로그램 제목",
+      "problem": "가공 후 유리의 결함을 확인하는 검사 주제.",
+      "method": "베셀빔 레이저 가공 유리에 응력 유도 복굴절 측정을 적용하는 주제임을 프로그램에서 확인.",
+      "finding": "공개 프로그램 수준의 설명이다. 검출 한계·오검률·양산 적용률은 확인하지 않았다.",
+      "question": "정상 유리와 알려진 결함 시료를 어떻게 구성해야 검출법을 평가할 수 있을까?",
+      "refs": [
+        "P26"
+      ],
+      "link": "E9",
+      "lessons": "5·8차시",
+      "basis": "공식 프로그램 제목"
+    },
+    {
+      "id": "R7",
+      "year": "2026",
+      "number": "P-103",
+      "title": "프로브 웨이퍼를 이용한 MicroLED 배열 EL 검사",
+      "authors": "Huijin Kim · Yeungnam University · 프로그램 기재자",
+      "scope": "공식 프로그램 제목",
+      "problem": "많은 MicroLED 중 결함 소자를 선별하는 문제.",
+      "method": "배열 단위 전계발광과 프로브 웨이퍼를 이용한 검사 주제를 확인.",
+      "finding": "검사 속도·정확도·칩 손상률의 수치는 이번 공개 프로그램 근거에 없다. 수율 개선량을 만들어 넣지 않는다.",
+      "question": "전사 전 검사와 전사 후 검사는 같은 결함을 찾을까?",
+      "refs": [
+        "P26"
+      ],
+      "link": "E8",
+      "lessons": "5·9차시",
+      "basis": "공식 프로그램 제목"
+    }
+  ]
+}
