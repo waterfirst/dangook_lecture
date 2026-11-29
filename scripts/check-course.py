@@ -5,7 +5,7 @@ from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import unquote,urlsplit
 ROOT=Path(__file__).resolve().parents[1];site=ROOT/'site'
-allowed={'index.html','media.html','media.js','course.css','course.js','visuals.js','course-data.js','presenter.html','presenter.js','notes.html','notes.js','guide.html','.nojekyll'}
+allowed={'reader.js','reader.css','slides.html','index.html','media.html','media.js','course.css','course.js','visuals.js','course-data.js','presenter.html','presenter.js','notes.html','notes.js','guide.html','.nojekyll'}
 photos=json.loads((ROOT/'course/panel-images.json').read_text())
 allowed.update(p['src'] for p in photos)
 for p in photos:

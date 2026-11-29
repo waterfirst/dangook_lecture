@@ -1,0 +1,29 @@
+ 'use strict';
+(()=>{const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  function body(s){
+    if(s.kind==='visual')return window.renderTeachingVisual(s);
+    if(s.kind==='video')return window.renderLectureVideo(s);
+    if(s.kind==='photo')return `<div class="panel-photos ${s.images.length===1?'single':''}">${s.images.map(p=>`<figure><a href="${esc(p.src)}" target="_blank" rel="noopener" title="원본 사진 크게 보기"><img src="${esc(p.src)}" alt="${esc(p.year+' · '+p.title)}"></a><figcaption><b>${esc(p.year+' · '+p.title)}</b><span>${esc(p.caption)}</span><a href="${esc(p.source)}" target="_blank" rel="noopener noreferrer">사진: ${esc(p.credit)} · 공식 원문 ↗</a></figcaption></figure>`).join('')}</div>`;
+    if(s.kind==='cover')return `<p class="lead">${esc(s.lead)}</p><div class="deliverable"><b>오늘의 산출물</b><br>${esc(s.deliverable)}</div>`;
+    if(s.kind==='question')return `<p class="lead">${esc(s.lead)}</p><p class="question-box">${esc(s.hint)}</p>`;
+    if(s.kind==='columns')return `<div class="columns">${s.columns.map(c=>`<section class="column"><h3>${esc(c[0])}</h3><p>${esc(c[1])}</p><p class="muted">${esc(c[2])}</p></section>`).join('')}</div>`;
+    if(s.kind==='table')return `<div class="table-wrap"><table><thead><tr>${s.headers.map(c=>`<th scope="col">${esc(c)}</th>`).join('')}</tr></thead><tbody>${s.rows.map(row=>`<tr>${row.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+    if(s.kind==='exhibit')return `<div class="year-grid"><div class="year-cell">${esc(s.year2025)}</div><div class="year-cell">${esc(s.year2026)}</div></div><p>${esc(s.point)}</p><p class="question-box"><b>질문</b> ${esc(s.question)}</p><p class="limit">${esc(s.limit)}</p>`;
+    if(s.kind==='research')return `<p class="meta">${esc(s.meta)}</p><div class="research-layout"><div><h3>연구 문제</h3><p>${esc(s.problem)}</p></div><div><h3>접근·발표 내용</h3><p>${esc(s.method)}</p></div></div><p class="limit">${esc(s.finding)}</p><p class="question-box"><b>질문</b> ${esc(s.question)}</p>`;
+    if(s.kind==='activity')return `<ol class="steps">${s.steps.map(t=>`<li>${esc(t)}</li>`).join('')}</ol>`;
+    if(s.kind==='summary')return `<ul class="summary-list">${s.points.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`;
+    if(s.kind==='quiz')return `<p class="quiz-instruction">O 또는 X를 판단하고 근거를 말해 보세요.</p><details class="quiz-disclosure"><summary>정답·해설 확인</summary><p><strong>${esc(s.answer)}</strong> ${esc(s.explanation)}</p></details>`;
+    return '';
+  }
+
+const short=['전시 관찰','OLED 성능','제조 기술','제품·광학','검사·공급망','특허 읽기','화소 구조','근거 검증','직무 제안'];
+let active=0;
+function render(){const match=location.hash.match(/lesson-([1-9])/),n=match?Number(match[1]):1;
+if(active===n){jump();return;}active=n;const l=COURSE.lessons[n-1],cover=l.slides[0];
+document.title=`${n}차시 · ${l.title}`;
+document.getElementById('chapters').innerHTML=COURSE.lessons.map(x=>`<a href="#lesson-${x.number}" ${x.number===n?'aria-current="page"':''}>${String(x.number).padStart(2,'0')} ${short[x.number-1]}</a>`).join('');
+document.getElementById('lesson').innerHTML=`<header class="lesson-heading"><span class="lesson-number">${String(n).padStart(2,'0')}</span><div><p class="eyebrow">${l.week}주차 · SID 2025—2026 · 강의 노트</p><h1>${esc(cover.title)}</h1><p class="lesson-lead">${esc(cover.lead)}</p></div></header><div class="opening-grid"><div class="key-facts"><div><b>${l.slides.length}</b><span>강의 장면 · 선택형 심화 포함</span></div><div><b>${l.slides.filter(x=>x.kind==='photo').reduce((a,x)=>a+x.images.length,0)}</b><span>사진 수록 · 원본 확대 가능</span></div><div><b>05</b><span>O/X 질문 · 근거와 함께 판단</span></div></div><aside><h2>오늘의 산출물</h2><p>${esc(cover.deliverable)}</p><a href="slides.html#lesson-${n}/slide-1">한 장씩 발표하기 →</a></aside></div><nav class="section-index" aria-label="차시 안 목차">${l.slides.slice(1).map((x,i)=>`<a href="#lesson-${n}/slide-${i+2}">${String(i+2).padStart(2,'0')} ${esc(x.title)}</a>`).join('')}</nav><div id="sections">${l.slides.slice(1).map((x,i)=>{const id='scene-'+(i+2);let html=body(x).replace(/id="([^"]+)"/g,(_,v)=>`id="${id}-${v}" data-control="${v}"`).replace(/for="([^"]+)"/g,(_,v)=>`for="${id}-${v}"`).replace(/url\(#arrow\)/g,`url(#${id}-arrow)`);return `<section class="lesson-section" id="slide-${i+2}"><header><span>${String(i+2).padStart(2,'0')}</span><h2>${esc(x.title)}</h2></header><div class="section-grid"><div class="content-panel" id="${id}">${html}</div><aside><h3>${x.question?'수업 질문':'짚을 포인트'}</h3><p>${esc(x.kind==='quiz'?'먼저 자신의 판단을 정하고, 공개 자료에서 근거를 찾아 설명하세요.':x.question||x.point||x.finding||x.hint||(x.notes||l.scripts[x.part].paragraphs)[0])}</p><p class="evidence">${esc(x.evidence||'기존 강의안 · 공개 사실과 수업용 가정 구분')}</p><details><summary>출처 확인</summary><ul>${x.sources.map(z=>`<li><a href="${esc(z.url)}" target="_blank" rel="noopener">${esc(z.title)}</a></li>`).join('')}</ul></details><details><summary>강사용 대본</summary>${(x.notes||l.scripts[x.part].paragraphs).map(t=>`<p>${esc(t)}</p>`).join('')}</details></aside></div></section>`;}).join('')}</div><footer class="lesson-end"><p>${n}차시 끝 · 기본안 25분 + 선택형 심화</p>${n<9?`<a href="#lesson-${n+1}">다음 차시: ${esc(COURSE.lessons[n].title)} →</a>`:'<a href="#lesson-1">첫 차시로 돌아가기 →</a>'}</footer>`;
+l.slides.slice(1).forEach((x,i)=>{const root=document.getElementById('scene-'+(i+2));if(x.kind==='visual')window.bindTeachingVisual(root);if(x.kind==='video')window.bindLectureVideo(x,root);});
+window.scrollTo(0,0);jump();}
+function jump(){const m=location.hash.match(/slide-(\d+)/);if(m)document.getElementById('slide-'+m[1])?.scrollIntoView();}
+window.addEventListener('hashchange',render);window.addEventListener('scroll',()=>{const max=document.documentElement.scrollHeight-innerHeight;document.getElementById('reading-progress').style.width=(max?scrollY/max*100:0)+'%';},{passive:true});document.getElementById('top').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});render();})();
