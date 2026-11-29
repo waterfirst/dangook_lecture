@@ -19,6 +19,10 @@
 
 **3차시: 색역 130%와 양산 발표를 어떻게 읽을까?** [낭독 대본](docs/week01/lesson03-teleprompter.md) · [활동지·채점표](docs/week01/lesson03-worksheet.md) · [그래프·가상 계산 CSV](docs/week01/lesson03-figures-data.csv) · [편집용 PowerPoint](slides/week01-lesson03.pptx) · [PDF 미리보기](slides/week01-lesson03.pdf). 25분 구성, 낭독 리허설 전.
 
+## 2주차 촬영 준비
+
+**4차시: 스마트폰·XR·자동차, 어떤 화면을 선택할까?** [선택형 HTML 실습](lecture/lesson04-display-selection.html) · [25분 낭독 대본](docs/week02/lesson04-teleprompter.md) · [학생 활동지·채점표](docs/week02/lesson04-worksheet.md) · [편집용 PowerPoint](slides/week02-lesson04.pptx) · [PDF 미리보기](slides/week02-lesson04.pdf). 가상 품질회의에서 재시험 순위를 정하고 XR과 외광 계산으로 처음 판단을 다시 검토한다. [XR CSV](docs/week02/lesson04-xr-data.csv) · [차량 CSV](docs/week02/lesson04-automotive-data.csv). 실제 낭독 리허설 전.
+
 ## 수업에서 남길 세 가지
 
 1. **제품 비교표:** 삼성디스플레이·LG디스플레이·BOE·Visionox 공개 사례를 밝기 숫자만이 아니라 적용처·측정 조건·양산 여부로 비교한다.
