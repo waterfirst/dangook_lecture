@@ -6,6 +6,11 @@ from html.parser import HTMLParser
 from urllib.parse import unquote,urlsplit
 ROOT=Path(__file__).resolve().parents[1];site=ROOT/'site'
 allowed={'index.html','course.css','course.js','course-data.js','presenter.html','presenter.js','notes.html','notes.js','guide.html','.nojekyll'}
+photos=json.loads((ROOT/'course/panel-images.json').read_text())
+allowed.update(p['src'] for p in photos)
+for p in photos:
+ import hashlib
+ assert hashlib.sha256((site/p['src']).read_bytes()).hexdigest()==p['sha256']
 files={str(p.relative_to(site)) for p in site.rglob('*') if p.is_file()}
 assert files==allowed, f'Unexpected or missing site files: {files^allowed}'
 assert not any(p.is_symlink() for p in site.rglob('*')), 'No symlinks in publication package'

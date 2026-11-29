@@ -8,6 +8,7 @@ soup=BeautifulSoup((ROOT/'lecture/dankook_display_vod_27_lessons.html').read_tex
 outline=json.loads((ROOT/'course/outline.json').read_text())
 sid=json.loads((ROOT/'docs/sid-exhibits-research.json').read_text())
 exhibits={x['id']:x for x in sid['exhibits']};research={x['id']:x for x in sid['presentations']}
+photos=json.loads((ROOT/'course/panel-images.json').read_text())
 lessons=[]
 for n,item in enumerate(outline,1):
  a=soup.select_one(f'article[data-lesson="{n}"]')
@@ -20,6 +21,9 @@ for n,item in enumerate(outline,1):
  def source_refs(refs):return [sid['sources'][k] for k in refs]
  def exhibit(eid):
   x=exhibits[eid];add('exhibit',x['title'],1,year2025=x['a'],year2026=x['b'],point=x['point'],question=x['question'],limit=x['limit'],sources=source_refs(x['refs']),notes=[x['point'],x['limit'],'수업 질문: '+x['question']],evidence='기업 공개 전시 자료 · 사용자 촬영 사진 아님')
+  images=[p for p in photos if p['exhibit']==eid]
+  if images:
+   add('photo',x['title']+' · 패널 사진',1,images=images,question=x['question'],sources=[dict(title=p['credit']+' · '+str(p['year'])+' 공식 사진 원문',url=p['source']) for p in images],notes=[p['caption'] for p in images]+[x['question']],evidence='공식 제공 사진 · 사용자 촬영본 아님 · 촬영 조건이 달라 화질·밝기 실측 비교 불가')
  def paper(rid,part=2):
   x=research[rid];add('research',x['title'],part,meta=x['year']+' / '+x['number']+' · '+x['authors'],problem=x['problem'],method=x['method'],finding=x['finding'],question=x['question'],sources=source_refs(x['refs']),notes=[x['problem'],x['method'],x['finding'],'수업 질문: '+x['question']],evidence=x['scope'])
  add('cover',item['title'],0,lead=goals[0],deliverable=goals[2],week=(n-1)//3+1)
