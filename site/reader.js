@@ -26,7 +26,7 @@
     return '';
   }
 
-const short=['전시 관찰','OLED 성능','제조 기술','폴더블·FMP','검사·공급망','특허 검색','청구항 읽기','제조·연구 AI','디스플레이 직무'];
+const short=['전시 관찰','OLED 성능','제조 기술','폴더블·FMP','구동·LTPO','특허 검색','청구항 읽기','제조·연구 AI','디스플레이 직무'];
 let active=0;
 function render(){const match=location.hash.match(/lesson-([1-9])/),n=match?Number(match[1]):1;
 if(active===n){jump();return;}active=n;const l=COURSE.lessons[n-1],cover=l.slides[0];

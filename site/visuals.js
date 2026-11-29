@@ -6,6 +6,7 @@ const rect=(x,y,w,h,c='#e5f1ee')=>`<rect x="${x}" y="${y}" width="${w}" height="
 const arrow=(x1,y1,x2,y2,c='#087e80')=>`<path d="M${x1},${y1} L${x2},${y2}" stroke="${c}" stroke-width="4" fill="none" marker-end="url(#arrow)"/>`;
 const svg=(content,label)=>`<svg class="teaching-svg" viewBox="0 0 1000 330" role="img" aria-label="${e(label)}"><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="#087e80"/></marker></defs>${content}</svg>`;
 function diagram(s){let c='';
+if(s.viz==='scanLab')return '<scan-line-lab></scan-line-lab>';
 if(s.viz==='flow')return `<div class="visual-flow">${s.nodes.map((n,i)=>`<div><span class="step-number">0${i+1}</span><h3>${e(n)}</h3><p>${e(s.details[i])}</p></div>`).join('')}</div>`;
 if(s.viz==='matrix')return `<div class="table-wrap visual-matrix"><table><thead><tr>${s.headers.map(x=>`<th>${e(x)}</th>`).join('')}</tr></thead><tbody>${s.rows.map(row=>`<tr>${row.map(x=>`<td>${e(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 if(s.viz==='dualview'){c=rect(350,20,300,65,'#153e48')+text(500,61,'同一 패널 / 서로 다른 영상',21,'white')+arrow(420,90,210,210)+arrow(580,90,790,210)+rect(100,215,220,70)+text(210,257,'운전석 · 영상 A')+rect(680,215,220,70,'#f8edda')+text(790,257,'조수석 · 영상 B')+text(500,170,'?',42,'#b77b23')+text(500,207,'중간 위치의 누설·겹침',18)+text(500,315,'개념도 · 실제 광학 구조 및 시야각을 뜻하지 않음',17);}
@@ -49,3 +50,25 @@ class ViewAngleLab extends HTMLElement {
   }
 }
 customElements.define('view-angle-lab', ViewAngleLab);
+
+class ScanLineLab extends HTMLElement {
+  connectedCallback() {
+    this.innerHTML = '<label>구동 모드 <select><option value="1">4K · 240 Hz</option><option value="2">FHD · 480 Hz</option></select></label><div class="table-wrap" aria-live="polite"></div>';
+    const select = this.querySelector('select');
+    const draw = () => {
+      const group = Number(select.value);
+      const slots = Array.from({length: 4 / group}, (_, i) => i);
+      const rows = [0, 1, 2, 3].map(row => {
+        const cells = slots.map(slot => Math.floor(row / group) === slot
+          ? '<td style="background:#185a60;color:white">선택</td>' : '<td>대기</td>');
+        return '<tr><th scope="row">G' + (row + 1) + '</th>' + cells.join('') + '</tr>';
+      });
+      this.querySelector('div').innerHTML = '<table><caption>처음 네 행의 게이트 선택 순서</caption><thead><tr><th>행</th>' +
+        slots.map(slot => '<th>시간 ' + (slot + 1) + '</th>').join('') +
+        '</tr></thead><tbody>' + rows.join('') + '</tbody></table>';
+    };
+    select.addEventListener('change', draw);
+    draw();
+  }
+}
+customElements.define('scan-line-lab', ScanLineLab);
