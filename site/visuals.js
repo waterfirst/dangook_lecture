@@ -1,5 +1,10 @@
 'use strict';
 (()=>{const e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+window.renderSupplement = item => {
+  if (!item) return '';
+  const video = item.video ? `<video controls playsinline preload="none" style="width:100%;max-width:640px;max-height:36vh;display:block" aria-label="${e(item.title)}" src="${e(item.video)}"></video>` : '';
+  return `<details class="education-supplement"><summary>선택 학습 · ${e(item.title)}</summary>${video}<p>${e(item.caption)}</p><a href="${e(item.url)}" target="_blank" rel="noopener">ScholarBridge 원자료 ↗</a></details>`;
+};
 window.renderLecturePhotos = images => {
   const figures = images.map(p => {
     const sentences = p.caption.split(/(?<=[.!?])\s+/);
