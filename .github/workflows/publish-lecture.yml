@@ -1,0 +1,42 @@
+name: Publish lecture (manual, public repository only)
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirmation:
+        description: 'Public website publication: type PUBLISH only when ready'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lecture-pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: ${{ !github.event.repository.private && inputs.confirmation == 'PUBLISH' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch) }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check out reviewed default branch
+        uses: actions/checkout@v6
+      - name: Validate static lecture package
+        run: python3 scripts/check-course.py
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+      - name: Upload only the lecture site
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+      - name: Deploy lecture
+        id: deployment
+        uses: actions/deploy-pages@v4

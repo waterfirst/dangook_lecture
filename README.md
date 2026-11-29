@@ -10,6 +10,10 @@
 
 **강의실 열기:** GitHub에서 HTML 파일의 **Download raw file**로 내려받은 뒤 브라우저에서 열면 된다. 별도 서버나 배포는 필요 없다. 전 차시 대본, 화면 지시, 135개 O/X 문항·해설 및 공개 출처가 들어 있다.
 
+## 3주 9차시 전체 HTML 발표
+
+**[강의 시작](site/index.html)** · **[사용법·공개 전환 안내](site/guide.html)** · [구성과 검증 기록](docs/html-lecture.md). 총 134장, 전체 대본 54구간, O/X 45문항. `site` 폴더 전체를 내려받아 `index.html`을 열면 된다. 현재는 비공개 준비 단계이며 Pages는 배포하지 않았다.
+
 ## SID 2025·2026 현장 자료
 
 **주요 전시품 중심:** [전시 9개·학회 발표 7개 수업 화면](lecture/sid-exhibits-research.html) · [발표 해설과 출처](docs/sid-exhibits-research.md). 기존 9차시에서도 해당 사례로 바로 이동한다. 공식 전시품 설명과 사용자 촬영 사진을 구분했다.
