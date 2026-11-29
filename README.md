@@ -31,6 +31,8 @@
 
 **5차시: 화면 오른쪽이 어둡다. 누구에게 무엇을 물을까?** [교차시험 HTML](lecture/lesson05-supply-chain.html) · [25분 촬영표](docs/week02/lesson05-teleprompter.md) · [활동지·채점표](docs/week02/lesson05-worksheet.md) · [가상 데이터 CSV](docs/week02/lesson05-crossed-data.csv) · [공개 근거 대장](docs/week02/lesson05-evidence.md) · [PPT](slides/week02-lesson05.pptx) · [PDF](slides/week02-lesson05.pdf). 패널·장비·소재의 역할을 교차시험과 90초 인수인계로 익힌다. 실제 낭독 리허설 전.
 
+**6차시: 검색 결과 다섯 줄, 특허는 몇 건일까?** [문헌 카드 HTML](lecture/lesson06-patent-cards.html) · [25분 촬영표](docs/week02/lesson06-teleprompter.md) · [학생 활동지·채점표](docs/week02/lesson06-worksheet.md) · [공개 근거 대장](docs/week02/lesson06-evidence.md) · [문헌 CSV](docs/week02/lesson06-patent-cards.csv) · [가상 휘도 CSV](docs/week02/lesson06-mode-demo.csv) · [PPT](slides/week02-lesson06.pptx) · [PDF](slides/week02-lesson06.pdf). 출원번호·우선권으로 표본을 집계하고 A1과 B2의 청구항을 대조한다. 실제 낭독 리허설 전.
+
 ## 수업에서 남길 세 가지
 
 1. **제품 비교표:** 삼성디스플레이·LG디스플레이·BOE·Visionox 공개 사례를 밝기 숫자만이 아니라 적용처·측정 조건·양산 여부로 비교한다.

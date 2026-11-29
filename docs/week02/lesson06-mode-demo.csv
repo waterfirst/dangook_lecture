@@ -1,0 +1,3 @@
+scenario,commanded_mode,nominal_left_angle_deg,nominal_right_angle_deg,left_cd_m2,right_cd_m2
+synthetic,shared,-25,25,120,115
+synthetic,left_black,-25,25,2,110
