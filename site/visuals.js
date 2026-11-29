@@ -1,5 +1,10 @@
 'use strict';
 (()=>{const e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+window.renderSIDOpening = lesson => {
+  const {photo, observation, topics} = lesson.opening;
+  const links = topics.map(topic => `<li><a href="#lesson-${lesson.number}/slide-${topic.slide}">${e(topic.title)}</a></li>`).join('');
+  return `<section class="sid-opening"><figure><a href="${e(photo.src)}" target="_blank" rel="noopener"><img src="${e(photo.src)}" alt="${e(photo.title)}"></a><figcaption>${e(photo.year)} SID · ${e(photo.title)} · <a href="${e(photo.source)}" target="_blank" rel="noopener">${e(photo.credit)}</a></figcaption></figure><div><p>${e(observation)}</p><h2>이번 차시의 주제</h2><ul>${links}</ul></div></section>`;
+};
 const colors=['#087e80','#dd9a34','#6166b1','#458fa6','#b76b69'];
 const text=(x,y,t,size=22,fill='#183b43')=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="${size}" fill="${fill}">${e(t)}</text>`;
 const rect=(x,y,w,h,c='#e5f1ee')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="${c}"/>`;

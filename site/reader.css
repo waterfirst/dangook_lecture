@@ -11,3 +11,5 @@
 .reader .section-grid > aside {margin-top:.75rem}
 
 .reader .panel-photos .reference-figure img, .reader .panel-photos.single .reference-figure img {max-height:none;height:auto;width:100%;object-fit:contain;background:white}
+
+.reader-extra{display:block;margin:1rem 0}.reader #lesson:not(.show-extra) .optional-section{display:none}

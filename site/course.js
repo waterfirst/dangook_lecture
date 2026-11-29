@@ -33,7 +33,7 @@
     if(s.kind==='visual')return window.renderTeachingVisual(s);
     if(s.kind==='video')return window.renderLectureVideo(s);
     if(s.kind==='photo')return `<div class="panel-photos ${s.images.length===1?'single':''}">${s.images.map(p=>`<figure class="${/\/(?:patent-|paper-|abstract-|vip-sid25-fig|fmm-three-routes|ai-hud-85-4)/.test(p.src)?'reference-figure':'lecture-photo'}"><a href="${esc(p.src)}" target="_blank" rel="noopener" title="원본 사진 크게 보기"><img src="${esc(p.src)}" alt="${esc(p.year+' · '+p.title)}"></a><figcaption><b>${esc(p.year+' · '+p.title)}</b><span>${esc(p.caption)}</span><a href="${esc(p.source)}" target="_blank" rel="noopener noreferrer">자료: ${esc(p.credit)} · 원문 ↗</a></figcaption></figure>`).join('')}</div>`;
-    if(s.kind==='cover')return `<p class="lead">${esc(s.lead)}</p><p>${esc(lessons[lessonIndex].focus)}</p><div class="deliverable"><b>오늘의 산출물</b><br>${esc(s.deliverable)}</div>`;
+    if(s.kind==='cover')return window.renderSIDOpening(lessons[lessonIndex]);
     if(s.kind==='question')return `<p class="lead">${esc(s.lead)}</p><p class="question-box">${esc(s.hint)}</p>`;
     if(s.kind==='columns')return `<div class="columns">${s.columns.map(c=>`<section class="column"><h3>${esc(c[0])}</h3><p>${esc(c[1])}</p><p class="muted">${esc(c[2])}</p></section>`).join('')}</div>`;
     if(s.kind==='table')return `<div class="table-wrap"><table><thead><tr>${s.headers.map(c=>`<th scope="col">${esc(c)}</th>`).join('')}</tr></thead><tbody>${s.rows.map(row=>`<tr>${row.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
