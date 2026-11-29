@@ -1,6 +1,6 @@
 # 이미지 출처 대장
 
-총 58장. 중복 배치 없음. 공식 사진 23장 + 현장 발표·포스터 29장 + 논문 초록 6장. 모든 공개 승인 상태는 미확인(false).
+총 79장. 중복 배치 없음. 공식 사진 23장 + 현장 발표·포스터 29장 + 논문 초록 6장 + 사용자 제공 앨범 사진 21장(2025년 15장, 2026년 6장). 모든 공개 승인 상태는 미확인(false).
 
 |자료|출처|파일|
 |---|---|---|
@@ -64,3 +64,25 @@
 |논문 초록 · 109-3 · Frameless 지연 분석|[SID 2026 저장소 수록 논문 저자·SID](https://github.com/waterfirst/sid-display-week-2026/blob/120b88cc6ddc5805cd1a4a665e35d4a85cae92ac/papers/109-3.pdf)|assets/panels/abstract-109-3.png|
 
 해시·권리·유래의 전체 기록: course/panel-images.json. 상세 변경: local-media-upgrade.md.
+
+|2025 · Tianma MLP · 패널과 전력계|[사용자 제공 Google Photos 현장 사진](https://photos.app.goo.gl/akgUGgPDZGBDTH1p9)|assets/panels/user-sid-2025-135.jpg|
+|2025 · Tianma CFOT · 광학 구조와 전력|[사용자 제공 Google Photos 현장 사진](https://photos.app.goo.gl/akgUGgPDZGBDTH1p9)|assets/panels/user-sid-2025-281.jpg|
+|2025 · BOE TADF·Tandem·COE · 현장 사양표|[사용자 제공 Google Photos 현장 사진](https://photos.app.goo.gl/akgUGgPDZGBDTH1p9)|assets/panels/user-sid-2025-163.jpg|
+|2025 · Tianma 모바일 패널 · 실제 외관|[사용자 제공 Google Photos 현장 사진](https://photos.app.goo.gl/akgUGgPDZGBDTH1p9)|assets/panels/user-sid-2025-203.jpg|
+|2025 · Samsung Color E-Paper · E Ink 적용|[사용자 제공 Google Photos 현장 사진](https://photos.app.goo.gl/akgUGgPDZGBDTH1p9)|assets/panels/user-sid-2025-244.jpg|
+|2025 · TCL CSOT · 8K·1000 Hz 전시 표기|[사용자 제공 Google Photos 현장 사진](https://photos.app.goo.gl/akgUGgPDZGBDTH1p9)|assets/panels/user-sid-2025-315.jpg|
+|2025 · Sharp 발표 · IGZO 이중 게이트|[사용자 제공 Google Photos 현장 사진](https://photos.app.goo.gl/akgUGgPDZGBDTH1p9)|assets/panels/user-sid-2025-017.jpg|
+|2025 · Sharp 발표 · DeMUX 실물 평가|[사용자 제공 Google Photos 현장 사진](https://photos.app.goo.gl/akgUGgPDZGBDTH1p9)|assets/panels/user-sid-2025-065.jpg|
+|2025 · Continental 발표 · 조립과 검은 화면 균일도|[사용자 제공 Google Photos 현장 사진](https://photos.app.goo.gl/akgUGgPDZGBDTH1p9)|assets/panels/user-sid-2025-081.jpg|
+|2025 · Continental 발표 · 응력에서 광누설까지|[사용자 제공 Google Photos 현장 사진](https://photos.app.goo.gl/akgUGgPDZGBDTH1p9)|assets/panels/user-sid-2025-032.jpg|
+|2025 · Switchable Privacy OLED · 전시 화면|[사용자 제공 Google Photos 현장 사진](https://photos.app.goo.gl/akgUGgPDZGBDTH1p9)|assets/panels/user-sid-2025-224.jpg|
+|2025 · Tianma 모바일 패널 · 관측 각도|[사용자 제공 Google Photos 현장 사진](https://photos.app.goo.gl/akgUGgPDZGBDTH1p9)|assets/panels/user-sid-2025-228.jpg|
+|2025 · E Ink Spectra 6 · 컬러 사이니지|[사용자 제공 Google Photos 현장 사진](https://photos.app.goo.gl/akgUGgPDZGBDTH1p9)|assets/panels/user-sid-2025-316.jpg|
+|2025 · Tianma MicroLED HUD · 시연 장치|[사용자 제공 Google Photos 현장 사진](https://photos.app.goo.gl/akgUGgPDZGBDTH1p9)|assets/panels/user-sid-2025-334.jpg|
+|2025 · 차량 계기판 · 반사와 가독성|[사용자 제공 Google Photos 현장 사진](https://photos.app.goo.gl/akgUGgPDZGBDTH1p9)|assets/panels/user-sid-2025-346.jpg|
+|2026 · TCL CSOT · 통합 차량용 디스플레이|[사용자 제공 Google Photos 현장 사진](https://photos.app.goo.gl/24JLxRzoyYBA7gKj8)|assets/panels/user-sid-2026-107.jpg|
+|2026 · SID 2026 P.243 · 비접촉 SHG 검사|[사용자 제공 Google Photos 현장 사진](https://photos.app.goo.gl/24JLxRzoyYBA7gKj8)|assets/panels/user-sid-2026-038.jpg|
+|2026 · TCL CSOT 포스터 · 산화물 TFT 누설|[사용자 제공 Google Photos 현장 사진](https://photos.app.goo.gl/24JLxRzoyYBA7gKj8)|assets/panels/user-sid-2026-048.jpg|
+|2026 · TCL CSOT 포스터 · 하프톤과 좁은 베젤|[사용자 제공 Google Photos 현장 사진](https://photos.app.goo.gl/24JLxRzoyYBA7gKj8)|assets/panels/user-sid-2026-076.jpg|
+|2026 · Tianma 포스터 · UTG 응력과 접힘 시험|[사용자 제공 Google Photos 현장 사진](https://photos.app.goo.gl/24JLxRzoyYBA7gKj8)|assets/panels/user-sid-2026-103.jpg|
+|2026 · DSBJ · 콜레스테릭 컬러 LCD 전자종이|[사용자 제공 Google Photos 현장 사진](https://photos.app.goo.gl/24JLxRzoyYBA7gKj8)|assets/panels/user-sid-2026-115.jpg|

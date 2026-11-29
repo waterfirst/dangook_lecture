@@ -47,7 +47,9 @@ for n,item in enumerate(outline,1):
  extras=unique_photos([p for p in photos if p.get('lesson')==n])
  for start in range(0,len(extras)):
   pair=extras[start:start+1]
-  add('photo',pair[0]['title'],1,images=pair,sources=[dict(title=p['title']+' · 원문',url=p['source']) for p in pair],notes=[p['caption'] for p in pair],evidence=('논문 PDF 초록 영역 · 원문 발췌 · 상세 조건은 본문에서 확인' if pair[0]['exhibit']=='abstract' else '사진별 출처 구분 · 원본을 눌러 확대 · 현장 발표 사진은 독립 실측 근거가 아님'))
+  add('photo',pair[0]['title'],1,images=pair,question=pair[0].get('question','사진의 관찰 내용과 발표자의 주장을 구분해 보자.'),sources=[dict(title=p['title']+' · 원문',url=p['source']) for p in pair],notes=[p['caption'] for p in pair],evidence=('논문 PDF 초록 영역 · 원문 발췌 · 상세 조건은 본문에서 확인' if pair[0]['exhibit']=='abstract' else '사진별 출처 구분 · 원본을 눌러 확대 · 현장 발표 사진은 독립 실측 근거가 아님'))
+ if n==3:
+  add('table','현장 사진으로 비교하는 2025–2026',2,headers=['비교 축','2025 현장 근거','2026 현장 근거','수업에서 확인할 것'],rows=[['전자종이','Samsung Color E-Paper / E Ink Spectra 6','DSBJ Cholesteric Color LCD','상표·응용과 표시 원리를 구분'],['차량 화면','Privacy OLED·HUD·개별 계기판','TCL CSOT 통합 차량용 화면','동일 제품의 세대 비교가 아닌 응용 비교'],['산화물 TFT','Sharp 이중 게이트·DeMUX 발표','TCL CSOT GOA 누설 저감 포스터','충전 성능과 누설·안정성의 목표 차이']],sources=[dict(title='사용자 제공 2025 앨범',url='https://photos.app.goo.gl/akgUGgPDZGBDTH1p9'),dict(title='사용자 제공 2026 앨범',url='https://photos.app.goo.gl/24JLxRzoyYBA7gKj8')],notes=['서로 다른 기업·제품·시험 조건을 비교한다. 두 해 사진만으로 성능 향상률이나 양산 전환을 단정하지 않는다.'],evidence='사용자 제공 현장 사진의 주제 비교 · 동일 조건 성능 비교 아님')
  for v in [v for v in videos if v['lesson']==n]:
   add('video',v['title'],1,**{k:val for k,val in v.items() if k not in ['lesson','title']},sources=[dict(title=v['channel']+' 공식 영상',url='https://www.youtube.com/watch?v='+v['id'])],notes=[v['before'],v['cue'],v['after']],evidence='공식 영상 일부 발췌 · 로컬 MP4 · 원문 타임코드 표시')
  if n==5:

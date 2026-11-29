@@ -12,7 +12,7 @@
 
 ## 3주 9차시 전체 HTML 발표
 
-**[강의 시작](site/index.html)** · **[사용법·공개 전환 안내](site/guide.html)** · [사진·영상·기술 모음](site/media.html) · [구성과 검증 기록](docs/html-lecture.md). 중복 없는 이미지 58장·도식/도표 33개·로컬 MP4 6개를 포함한 총 228장, 전체 대본 54구간, O/X 45문항. `site` 폴더 전체를 내려받아 `index.html`을 열면 된다. 현재는 비공개 준비 단계이며 Pages는 배포하지 않았다.
+**[강의 시작](site/index.html)** · **[사용법·공개 전환 안내](site/guide.html)** · [사진·영상·기술 모음](site/media.html) · [구성과 검증 기록](docs/html-lecture.md). 중복 없는 이미지 79장·도식/도표 33개·로컬 MP4 6개를 포함한 총 250장, 전체 대본 54구간, O/X 45문항. `site` 폴더 전체를 내려받아 `index.html`을 열면 된다. 현재는 비공개 준비 단계이며 Pages는 배포하지 않았다.
 
 ## SID 2025·2026 현장 자료
 
