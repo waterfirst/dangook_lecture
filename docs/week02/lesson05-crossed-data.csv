@@ -1,0 +1,9 @@
+scenario,material,equipment,center_cd_m2,right_cd_m2,loss_pct,release
+main,M1,E1,500,480,4,initial
+main,M2,E2,500,440,12,initial
+main,M1,E2,500,445,11,crossed
+main,M2,E1,500,475,5,crossed
+interaction_example,M1,E1,500,480,4,crossed
+interaction_example,M2,E2,500,440,12,crossed
+interaction_example,M1,E2,500,475,5,crossed
+interaction_example,M2,E1,500,475,5,crossed

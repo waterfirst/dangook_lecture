@@ -1,0 +1,31 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>05 | 화면 오른쪽이 어둡다</title>
+<style>
+*{box-sizing:border-box}body{background:#0c1527;color:#eef5ff;margin:0;font:17px/1.7 system-ui,sans-serif}main{max-width:960px;margin:auto;padding:30px 20px}header,section{background:#162542;border:1px solid #365270;padding:20px 24px;border-radius:14px;margin:14px 0}h1,h2,p{margin:0 0 12px}h1{font-size:clamp(1.65rem,5vw,2.8rem);line-height:1.22}.tag,strong,a{color:#75ebd6}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.grid div{background:#0c1527;padding:12px;border-top:3px solid #75ebd6}button,summary{cursor:pointer}button{background:#75ebd6;border:0;border-radius:8px;color:#0c1527;font:inherit;font-weight:700;margin:3px;padding:7px 12px}button[aria-pressed="true"]{background:#ffcb76}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid white;outline-offset:3px}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #587397;text-align:left;padding:6px}svg{max-width:100%;height:auto;display:block;margin-top:12px}.muted{color:#bbcbdd;font-size:.9rem}[hidden]{display:none!important}
+</style><main>
+<header><p class="tag">DISPLAY DESIGN LAB 05 · 단국대 강의 준비 · 25분</p><h1>화면 오른쪽이 어둡다.<br>누구에게 무엇을 물을까?</h1><p>소재·장비·패널 세 팀을 연결하는 가상 품질회의. 특정 제품이나 회사의 실측 자료가 아니다.</p></header>
+<section><h2>01. 첫 30초, 어느 팀에 전화할까?</h2><div class="grid"><div><strong>A: 소재 M1 / 장비 E1</strong><br>중앙 500 · 오른쪽 480 cd/m²</div><div><strong>B: 소재 M2 / 장비 E2</strong><br>중앙 500 · 오른쪽 440 cd/m²</div></div><details><summary>먼저 고르고 해설 열기</summary><p>두 요인이 같이 바뀌었다. 원인부터 묻지 말고 기록을 요청한다. 같은 표시 패턴과 밝기 설정에서, 기준 시료로 계측 위치 차이도 확인한다.</p></details></section>
+<section><h2>02. 부서가 아니라 넘겨줄 결과물</h2><div class="grid"><div><strong>소재</strong><br>로트 검사·보관 이력</div><div><strong>장비</strong><br>레시피·진공 로그·두께 지도</div><div><strong>패널</strong><br>공통 조건의 휘도 지도</div></div><p class="muted">역할의 공개 예: <a href="https://tokki.canon/eng/organic_el/process.html">Canon Tokki 공정</a> · <a href="https://oled.com/solutions/universalpholed-materials/">UDC 소재</a>. 특정 회사 간 납품관계를 표시한 것이 아니다.</p></section>
+<section><h2>03. 조건이 바뀌면 선은 어떻게 달라질까?</h2><p>저하율 = (중앙−오른쪽) ÷ 중앙 ×100. 먼저 빠진 두 조합을 써본 뒤 결과를 연다.</p>
+<button id="reveal" aria-controls="result" aria-expanded="false">교차시험 공개</button>
+<div id="result" hidden><button id="main-case" aria-pressed="true">가상 A: 변화가 비슷함</button><button id="alt-case" aria-pressed="false">가상 B: 조합에 따라 다름</button>
+<svg id="plot" viewBox="0 0 510 250" role="img" aria-labelledby="ct cd"><title id="ct">소재별 E1·E2 휘도 저하율</title><desc id="cd"></desc><g stroke="#587397"><path d="M80 40H400 M80 88H400 M80 136H400 M80 184H400"/></g><g fill="#dbe8ff" font-size="15"><text x="15" y="25">저하율 (%)</text><text x="48" y="45">12</text><text x="56" y="93">8</text><text x="56" y="141">4</text><text x="56" y="189">0</text><text x="118" y="211">E1</text><text x="350" y="211">E2</text><text x="125" y="238" fill="#75ebd6">● M1</text><text x="300" y="238" fill="#ffcb76">■ M2</text></g>
+<path id="m1" fill="none" stroke="#75ebd6" stroke-width="3"/><path id="m2" fill="none" stroke="#ffcb76" stroke-width="3" stroke-dasharray="8 4"/><g id="marks" font-size="15"></g></svg>
+<table><caption>가상 저하율 (%)</caption><thead><tr><th scope="col">소재</th><th scope="col">E1</th><th scope="col">E2</th><th scope="col">차이 (%p)</th></tr></thead><tbody><tr><th scope="row">M1</th><td>4</td><td id="m1e2"></td><td id="diff1"></td></tr><tr><th scope="row">M2</th><td>5</td><td>12</td><td>7</td></tr></tbody></table><p id="summary" aria-live="polite"></p><p class="muted">셀당 한 장으로 산포 미확인. 공정 원인이 확정된 것이 아니다.</p></div></section>
+<section><h2>04. 공개 발표 한 건으로 특허 검색하기</h2><p>별개의 LCD 사례. <a href="https://www.displayweek.org/wp-content/uploads/2026/02/2026-Symposium-Program.pdf">SID 2026 프로그램 54.1</a>에서 기능·문제·제어 검색어를 뽑아본다: dual view / crosstalk / gray scale.</p><details><summary>근거 카드 열기</summary><p><a href="https://patents.google.com/patent/US20260045233A1/en#claims">US 2026/0045233 A1</a>과 <a href="https://patentsgazette.uspto.gov/week38/OG/html/1550-4/US12744015-20260922.html">US 12,744,015 B2</a>는 같은 미국 출원(19/254,251)의 공개·등록 문헌이다. 발표 시연품이 이 특허를 구현했는지는 별도 확인이 필요하다.</p></details></section>
+<section><h2>05. 90초 인수인계</h2><p>관측값 → 통제 조건 → 요청 파일·담당 → 보류할 결론.</p><details><summary>답안 예시</summary><p>가상 A에서 두 소재 모두 E2 조합의 저하율이 7%p 높았다. 같은 측정 조건에서 독립 패널을 추가하고, 장비팀에 레시피와 진공 로그 및 좌표별 두께를 요청한다. 반복 결과가 나오기 전에는 장비 원인 판정을 보류한다.</p></details></section>
+<noscript><p>교차시험 A는 E1→E2에서 M1: 4→11%, M2: 5→12%. B는 M1만 4→5%로 바뀐다.</p></noscript>
+</main><script>
+const el=id=>document.getElementById(id);
+function show(alt){
+ const val=alt?5:11, dy=val-4; const y=v=>184-v*12;
+ el('main-case').setAttribute('aria-pressed',String(!alt));el('alt-case').setAttribute('aria-pressed',String(alt));
+ el('m1').setAttribute('d','M130 '+y(4)+'L360 '+y(val));el('m2').setAttribute('d','M130 '+y(5)+'L360 '+y(12));
+ el('marks').innerHTML=[[130,4,'#75ebd6'],[360,val,'#75ebd6'],[130,5,'#ffcb76'],[360,12,'#ffcb76']].map(([x,v,c],i)=>i<2?'<circle cx="'+x+'" cy="'+y(v)+'" r="5" fill="'+c+'"/>':'<rect x="'+(x-4)+'" y="'+(y(v)-4)+'" width="8" height="8" fill="'+c+'"/>').join('');
+ el('m1e2').textContent=String(val);el('diff1').textContent=String(dy);
+ const msg=alt?'장비 차이 M1 1%p, M2 7%p. 차이의 차이 6%p. 조합별 재현 여부를 확인한다.':'두 소재 모두 E2−E1이 7%p. E2 공정 기록을 우선 확인한다.';
+ el('summary').textContent=msg;el('cd').textContent=msg;
+}
+el('reveal').onclick=()=>{const h=el('result').hidden;el('result').hidden=!h;el('reveal').setAttribute('aria-expanded',String(h));el('reveal').textContent=h?'결과 닫기':'교차시험 공개';};
+el('main-case').onclick=()=>show(false);el('alt-case').onclick=()=>show(true);show(false);
+</script></html>
