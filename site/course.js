@@ -11,7 +11,7 @@
   function body(s){
     if(s.kind==='visual')return window.renderTeachingVisual(s);
     if(s.kind==='video')return window.renderLectureVideo(s);
-    if(s.kind==='photo')return `<div class="panel-photos ${s.images.length===1?'single':''}">${s.images.map(p=>`<figure><a href="${esc(p.src)}" target="_blank" rel="noopener" title="원본 사진 크게 보기"><img src="${esc(p.src)}" alt="${esc(p.year+' · '+p.title)}"></a><figcaption><b>${esc(p.year+' · '+p.title)}</b><span>${esc(p.caption)}</span><a href="${esc(p.source)}" target="_blank" rel="noopener noreferrer">사진: ${esc(p.credit)} · 공식 원문 ↗</a></figcaption></figure>`).join('')}</div>`;
+    if(s.kind==='photo')return `<div class="panel-photos ${s.images.length===1?'single':''}">${s.images.map(p=>`<figure><a href="${esc(p.src)}" target="_blank" rel="noopener" title="원본 사진 크게 보기"><img src="${esc(p.src)}" alt="${esc(p.year+' · '+p.title)}"></a><figcaption><b>${esc(p.year+' · '+p.title)}</b><span>${esc(p.caption)}</span><a href="${esc(p.source)}" target="_blank" rel="noopener noreferrer">자료: ${esc(p.credit)} · 원문 ↗</a></figcaption></figure>`).join('')}</div>`;
     if(s.kind==='cover')return `<p class="lead">${esc(s.lead)}</p><div class="deliverable"><b>오늘의 산출물</b><br>${esc(s.deliverable)}</div>`;
     if(s.kind==='question')return `<p class="lead">${esc(s.lead)}</p><p class="question-box">${esc(s.hint)}</p>`;
     if(s.kind==='columns')return `<div class="columns">${s.columns.map(c=>`<section class="column"><h3>${esc(c[0])}</h3><p>${esc(c[1])}</p><p class="muted">${esc(c[2])}</p></section>`).join('')}</div>`;

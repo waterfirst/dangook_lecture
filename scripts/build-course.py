@@ -13,6 +13,13 @@ visuals=json.loads((ROOT/'course/visuals.json').read_text())
 videos=json.loads((ROOT/'course/videos.json').read_text())
 technical=json.loads((ROOT/'course/technical.json').read_text())
 lessons=[]
+used_photo_hashes=set()
+def unique_photos(items):
+ result=[]
+ for p in items:
+  if p["sha256"] not in used_photo_hashes:
+   used_photo_hashes.add(p["sha256"]);result.append(p)
+ return result
 for n,item in enumerate(outline,1):
  a=soup.select_one(f'article[data-lesson="{n}"]')
  scripts=[dict(title=x.h4.get_text(' ',strip=True),screen=x.select_one('.screen').get_text(' ',strip=True),paragraphs=[p.get_text(' ',strip=True) for p in x.select('.spoken p')]) for x in a.select('.segment')]
@@ -24,7 +31,7 @@ for n,item in enumerate(outline,1):
  def source_refs(refs):return [sid['sources'][k] for k in refs]
  def exhibit(eid):
   x=exhibits[eid];add('exhibit',x['title'],1,year2025=x['a'],year2026=x['b'],point=x['point'],question=x['question'],limit=x['limit'],sources=source_refs(x['refs']),notes=[x['point'],x['limit'],'수업 질문: '+x['question']],evidence='기업 공개 전시 자료 · 사용자 촬영 사진 아님')
-  images=[p for p in photos if p['exhibit']==eid]
+  images=unique_photos([p for p in photos if p['exhibit']==eid])
   if images:
    add('photo',x['title']+' · 패널 사진',1,images=images,question=x['question'],sources=[dict(title=p['credit']+' · '+str(p['year'])+' 공식 사진 원문',url=p['source']) for p in images],notes=[p['caption'] for p in images]+[x['question']],evidence='공식 제공 사진 · 사용자 촬영본 아님 · 촬영 조건이 달라 화질·밝기 실측 비교 불가')
  def paper(rid,part=2):
@@ -37,12 +44,12 @@ for n,item in enumerate(outline,1):
   if v.get('refs'):kw['sources']=source_refs(v['refs'])
   add('visual',v['title'],1,**kw,notes=[v['question'],v.get('note','교육용 개념도. 실제 제품 구조나 시험 데이터와 구분한다.')],evidence='강의용 직접 작성 도식 · 데이터는 화면별 표시')
  for eid in item['exhibits']:exhibit(eid)
- extras=[p for p in photos if p.get('lesson')==n]
- for start in range(0,len(extras),2):
-  pair=extras[start:start+2]
-  add('photo','사진으로 읽는 '+('현장 발표' if all(p['exhibit']=='field' for p in pair) else '전시·패널 시연'),1,images=pair,sources=[dict(title=p['title']+' · 원문',url=p['source']) for p in pair],notes=[p['caption'] for p in pair],evidence='사진별 출처 구분 · 원본을 눌러 확대 · 현장 발표 사진은 독립 실측 근거가 아님')
+ extras=unique_photos([p for p in photos if p.get('lesson')==n])
+ for start in range(0,len(extras)):
+  pair=extras[start:start+1]
+  add('photo',pair[0]['title'],1,images=pair,sources=[dict(title=p['title']+' · 원문',url=p['source']) for p in pair],notes=[p['caption'] for p in pair],evidence=('논문 PDF 초록 영역 · 원문 발췌 · 상세 조건은 본문에서 확인' if pair[0]['exhibit']=='abstract' else '사진별 출처 구분 · 원본을 눌러 확대 · 현장 발표 사진은 독립 실측 근거가 아님'))
  for v in [v for v in videos if v['lesson']==n]:
-  add('video',v['title'],1,**{k:val for k,val in v.items() if k not in ['lesson','title']},sources=[dict(title=v['channel']+' 공식 영상',url='https://www.youtube.com/watch?v='+v['id'])],notes=[v['before'],v['cue'],v['after']],evidence='공식 채널 영상 · 온라인 재생 · 사진/도식으로 오프라인 활동 가능')
+  add('video',v['title'],1,**{k:val for k,val in v.items() if k not in ['lesson','title']},sources=[dict(title=v['channel']+' 공식 영상',url='https://www.youtube.com/watch?v='+v['id'])],notes=[v['before'],v['cue'],v['after']],evidence='공식 영상 일부 발췌 · 로컬 MP4 · 원문 타임코드 표시')
  if n==5:
   paper('R6');paper('R7')
  add('table',item['tableTitle'],3 if n==5 else 2,headers=item['headers'],rows=item['rows'])

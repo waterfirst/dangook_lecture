@@ -31,12 +31,14 @@ jobs:
         uses: actions/checkout@v6
       - name: Validate static lecture package
         run: python3 scripts/check-course.py
-      - name: Require photo publication review
+      - name: Require media publication review
         run: |
           python3 - <<'PYCODE'
           import json
           photos = json.load(open('course/panel-images.json'))
           assert all(p['publicApproved'] for p in photos), 'Review photo publication rights before public deployment; see docs/panel-images.md'
+          videos = json.load(open('course/videos.json'))
+          assert all(v['publicApproved'] for v in videos), 'Review video excerpt publication rights before public deployment'
           PYCODE
       - name: Configure Pages
         uses: actions/configure-pages@v5

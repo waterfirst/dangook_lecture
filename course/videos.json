@@ -2,22 +2,38 @@
   {
     "lesson": 1,
     "id": "8a6Sjz08mlk",
-    "title": "SID 2026 전시장: 제품군을 먼저 찾기",
+    "title": "SID 2026 · 혁신 제품 시연",
     "channel": "LG Display Global",
-    "start": 0,
-    "cue": "공식 설명의 챕터: 00:35 Tandem WOLED / 01:04 Tandem OLED / 01:36 혁신 기술",
-    "before": "전시품을 TV·차량·신기술로 분류할 준비를 한다.",
-    "after": "시연에서 직접 본 것 한 가지와 확인하지 못한 성능 한 가지를 적는다."
+    "start": 96,
+    "cue": "원본 01:36–01:59 혁신 기술 소개 구간. 시연 제품과 적용 용도를 구분한다.",
+    "before": "화면에 등장하는 제품의 표시 방식과 용도를 기록할 준비를 한다.",
+    "after": "시연에서 직접 본 것 한 가지와 확인하지 못한 성능 한 가지를 적는다.",
+    "src": "assets/videos/lg26-innovations.mp4",
+    "poster": "assets/videos/lg26-innovations.jpg",
+    "end": 119,
+    "duration": 23.023,
+    "sha256": "3f5cde7a388ae16d29e0bc23bdfa682cdf3621568bb60cb7c90407ca9b6f47a8",
+    "posterSha256": "e02709c909ba61808ad895843d012bbfe4142796f5399ade6c33db4f06e6f8ff",
+    "publicApproved": false,
+    "rights": "공식 영상 일부 발췌 · 비공개 강의용 · 공개 재배포 허가 미확인"
   },
   {
     "lesson": 2,
     "id": "lX5v2qU-q_g",
     "title": "83형 Tandem WOLED: 사진 다음에 동작 보기",
     "channel": "LG Display Global",
-    "start": 0,
+    "start": 4,
     "cue": "패널과 시연 장면이 나올 때 일시정지한다. 밝기·반사 수치는 공식 설명과 대조한다.",
     "before": "휘도와 반사율을 구분해서 기록한다.",
-    "after": "카메라 영상만으로 4,500 nit를 측정했다고 말할 수 없는 이유를 설명한다."
+    "after": "카메라 영상만으로 4,500 nit를 측정했다고 말할 수 없는 이유를 설명한다.",
+    "src": "assets/videos/lg26-83inch.mp4",
+    "poster": "assets/videos/lg26-83inch.jpg",
+    "end": 30,
+    "duration": 26.026,
+    "sha256": "ee64e86d585227364d1b9d6e2839c83fd86ae5bcaca420646c7ebdb2d811c014",
+    "posterSha256": "346ea14f84ff6f84728a45dec5b8747b9dad9f397b4bcc8eb81038991eb61ed3",
+    "publicApproved": false,
+    "rights": "공식 영상 일부 발췌 · 비공개 강의용 · 공개 재배포 허가 미확인"
   },
   {
     "lesson": 3,
@@ -27,27 +43,51 @@
     "start": 35,
     "cue": "00:35부터: Tandem WOLED 제품군을 관찰한다. 기술 이름과 최종 제품을 따로 쓴다.",
     "before": "제품명·구조·공정의 세 칸을 만든다.",
-    "after": "영상에 없는 공정 수율은 빈칸으로 둔다."
+    "after": "영상에 없는 공정 수율은 빈칸으로 둔다.",
+    "src": "assets/videos/lg26-woled.mp4",
+    "poster": "assets/videos/lg26-woled.jpg",
+    "end": 64,
+    "duration": 29.07,
+    "sha256": "b76391bbf76baeeac4980c50bc0bd1fba37e4c5ee7d4a530f0be2a7333a8c3d8",
+    "posterSha256": "23f7bc236612004e9e30786c7a463c90d97fbdf20cf3880f6231ef16df1d48b5",
+    "publicApproved": false,
+    "rights": "공식 영상 일부 발췌 · 비공개 강의용 · 공개 재배포 허가 미확인"
   },
   {
     "lesson": 4,
     "id": "CM3LieVSe50",
     "title": "차량용 3세대 Tandem OLED 시연",
     "channel": "LG Display Global",
-    "start": 0,
+    "start": 3,
     "cue": "공식 설명에 AI 생성 이미지 포함이 명시되어 있다. 설명용 이미지와 실제 시연을 구분한다.",
     "before": "내구·밝기·전력의 세 질문을 준비한다.",
-    "after": "실차 적용 전에 추가할 온도·외광·시간 시험을 적는다."
+    "after": "실차 적용 전에 추가할 온도·외광·시간 시험을 적는다.",
+    "src": "assets/videos/lg26-automotive.mp4",
+    "poster": "assets/videos/lg26-automotive.jpg",
+    "end": 25,
+    "duration": 22.022,
+    "sha256": "cf16090b7495f188c62c4c5aca4131726ad6718f7e4759e14605e64f8df99b7c",
+    "posterSha256": "f3a55b95afa33dc30dcb34232773ca842d44c78b6f222fad2aec92ab0be3c91a",
+    "publicApproved": false,
+    "rights": "공식 영상 일부 발췌 · 비공개 강의용 · 공개 재배포 허가 미확인"
   },
   {
     "lesson": 8,
     "id": "9AcsRuGtZRQ",
     "title": "Sensor OLED: 접촉·표시·측면 관찰",
     "channel": "Samsung Display",
-    "start": 0,
+    "start": 2,
     "cue": "손가락 접촉과 관측 각도 변화 장면에서 멈추고 보이는 정보만 기록한다.",
     "before": "생체 신호 측정과 시야각 제어를 다른 기능으로 구분한다.",
-    "after": "시연 성공과 의료 정확도 검증의 차이를 한 문장으로 쓴다."
+    "after": "시연 성공과 의료 정확도 검증의 차이를 한 문장으로 쓴다.",
+    "src": "assets/videos/sd26-sensor.mp4",
+    "poster": "assets/videos/sd26-sensor.jpg",
+    "end": 17,
+    "duration": 15.015,
+    "sha256": "a55aee4cd1830fb016a207f06c4a643422369698e3bbaba8d88863f35ee0e9c0",
+    "posterSha256": "0642fec9f7214551ce9dd380f85046ffeddba79e5bc6c4aa81f1175dfd340c8b",
+    "publicApproved": false,
+    "rights": "공식 영상 일부 발췌 · 비공개 강의용 · 공개 재배포 허가 미확인"
   },
   {
     "lesson": 9,
@@ -57,6 +97,14 @@
     "start": 119,
     "cue": "01:59 연구 결과 소개 챕터부터. 발표를 들은 경험과 자신이 수행한 일을 구분한다.",
     "before": "문제·근거·시험·한계 네 칸을 준비한다.",
-    "after": "영상 관찰을 바탕으로 90초 답변을 구성하고 동료가 근거를 점검한다."
+    "after": "영상 관찰을 바탕으로 90초 답변을 구성하고 동료가 근거를 점검한다.",
+    "src": "assets/videos/lg26-research.mp4",
+    "poster": "assets/videos/lg26-research.jpg",
+    "end": 145,
+    "duration": 26.067,
+    "sha256": "1bea87105f6402d7e338a64732db99022b7e3f618623c0d8118f85da95568fa3",
+    "posterSha256": "49007f9e9c741e86b8bfa9de82166caa4208af13a36ed87d5d3bcf5fdb71ed69",
+    "publicApproved": false,
+    "rights": "공식 영상 일부 발췌 · 비공개 강의용 · 공개 재배포 허가 미확인"
   }
 ]
