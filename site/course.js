@@ -9,6 +9,8 @@
   function go(l,s){const lesson=lessons[Math.max(0,Math.min(8,l))];const safe=Math.max(0,Math.min(lesson.slides.length-1,s));location.hash=`lesson-${lesson.number}/slide-${safe+1}`;}
   function move(delta){go(lessonIndex,slideIndex+delta);}
   function body(s){
+    if(s.kind==='visual')return window.renderTeachingVisual(s);
+    if(s.kind==='video')return window.renderLectureVideo(s);
     if(s.kind==='photo')return `<div class="panel-photos ${s.images.length===1?'single':''}">${s.images.map(p=>`<figure><a href="${esc(p.src)}" target="_blank" rel="noopener" title="원본 사진 크게 보기"><img src="${esc(p.src)}" alt="${esc(p.year+' · '+p.title)}"></a><figcaption><b>${esc(p.year+' · '+p.title)}</b><span>${esc(p.caption)}</span><a href="${esc(p.source)}" target="_blank" rel="noopener noreferrer">사진: ${esc(p.credit)} · 공식 원문 ↗</a></figcaption></figure>`).join('')}</div>`;
     if(s.kind==='cover')return `<p class="lead">${esc(s.lead)}</p><div class="deliverable"><b>오늘의 산출물</b><br>${esc(s.deliverable)}</div>`;
     if(s.kind==='question')return `<p class="lead">${esc(s.lead)}</p><p class="question-box">${esc(s.hint)}</p>`;
@@ -28,12 +30,14 @@
     $('home').hidden=true;$('presentation').hidden=false;$('slide').className=s.kind+'-slide';$('slide').dataset.kind=s.kind;$('slide').dataset.lesson=String(l.number);$('slide').dataset.slide=String(slideIndex+1);
     $('slide').innerHTML=`<div class="slide-kicker">${l.week}주차 · ${l.number}차시${s.kind==='quiz'?' · O/X '+s.number+'/5':''}</div><h1 class="slide-title">${esc(s.title)}</h1><div class="slide-body">${body(s)}</div><div class="slide-foot">${esc(s.evidence||'기존 강의안 기반 · 공개 자료와 수업용 가정 구분')} · 출처는 상단 버튼에서 확인</div>`;
     $('slide').scrollTop=0;$('lesson-label').textContent=l.number+'차시 · '+l.title;$('slide-number').value=slideIndex+1;$('slide-number').max=l.slides.length;$('slide-total').textContent='/ '+l.slides.length;$('phase').textContent=phase(l,s)+' · 구간 전체 시간';$('prev').disabled=slideIndex===0;$('next').disabled=slideIndex===l.slides.length-1;$('progress').style.setProperty('--progress',((slideIndex+1)/l.slides.length*100)+'%');
+    if(s.kind==='visual')window.bindTeachingVisual();
+    if(s.kind==='video')window.bindLectureVideo(s);
     if(s.kind==='quiz')$('reveal-answer').addEventListener('click',showAnswer);
     document.title=l.number+'차시 · '+s.title;if($('source-dialog').open)$('source-dialog').close();syncPresenter();
   }
   function openSources(){$('dialog-title').textContent='이 화면의 출처';const s=current();$('source-list').innerHTML='<ul>'+s.sources.map(x=>`<li><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.title)}</a></li>`).join('')+'</ul>'+(s.evidence?`<p><b>확인 범위:</b> ${esc(s.evidence)}</p>`:'');$('source-dialog').showModal();}
   function openPresenter(){presenterWindow=window.open(`presenter.html#lesson-${lessonIndex+1}/slide-${slideIndex+1}`,'dankook-lecture-presenter','width=1180,height=900');if(!presenterWindow){notify('팝업을 허용하면 발표자 창을 열 수 있어요.');return;}syncPresenter();}
-  $('lessons').innerHTML=[1,2,3].map(w=>`<h2 class="week-heading">${w}주차 · ${['전시와 산업지도','제품 선택과 특허','공개 근거와 직무'][w-1]}</h2><div class="lesson-grid">${lessons.filter(l=>l.week===w).map(l=>`<a class="lesson-card" href="#lesson-${l.number}/slide-1"><span class="num">SESSION ${String(l.number).padStart(2,'0')}</span><h3>${esc(l.title)}</h3><p>25분 · ${l.slides.length}장 · O/X 5문항 →</p></a>`).join('')}</div>`).join('');
+  $('lessons').innerHTML=[1,2,3].map(w=>`<h2 class="week-heading">${w}주차 · ${['전시와 산업지도','제품 선택과 특허','공개 근거와 직무'][w-1]}</h2><div class="lesson-grid">${lessons.filter(l=>l.week===w).map(l=>`<a class="lesson-card" href="#lesson-${l.number}/slide-1"><span class="num">SESSION ${String(l.number).padStart(2,'0')}</span><h3>${esc(l.title)}</h3><p>25분 기본안 + 심화 · ${l.slides.length}장 · O/X 5문항 →</p></a>`).join('')}</div>`).join('');
   $('menu').onclick=()=>{location.hash='';};$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);const jump=()=>{const n=Number($('slide-number').value);if(Number.isFinite(n))go(lessonIndex,n-1);};$('jump').onclick=jump;$('slide-number').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();jump();}};$('sources').onclick=openSources;$('close-sources').onclick=()=>$('source-dialog').close();$('presenter').onclick=openPresenter;$('inline-notes').onclick=()=>{const l=lessons[lessonIndex],s=current();$('dialog-title').textContent='이 화면의 강사용 대본';$('source-list').innerHTML=(s.notes||l.scripts[s.part].paragraphs).map(t=>`<p>${esc(t)}</p>`).join('');$('source-dialog').showModal();};
   $('fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch{notify('이 환경에서는 브라우저의 전체 화면 기능을 사용해 주세요.');}};
   function blank(){if($('presentation').hidden)return;$('blackout').hidden=!$('blackout').hidden;}$('unblank').onclick=blank;

@@ -12,7 +12,7 @@
 
 ## 3주 9차시 전체 HTML 발표
 
-**[강의 시작](site/index.html)** · **[사용법·공개 전환 안내](site/guide.html)** · [구성과 검증 기록](docs/html-lecture.md). 공식 패널 사진 8장·사진 슬라이드 10장을 포함한 총 144장, 전체 대본 54구간, O/X 45문항. `site` 폴더 전체를 내려받아 `index.html`을 열면 된다. 현재는 비공개 준비 단계이며 Pages는 배포하지 않았다.
+**[강의 시작](site/index.html)** · **[사용법·공개 전환 안내](site/guide.html)** · [사진·영상·기술 모음](site/media.html) · [구성과 검증 기록](docs/html-lecture.md). 사진 33장·도식/도표 33개·공식 영상 4편을 포함한 총 198장, 전체 대본 54구간, O/X 45문항. `site` 폴더 전체를 내려받아 `index.html`을 열면 된다. 현재는 비공개 준비 단계이며 Pages는 배포하지 않았다.
 
 ## SID 2025·2026 현장 자료
 
@@ -46,3 +46,5 @@
 - 참고 축: [SID 2026 공식 심포지엄 프로그램](https://www.displayweek.org/wp-content/uploads/2026/02/2026-Symposium-Program.pdf), [SID 산업상](https://www.sid.org/Awards/Display-Industry-Awards), [WIPO PATENTSCOPE](https://www.wipo.int/en/web/patentscope/), [USPTO 검색](https://www.uspto.gov/patents/search). 공개 프로그램은 발표 주제, 기업 자료는 공개 주장, 특허는 문헌의 공개 내용을 확인하는 데 사용한다.
 - 공개 자료와 강의용 가상 수치를 구분한다. 시연을 양산 실적으로, 특허를 현재 제품 적용으로, 개별 공고를 산업 전체 채용 규모로 해석하지 않는다. 비공개 현장 메모·회사 내부 자료·개인정보 및 권리가 확인되지 않은 사진·논문 그림은 공개 배포하지 않는다. 비공개 강의에 추가한 공식 사진은 별도 대장과 공개 전 검토 대상으로 관리한다.
 - 9차시는 제안용 범위, 27차시는 내부 검토용 확장안이다. 대학이나 플랫폼의 공식 강의 배정, 촬영 확정 또는 대외 배포를 뜻하지 않는다.
+
+[논문·특허·2026년 최신 업체 기술 보강 기록](docs/visual-technical-upgrade.md): 원문 위치와 검증 한계를 함께 확인한다.

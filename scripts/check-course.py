@@ -5,7 +5,7 @@ from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import unquote,urlsplit
 ROOT=Path(__file__).resolve().parents[1];site=ROOT/'site'
-allowed={'index.html','course.css','course.js','course-data.js','presenter.html','presenter.js','notes.html','notes.js','guide.html','.nojekyll'}
+allowed={'index.html','media.html','media.js','course.css','course.js','visuals.js','course-data.js','presenter.html','presenter.js','notes.html','notes.js','guide.html','.nojekyll'}
 photos=json.loads((ROOT/'course/panel-images.json').read_text())
 allowed.update(p['src'] for p in photos)
 for p in photos:
@@ -26,6 +26,10 @@ for n,l in enumerate(data['lessons'],1):
  for s in l['slides']:
   assert 0<=s['part']<=5
   assert all(urlsplit(x['url']).scheme in ('https','http') for x in s['sources'])
+  if s['kind']=='photo':
+   assert all((site/p['src']).is_file() and p['src'] in allowed for p in s['images'])
+  if s['kind']=='video':
+   assert re.fullmatch(r'[A-Za-z0-9_-]{11}',s['id']) and s['before'] and s['after']
  slides+=len(l['slides']);quizzes+=len(q)
 class Links(HTMLParser):
  def handle_starttag(self,tag,attrs):

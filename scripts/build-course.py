@@ -9,6 +9,9 @@ outline=json.loads((ROOT/'course/outline.json').read_text())
 sid=json.loads((ROOT/'docs/sid-exhibits-research.json').read_text())
 exhibits={x['id']:x for x in sid['exhibits']};research={x['id']:x for x in sid['presentations']}
 photos=json.loads((ROOT/'course/panel-images.json').read_text())
+visuals=json.loads((ROOT/'course/visuals.json').read_text())
+videos=json.loads((ROOT/'course/videos.json').read_text())
+technical=json.loads((ROOT/'course/technical.json').read_text())
 lessons=[]
 for n,item in enumerate(outline,1):
  a=soup.select_one(f'article[data-lesson="{n}"]')
@@ -29,13 +32,26 @@ for n,item in enumerate(outline,1):
  add('cover',item['title'],0,lead=goals[0],deliverable=goals[2],week=(n-1)//3+1)
  add('question',item['hook'],0,lead='20초 동안 자신의 판단과 그 이유를 한 줄로 적어 보세요.',hint='관찰 / 공개 근거 / 아직 모르는 점')
  add('columns',item['coreTitle'],1,columns=item['columns'])
+ for v in [v for v in visuals if v['lesson']==n]:
+  kw={k:val for k,val in v.items() if k not in ['lesson','title','refs']}
+  if v.get('refs'):kw['sources']=source_refs(v['refs'])
+  add('visual',v['title'],1,**kw,notes=[v['question'],v.get('note','교육용 개념도. 실제 제품 구조나 시험 데이터와 구분한다.')],evidence='강의용 직접 작성 도식 · 데이터는 화면별 표시')
  for eid in item['exhibits']:exhibit(eid)
+ extras=[p for p in photos if p.get('lesson')==n]
+ for start in range(0,len(extras),2):
+  pair=extras[start:start+2]
+  add('photo','사진으로 읽는 '+('현장 발표' if all(p['exhibit']=='field' for p in pair) else '전시·패널 시연'),1,images=pair,sources=[dict(title=p['title']+' · 원문',url=p['source']) for p in pair],notes=[p['caption'] for p in pair],evidence='사진별 출처 구분 · 원본을 눌러 확대 · 현장 발표 사진은 독립 실측 근거가 아님')
+ for v in [v for v in videos if v['lesson']==n]:
+  add('video',v['title'],1,**{k:val for k,val in v.items() if k not in ['lesson','title']},sources=[dict(title=v['channel']+' 공식 영상',url='https://www.youtube.com/watch?v='+v['id'])],notes=[v['before'],v['cue'],v['after']],evidence='공식 채널 영상 · 온라인 재생 · 사진/도식으로 오프라인 활동 가능')
  if n==5:
   paper('R6');paper('R7')
  add('table',item['tableTitle'],3 if n==5 else 2,headers=item['headers'],rows=item['rows'])
  for rid in item['research']:
   if n==5 and rid in ['R6','R7']:continue
   paper(rid,3 if n==5 else 2)
+ for v in [v for v in technical if v['lesson']==n]:
+  kw={k:val for k,val in v.items() if k not in ['lesson','title','notes']}
+  add('visual',v['title'],2,**kw,notes=v.get('notes',[v['question'],v['note']]),evidence='기술 심화 · 출처 위치 명시 · 법률/침해 판단 및 독립 실험 검증 아님')
  add('activity','직접 판단하고 근거를 남기기',3,steps=item['task'],output=goals[2],evidence='수업용 활동 · 실측 결과가 아닌 제안')
  add('summary','오늘 남길 세 문장',4,points=item['summary'])
  for qi,q in enumerate(a.select('.quiz li'),1):

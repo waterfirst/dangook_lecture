@@ -1,0 +1,458 @@
+[
+  {
+    "lesson": 1,
+    "title": "SID 2026 54-1 · Sharp 듀얼뷰 LCD",
+    "viz": "flow",
+    "sources": [
+      {
+        "title": "Sugita 외 · §2, §3.1–3.2 · pp.747–748",
+        "url": "https://github.com/waterfirst/sid-display-week-2026/blob/120b88cc6ddc5805cd1a4a665e35d4a85cae92ac/papers/54-1.txt"
+      }
+    ],
+    "note": "Sugita 외 · §2, §3.1–3.2 · pp.747–748 · 원문 요약/직접 작성 도식 · 독립 재현 검증 아님",
+    "nodes": [
+      "340 PPI 패널",
+      "수직 배리어",
+      "좌우 영상 분리",
+      "듀얼피크 BLU",
+      "사용자 구분 터치"
+    ],
+    "details": [
+      "11.8형 기반",
+      "시차를 이용",
+      "유효 170 PPI",
+      "누설 억제 목표",
+      "Dual View Touch"
+    ],
+    "question": "해상도와 크로스토크를 동시에 개선하려면 어떤 광학·구동 조건을 측정할까?"
+  },
+  {
+    "lesson": 2,
+    "title": "SID 2026 26-1 · TCL CSOT 잉크젯 OLED",
+    "viz": "flow",
+    "sources": [
+      {
+        "title": "Cao 외 · §2 · Fig.1–3 · pp.358–359",
+        "url": "https://github.com/waterfirst/sid-display-week-2026/blob/120b88cc6ddc5805cd1a4a665e35d4a85cae92ac/papers/26-1.txt"
+      }
+    ],
+    "note": "Cao 외 · §2 · Fig.1–3 · pp.358–359 · 원문 요약/직접 작성 도식 · 독립 재현 검증 아님",
+    "nodes": [
+      "표면 전처리",
+      "잉크 토출",
+      "진공 건조",
+      "베이크",
+      "막 균일도 검사"
+    ],
+    "details": [
+      "계면 조건",
+      "위치·부피",
+      "커피링 억제",
+      "용매 제거",
+      "모서리와 중앙"
+    ],
+    "question": "친수성 Bank1과 소수성 Bank2, 하부 평탄화가 각각 어떤 문제를 줄이는가?",
+    "notes": [
+      "원문은 14형 2880×1800 LTPS AMOLED를 보고한다. Bank1은 같은 색 영역의 잉크 흐름, Bank2는 다른 색 잉크의 혼합 방지 역할이다.",
+      "하부 금속 단차를 유기층으로 보완하고 R-corner 인쇄 레시피를 개선한다. 공정 보고와 모든 양산 조건의 수율 보장은 구분한다."
+    ]
+  },
+  {
+    "lesson": 3,
+    "title": "2026-08 · LG FLiPP: FMM 없는 패터닝",
+    "viz": "matrix",
+    "sources": [
+      {
+        "title": "LG Display 공식 발표 · 2026-08-19",
+        "url": "https://www.lgdisplay.com/eng/company/media-center/latest-news?contentId=5569"
+      }
+    ],
+    "note": "LG Display 공식 발표 · 2026-08-19 · 원문 요약/직접 작성 도식 · 독립 재현 검증 아님",
+    "headers": [
+      "항목",
+      "업체 설명",
+      "검증 질문"
+    ],
+    "rows": [
+      [
+        "구조·공정",
+        "RGB 형성 + 광리소그래피",
+        "유기층 손상·정렬·잔류물은?"
+      ],
+      [
+        "성능",
+        "밝기 1.6배 / 수명 2.4배",
+        "동일 조건의 기준 소자는?"
+      ],
+      [
+        "생산",
+        "8.5세대 원장 활용",
+        "수율과 원장 활용률은 다른가?"
+      ]
+    ],
+    "question": "FMM-less라는 공통점만으로 FLiPP와 ViP를 동일 공정이라고 할 수 있을까?"
+  },
+  {
+    "lesson": 3,
+    "title": "2026-05 · Visionox ALD all-oxide",
+    "viz": "matrix",
+    "sources": [
+      {
+        "title": "Visionox 공식 발표 · 2026-05-07",
+        "url": "https://www.visionox.com/en/contents/191/674.html"
+      }
+    ],
+    "note": "Visionox 공식 발표 · 2026-05-07 · 원문 요약/직접 작성 도식 · 독립 재현 검증 아님",
+    "headers": [
+      "설명 층위",
+      "발표 내용",
+      "추가 검증"
+    ],
+    "rows": [
+      [
+        "TFT",
+        "단일 게이트 이동도 >50 cm²/V·s",
+        "추출법·바이어스·편차"
+      ],
+      [
+        "패널",
+        "6.39형 점등",
+        "화소 균일도·저주사율 안정성"
+      ],
+      [
+        "공정",
+        "4.5세대 라인 검증 주장",
+        "장기 신뢰성·고세대 확장"
+      ]
+    ],
+    "question": "높은 이동도 하나만으로 저전력·수명·양산성을 모두 결론 낼 수 있을까?"
+  },
+  {
+    "lesson": 4,
+    "title": "SID 2026 61-3 · 숨겨지는 MicroLED",
+    "viz": "flow",
+    "sources": [
+      {
+        "title": "Baek 외 · §2–3 · Fig.3, Table1 · pp.857–858",
+        "url": "https://github.com/waterfirst/sid-display-week-2026/blob/120b88cc6ddc5805cd1a4a665e35d4a85cae92ac/papers/61-3.txt"
+      }
+    ],
+    "note": "Baek 외 · §2–3 · Fig.3, Table1 · pp.857–858 · 원문 요약/직접 작성 도식 · 독립 재현 검증 아님",
+    "nodes": [
+      "소형 발광부",
+      "반사층 패터닝",
+      "배경색 분리",
+      "투명 무늬 필름",
+      "켜짐/꺼짐 평가"
+    ],
+    "details": [
+      "10.4형·200 PPI",
+      "칩 위치 고려",
+      "패널 쪽 형성",
+      "전면 패턴",
+      "PoC 검증"
+    ],
+    "question": "배경색과 무늬를 분리하면 광 손실 경로가 어떻게 달라질까?",
+    "notes": [
+      "PoC는 10.4형 200 PPI 패널을 사용한다. 각 화소에는 직경 10 μm 청색 수직형 MicroLED 칩 두 개를 사용했다고 기술한다.",
+      "Table1에서 기준 패널 대비 배경색만 적용한 경우 110%, 무늬 필름 포함 시 96% 상대 효율을 보고한다. 동일 전력 비교이며 제품 전체의 절대 효율이 아니다.",
+      "OHP 필름의 공기층 문제를 보고하고 필름/접착 개선 연구를 남긴다."
+    ]
+  },
+  {
+    "lesson": 4,
+    "title": "SID 2026 77-2 · 눈 추적 라이트필드 HUD",
+    "viz": "flow",
+    "sources": [
+      {
+        "title": "Jin 외 · 초록, §1, Fig.2",
+        "url": "https://github.com/waterfirst/sid-display-week-2026/blob/120b88cc6ddc5805cd1a4a665e35d4a85cae92ac/papers/77-2.txt"
+      }
+    ],
+    "note": "Jin 외 · 초록, §1, Fig.2 · 원문 요약/직접 작성 도식 · 독립 재현 검증 아님",
+    "nodes": [
+      "눈 위치 추적",
+      "시점 영상 배분",
+      "라이트필드 광원",
+      "투사·윈드실드",
+      "운전자 눈"
+    ],
+    "details": [
+      "동적 입력",
+      "화소 자원 배분",
+      "입체 정보",
+      "광학 경로",
+      "시야·크로스토크"
+    ],
+    "question": "15°×5°, 76.8 PPD, 1.7% 크로스토크 보고에 추적 지연·눈 위치 이탈 시험이 더 필요한 이유는?"
+  },
+  {
+    "lesson": 4,
+    "title": "SID 이후 · 삼성 Wide View / Stretchable",
+    "viz": "matrix",
+    "sources": [
+      {
+        "title": "Samsung Display · IMID 2026 공식 발표",
+        "url": "https://news.samsungdisplay.com/34512?type=main"
+      }
+    ],
+    "note": "Samsung Display · IMID 2026 공식 발표 · 원문 요약/직접 작성 도식 · 독립 재현 검증 아님",
+    "headers": [
+      "기술",
+      "설명",
+      "수업에서 볼 것"
+    ],
+    "rows": [
+      [
+        "Wide View OLED",
+        "유기 발광층 소재·구조 재설계",
+        "접힘부와 정면의 휘도"
+      ],
+      [
+        "20형 Stretchable",
+        "두 패널을 타일링",
+        "경계부·변형 연속성"
+      ],
+      [
+        "공통 검증",
+        "시야각·형상·동작 조건",
+        "사진에서 수명을 추정하지 않기"
+      ]
+    ],
+    "question": "2026년 5월 SID 시연과 이후 IMID 공개를 시간축에서 분리해 설명하자."
+  },
+  {
+    "lesson": 5,
+    "title": "SID 2026 61-3 · 상대 효율을 다시 그리기",
+    "viz": "matrix",
+    "sources": [
+      {
+        "title": "Baek 외 · Table1 · p.858",
+        "url": "https://github.com/waterfirst/sid-display-week-2026/blob/120b88cc6ddc5805cd1a4a665e35d4a85cae92ac/papers/61-3.txt"
+      }
+    ],
+    "note": "Baek 외 · Table1 · p.858 · 원문 요약/직접 작성 도식 · 독립 재현 검증 아님",
+    "headers": [
+      "조건",
+      "상대 효율",
+      "비교 범위"
+    ],
+    "rows": [
+      [
+        "기준 패널",
+        "100%",
+        "같은 전력 기준"
+      ],
+      [
+        "배경색만 적용",
+        "110%",
+        "PoC 배경층 조건"
+      ],
+      [
+        "투명 무늬 필름까지",
+        "96%",
+        "해당 PoC의 최종 조합"
+      ]
+    ],
+    "question": "110% → 96%는 어느 구성요소를 추가한 변화인가? 절대 광효율과 구분하자."
+  },
+  {
+    "lesson": 6,
+    "title": "특허 US9857640B2 · 청구항 1의 연결",
+    "viz": "matrix",
+    "sources": [
+      {
+        "title": "US9857640B2 · Claim1; US15/132,309",
+        "url": "https://patents.google.com/patent/US9857640B2/en"
+      }
+    ],
+    "note": "US9857640B2 · Claim1; US15/132,309 · 원문 요약/직접 작성 도식 · 독립 재현 검증 아님",
+    "headers": [
+      "요소",
+      "청구항의 관계",
+      "읽기 포인트"
+    ],
+    "rows": [
+      [
+        "스위칭 소자",
+        "게이트선·데이터선 연결",
+        "회로 연결 먼저"
+      ],
+      [
+        "제1·제2 화소 전극",
+        "스위칭 소자 연결·서로 중첩",
+        "위치와 연결 구분"
+      ],
+      [
+        "제3 화소 전극",
+        "제1 전극과 중첩·floating",
+        "직접 연결로 오독하지 않기"
+      ]
+    ],
+    "question": "공개공보 US20160370665A1과 등록공보를 문헌 두 건·같은 미국 출원으로 기록하자."
+  },
+  {
+    "lesson": 7,
+    "title": "특허 US20250098497A1 · Claim 1 요소 지도",
+    "viz": "flow",
+    "sources": [
+      {
+        "title": "US20250098497A1 · Claim1 · 2025-03-20 공개",
+        "url": "https://patents.google.com/patent/US20250098497A1/en"
+      }
+    ],
+    "note": "US20250098497A1 · Claim1 · 2025-03-20 공개 · 원문 요약/직접 작성 도식 · 독립 재현 검증 아님",
+    "nodes": [
+      "기판·정의막",
+      "제1 개구 OLED",
+      "차광층·제2 개구",
+      "컬러 필터",
+      "고굴절률층"
+    ],
+    "details": [
+      "개구부 정의",
+      "전극·발광층",
+      "개구 중첩",
+      "제2 개구 중첩",
+      "볼록 렌즈 형상"
+    ],
+    "question": "이는 청구항 요소의 읽기 순서다. 이 순서를 실제 제조 공정 순서로 해석하면 왜 틀릴까?"
+  },
+  {
+    "lesson": 7,
+    "title": "특허 · 독립항과 종속항을 섞지 않기",
+    "viz": "matrix",
+    "sources": [
+      {
+        "title": "US20250098497A1 · Claims1,2,4,5,8,9",
+        "url": "https://patents.google.com/patent/US20250098497A1/en"
+      }
+    ],
+    "note": "US20250098497A1 · Claims1,2,4,5,8,9 · 원문 요약/직접 작성 도식 · 독립 재현 검증 아님",
+    "headers": [
+      "기준",
+      "추가되는 요소",
+      "학생 확인"
+    ],
+    "rows": [
+      [
+        "Claim1",
+        "기본 구조 조합",
+        "볼록 고굴절률층 포함"
+      ],
+      [
+        "Claim2",
+        "터치 전극",
+        "Claim1 자체와 구분"
+      ],
+      [
+        "Claims4–5",
+        "오버코트·굴절률 관계",
+        "종속 관계 확인"
+      ],
+      [
+        "Claims8–9",
+        "봉지·터치스크린층",
+        "연결된 청구항 읽기"
+      ]
+    ],
+    "question": "독립항에 없는 하프톤 마스크를 논문에서 가져와 필수 요소라고 쓰지 않았는가?"
+  },
+  {
+    "lesson": 8,
+    "title": "SID 2026 69-3 · 편광 모델의 입력 지도",
+    "viz": "flow",
+    "sources": [
+      {
+        "title": "Rosen 외 · §2–4 · pp.957–958",
+        "url": "https://github.com/waterfirst/sid-display-week-2026/blob/120b88cc6ddc5805cd1a4a665e35d4a85cae92ac/papers/69-3.txt"
+      }
+    ],
+    "note": "Rosen 외 · §2–4 · pp.957–958 · 원문 요약/직접 작성 도식 · 독립 재현 검증 아님",
+    "nodes": [
+      "다층 필름 계산",
+      "Mueller 데이터",
+      "광선추적 결합",
+      "교차 편광 검증",
+      "차량 광학 사례"
+    ],
+    "details": [
+      "각도·파장·앞뒤",
+      "편광 상태 전달",
+      "LightTools / Speos",
+      "모델 대조",
+      "열·영상 분석"
+    ],
+    "question": "입사각·방위각·파장·필름 방향 중 빠진 입력이 있으면 무엇이 달라질까?",
+    "notes": [
+      "저자는 다층막 계산 결과를 Mueller 행렬 표로 만들고 광선추적에 결합한다. 일반적인 s/p 투과율 표와 비교한다.",
+      "HUD 사례는 태양광 입력을 외부 윈드실드 50,000 lux로 설정하고 PGU 유입 광속을 1.2 W에서 0.14 W로 줄인 시뮬레이션을 보고한다. 실차 실측값이 아니다."
+    ]
+  },
+  {
+    "lesson": 9,
+    "title": "SID 2026 109-3 · 지연은 패널만의 문제가 아니다",
+    "viz": "flow",
+    "sources": [
+      {
+        "title": "Jonson 외 · 초록, §1–2",
+        "url": "https://github.com/waterfirst/sid-display-week-2026/blob/120b88cc6ddc5805cd1a4a665e35d4a85cae92ac/papers/109-3.txt"
+      }
+    ],
+    "note": "Jonson 외 · 초록, §1–2 · 원문 요약/직접 작성 도식 · 독립 재현 검증 아님",
+    "nodes": [
+      "사용자 입력",
+      "렌더링",
+      "버퍼·동기화",
+      "화면 갱신",
+      "눈에 도달"
+    ],
+    "details": [
+      "시간 시작",
+      "화소 생성",
+      "프레임 대기",
+      "scanout",
+      "click-to-photon"
+    ],
+    "question": "논문의 2 ms 미만 프로토타입 결과와 패널의 GtG 응답시간은 왜 같은 지표가 아닐까?",
+    "notes": [
+      "프레임 없는 렌더-디스플레이 통합은 프레임 버퍼와 동기화 지연을 줄이는 연구다. 저자는 프로토타입의 click-to-photon 지연을 2 ms 미만으로 보고한다.",
+      "게임·콘텐츠·상용 하드웨어 전반에 동일 수치가 보장된다는 뜻은 아니다. 측정 시작점과 끝점을 먼저 확인한다."
+    ]
+  },
+  {
+    "lesson": 9,
+    "title": "2026-11 · LG GIP 집적화: 기사와 특허 구분",
+    "viz": "matrix",
+    "sources": [
+      {
+        "title": "LG Display 공식 발표 · 2026-11-10",
+        "url": "https://m.lgdisplay.com/kor/company/media-center/latest-news?contentId=5595"
+      }
+    ],
+    "note": "LG Display 공식 발표 · 2026-11-10 · 원문 요약/직접 작성 도식 · 독립 재현 검증 아님",
+    "headers": [
+      "업체 설명",
+      "발표값",
+      "현재 확인 범위"
+    ],
+    "rows": [
+      [
+        "중복 회로를 공통 회로로 통합",
+        "트랜지스터 수 74% 감소",
+        "공식 보도자료"
+      ],
+      [
+        "GIP 면적 축소",
+        "약 40% 감소",
+        "독립 재현 안 함"
+      ],
+      [
+        "베젤 폭 축소",
+        "약 34% 감소",
+        "수상 특허번호 미확인"
+      ]
+    ],
+    "question": "기술 설명을 읽은 것과 특정 특허의 청구항을 확인한 것을 분리해 보고하자."
+  }
+]
