@@ -33,6 +33,10 @@
 
 **6차시: 검색 결과 다섯 줄, 특허는 몇 건일까?** [문헌 카드 HTML](lecture/lesson06-patent-cards.html) · [25분 촬영표](docs/week02/lesson06-teleprompter.md) · [학생 활동지·채점표](docs/week02/lesson06-worksheet.md) · [공개 근거 대장](docs/week02/lesson06-evidence.md) · [문헌 CSV](docs/week02/lesson06-patent-cards.csv) · [가상 휘도 CSV](docs/week02/lesson06-mode-demo.csv) · [PPT](slides/week02-lesson06.pptx) · [PDF](slides/week02-lesson06.pdf). 출원번호·우선권으로 표본을 집계하고 A1과 B2의 청구항을 대조한다. 실제 낭독 리허설 전.
 
+## 3주차 촬영 준비
+
+**7차시: 덜 반사하지만 더 눌리는 폴더블 OLED를 승인할까?** [25분 낭독 대본](docs/week03/lesson07-teleprompter.md) · [활동지·채점표](docs/week03/lesson07-worksheet.md) · [공개 근거 대장](docs/week03/lesson07-evidence.md) · [가상 데이터 CSV](docs/week03/lesson07-synthetic-stylus.csv) · [편집용 PPT](slides/week03-lesson07.pptx) · [PDF 미리보기](slides/week03-lesson07.pdf). SID 공개 초록과 별도 EPO 실시 설명·공개 청구항을 분리하고, 가상 2 N 압입 및 반사율 기준으로 90초 인수인계를 연습한다. 실제 낭독 리허설 전.
+
 ## 수업에서 남길 세 가지
 
 1. **제품 비교표:** 삼성디스플레이·LG디스플레이·BOE·Visionox 공개 사례를 밝기 숫자만이 아니라 적용처·측정 조건·양산 여부로 비교한다.
