@@ -1,6 +1,6 @@
 # 렛유인 협의안 | 차세대디스플레이기업분석 12~14주차
 
-[제공 양식 열 순서에 맞춘 편집용 Excel](curriculum.xlsx) · [CSV](curriculum.csv) · [기업 공식 출처 카드](company-evidence.md) · [브라우저용 강의 초안](../../lecture/letuin-vod-weeks12-14.html)
+[제공 양식 열 순서에 맞춘 편집용 Excel](curriculum.xlsx) · [CSV](curriculum.csv) · [기업 공식 출처 카드](company-evidence.md) · [그림·영상 활용 가이드](media-guide.md) · [브라우저용 강의 초안](../../lecture/letuin-vod-weeks12-14.html)
 
 15주 교과 과정의 **12~14주차**, 주당 3편 × 약 25분, 총 9편·225분. 내부 초안 번호와 대학 주차를 구분했음. 2026년 12월 1일 공유된 1차 협의안 기준이며, 강의 확정·납품 여부를 뜻하지 않음.
 

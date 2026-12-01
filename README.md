@@ -4,7 +4,7 @@
 
 ## 렛유인 협의안 · 대학 12~14주차 9편
 
-**현재 편집 기준:** 15주 교과 과정 중 12~14주차, 각 주 3편 × 약 25분(총 225분). [제출 양식 Excel](docs/letuin/curriculum.xlsx) · [회차별 편집 가이드](docs/letuin/README.md) · [HTML 강의 초안](lecture/letuin-vod-weeks12-14.html) · [기업 공식 기술 자료](docs/letuin/company-evidence.md)
+**현재 편집 기준:** 15주 교과 과정 중 12~14주차, 각 주 3편 × 약 25분(총 225분). [제출 양식 Excel](docs/letuin/curriculum.xlsx) · [회차별 편집 가이드](docs/letuin/README.md) · [HTML 강의 초안](lecture/letuin-vod-weeks12-14.html) · [기업 공식 기술 자료](docs/letuin/company-evidence.md) · [그림·영상 자료](docs/letuin/media-guide.md)
 
 | 주차 | 요청 영역 | 3편 구성 |
 | --- | --- | --- |
