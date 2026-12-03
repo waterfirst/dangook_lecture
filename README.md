@@ -53,6 +53,8 @@
 
 **8차시: AI 기술 요약을 원문과 대조하고 계측팀에 넘기기.** [25분 낭독 대본](docs/week03/lesson08-teleprompter.md) · [활동지·채점표](docs/week03/lesson08-worksheet.md) · [공개 근거](docs/week03/lesson08-evidence.md) · [가상 계측 CSV](docs/week03/lesson08-synthetic-dualview.csv) · [편집용 PPT](slides/week03-lesson08.pptx) · [PDF 미리보기](slides/week03-lesson08.pdf). 실제 낭독 리허설 전.
 
+**9차시: 디스플레이 산업지도와 90초 직무 답변.** [25분 낭독 대본](docs/week03/lesson09-teleprompter.md) · [학생 활동지·채점표](docs/week03/lesson09-worksheet.md) · [공개 근거](docs/week03/lesson09-evidence.md) · [공표 통계 CSV](docs/week03/lesson09-shortage.csv) · [가상 검사 CSV](docs/week03/lesson09-synthetic-inspection.csv) · [편집용 PPT](slides/week03-lesson09.pptx) · [PDF 미리보기](slides/week03-lesson09.pdf). 실제 낭독 리허설 전.
+
 ## 수업에서 남길 세 가지
 
 1. **제품 비교표:** 삼성디스플레이·LG디스플레이·BOE·Visionox 공개 사례를 밝기 숫자만이 아니라 적용처·측정 조건·양산 여부로 비교한다.

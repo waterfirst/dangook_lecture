@@ -1,0 +1,3 @@
+classification,condition,inspected,detected
+synthetic,baseline,200,6
+synthetic,changed,400,8
