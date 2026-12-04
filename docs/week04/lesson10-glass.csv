@@ -1,0 +1,3 @@
+scenario,width_mm,height_mm,edge_each_side_mm,gap_mm,panel_w_mm,panel_h_mm,yield_fraction
+A,1500,1800,20,10,710,400,0.90
+B,2100,2400,20,10,710,400,0.55

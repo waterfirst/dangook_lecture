@@ -55,6 +55,10 @@
 
 **9차시: 디스플레이 산업지도와 90초 직무 답변.** [25분 낭독 대본](docs/week03/lesson09-teleprompter.md) · [학생 활동지·채점표](docs/week03/lesson09-worksheet.md) · [공개 근거](docs/week03/lesson09-evidence.md) · [공표 통계 CSV](docs/week03/lesson09-shortage.csv) · [가상 검사 CSV](docs/week03/lesson09-synthetic-inspection.csv) · [편집용 PPT](slides/week03-lesson09.pptx) · [PDF 미리보기](slides/week03-lesson09.pdf). 실제 낭독 리허설 전.
 
+## 4주차 촬영 준비
+
+**10차시: 계산기에서 대형 LCD TV까지.** [25분 낭독 대본](docs/week04/lesson10-teleprompter.md) · [학생 활동지·채점표](docs/week04/lesson10-worksheet.md) · [공개 근거](docs/week04/lesson10-evidence.md) · [가상 원판 CSV](docs/week04/lesson10-glass.csv) · [편집용 PPT](slides/week04-lesson10.pptx) · [PDF 미리보기](slides/week04-lesson10.pdf). 출시·시제품·공장 가동을 구분하고 수율과 비교 분모를 바꿔 원판당·면적당 양품을 계산한다. 실제 낭독 리허설 전.
+
 ## 수업에서 남길 세 가지
 
 1. **제품 비교표:** 삼성디스플레이·LG디스플레이·BOE·Visionox 공개 사례를 밝기 숫자만이 아니라 적용처·측정 조건·양산 여부로 비교한다.
