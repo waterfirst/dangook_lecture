@@ -59,6 +59,8 @@
 
 **10차시: 계산기에서 대형 LCD TV까지.** [25분 낭독 대본](docs/week04/lesson10-teleprompter.md) · [학생 활동지·채점표](docs/week04/lesson10-worksheet.md) · [공개 근거](docs/week04/lesson10-evidence.md) · [가상 원판 CSV](docs/week04/lesson10-glass.csv) · [편집용 PPT](slides/week04-lesson10.pptx) · [PDF 미리보기](slides/week04-lesson10.pdf). 출시·시제품·공장 가동을 구분하고 수율과 비교 분모를 바꿔 원판당·면적당 양품을 계산한다. 실제 낭독 리허설 전.
 
+**11차시: 스마트폰과 거실 TV는 어떤 화면을 골랐을까?** [25분 낭독 대본](docs/week04/lesson11-teleprompter.md) · [학생 활동지·채점표](docs/week04/lesson11-worksheet.md) · [공개 근거](docs/week04/lesson11-evidence.md) · [가상 전력 CSV](docs/week04/lesson11-power.csv) · [편집용 PPT](slides/week04-lesson11.pptx) · [PDF 미리보기](slides/week04-lesson11.pdf). 모바일 AMOLED와 대형 LCD의 제품 발표를 비교하고, 같은 휘도에서 흰 면적과 사용 시간에 따라 가상 전력 순위가 바뀌는 이유를 계산한다. 실제 낭독 리허설 전.
+
 ## 수업에서 남길 세 가지
 
 1. **제품 비교표:** 삼성디스플레이·LG디스플레이·BOE·Visionox 공개 사례를 밝기 숫자만이 아니라 적용처·측정 조건·양산 여부로 비교한다.
