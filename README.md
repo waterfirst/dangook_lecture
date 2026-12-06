@@ -61,6 +61,8 @@
 
 **11차시: 스마트폰과 거실 TV는 어떤 화면을 골랐을까?** [25분 낭독 대본](docs/week04/lesson11-teleprompter.md) · [학생 활동지·채점표](docs/week04/lesson11-worksheet.md) · [공개 근거](docs/week04/lesson11-evidence.md) · [가상 전력 CSV](docs/week04/lesson11-power.csv) · [편집용 PPT](slides/week04-lesson11.pptx) · [PDF 미리보기](slides/week04-lesson11.pdf). 모바일 AMOLED와 대형 LCD의 제품 발표를 비교하고, 같은 휘도에서 흰 면적과 사용 시간에 따라 가상 전력 순위가 바뀌는 이유를 계산한다. 실제 낭독 리허설 전.
 
+**12차시: 광저우의 세 공장, 같은 양산 단계일까?** [25분 낭독 대본](docs/week04/lesson12-teleprompter.md) · [학생 활동지·채점표](docs/week04/lesson12-worksheet.md) · [공개 근거](docs/week04/lesson12-evidence.md) · [가상 공급량 CSV](docs/week04/lesson12-supply.csv) · [편집용 PPT](slides/week04-lesson12.pptx) · [PDF 미리보기](slides/week04-lesson12.pdf). TCL CSOT의 t8·t9·t11에 BOE·Visionox를 대조하고, 설계 생산능력을 양품 공급량과 구분한다. 실제 낭독 리허설 전.
+
 ## 수업에서 남길 세 가지
 
 1. **제품 비교표:** 삼성디스플레이·LG디스플레이·BOE·Visionox 공개 사례를 밝기 숫자만이 아니라 적용처·측정 조건·양산 여부로 비교한다.

@@ -1,0 +1,7 @@
+scenario,route,design_sheets_per_week,panels_per_sheet,start_ratio,acceptance_yield,good_panels_per_week,target_panels_per_week,synthetic
+sensitivity,A,5000,48,0.82,0.62,122016.00,135000,true
+sensitivity,A,5000,48,0.82,0.66,129888.00,135000,true
+base,A,5000,48,0.82,0.7,137760.00,135000,true
+sensitivity,A,5000,48,0.82,0.74,145632.00,135000,true
+sensitivity,A,5000,48,0.82,0.78,153504.00,135000,true
+base,B,3600,48,0.90,0.86,133747.20,135000,true
