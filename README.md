@@ -63,6 +63,11 @@
 
 **12차시: 광저우의 세 공장, 같은 양산 단계일까?** [25분 낭독 대본](docs/week04/lesson12-teleprompter.md) · [학생 활동지·채점표](docs/week04/lesson12-worksheet.md) · [공개 근거](docs/week04/lesson12-evidence.md) · [가상 공급량 CSV](docs/week04/lesson12-supply.csv) · [편집용 PPT](slides/week04-lesson12.pptx) · [PDF 미리보기](slides/week04-lesson12.pdf). TCL CSOT의 t8·t9·t11에 BOE·Visionox를 대조하고, 설계 생산능력을 양품 공급량과 구분한다. 실제 낭독 리허설 전.
 
+## 5주차 촬영 준비
+
+**13차시: 한국 디스플레이 기업 지도와 시야각 검증** · [25분 촬영 대본](docs/week05/lesson13-teleprompter.md) · [활동지·채점표](docs/week05/lesson13-worksheet.md) · [공개 근거 대장](docs/week05/lesson13-evidence.md) · [가상 광학 CSV](docs/week05/lesson13-optical-lab.csv) · [편집용 PPT](slides/week05-lesson13.pptx) · [PDF](slides/week05-lesson13.pdf). 실제 낭독 리허설 전.
+
+
 ## 수업에서 남길 세 가지
 
 1. **제품 비교표:** 삼성디스플레이·LG디스플레이·BOE·Visionox 공개 사례를 밝기 숫자만이 아니라 적용처·측정 조건·양산 여부로 비교한다.
