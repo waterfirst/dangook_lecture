@@ -1,0 +1,3 @@
+candidate,nominal_sheets_per_hour,availability,operating_speed_ratio,quality_ratio,good_sheets_per_planned_hour,evidence_type
+A,24,0.85,0.8,0.92,15.01440,synthetic
+B,20,0.95,0.93,0.97,17.13990,synthetic
