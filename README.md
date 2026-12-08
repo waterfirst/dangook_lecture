@@ -2,7 +2,7 @@
 
 **SID 전시장에서 제품·특허·직무까지.** 전시품 한 가지를 고르고, 기업이 왜 그 기술을 택했는지 공개 자료로 설명한 다음, 제품에 쓰기 전에 확인할 시험을 설계하는 강의다. 수식이나 기업 순위를 많이 외우기보다, 개발·품질 엔지니어가 근거를 보며 내리는 판단을 학생이 직접 연습한다.
 
-**[온라인 강의실](https://waterfirst.github.io/dangook_lecture/) · [12차시 강의안](https://waterfirst.github.io/dangook_lecture/#materials12) · [강의 자료실](https://waterfirst.github.io/dangook_lecture/resources.html)**
+**[온라인 강의실](https://waterfirst.github.io/dangook_lecture/) · [12차시 강의안](https://waterfirst.github.io/dangook_lecture/lecture/lesson12-china-lcd-oled.html#materials12) · [강의 자료실](https://waterfirst.github.io/dangook_lecture/resources.html)**
 
 ## 렛유인 협의안 · 대학 12~14주차 9편
 
