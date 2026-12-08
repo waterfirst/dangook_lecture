@@ -2,6 +2,8 @@
 
 **SID 전시장에서 제품·특허·직무까지.** 전시품 한 가지를 고르고, 기업이 왜 그 기술을 택했는지 공개 자료로 설명한 다음, 제품에 쓰기 전에 확인할 시험을 설계하는 강의다. 수식이나 기업 순위를 많이 외우기보다, 개발·품질 엔지니어가 근거를 보며 내리는 판단을 학생이 직접 연습한다.
 
+**[온라인 강의실](https://waterfirst.github.io/dangook_lecture/) · [12차시 강의안](https://waterfirst.github.io/dangook_lecture/#materials12) · [강의 자료실](https://waterfirst.github.io/dangook_lecture/resources.html)**
+
 ## 렛유인 협의안 · 대학 12~14주차 9편
 
 **현재 편집 기준:** 15주 교과 과정 중 12~14주차, 각 주 3편 × 약 25분(총 225분). [제출 양식 Excel](docs/letuin/curriculum.xlsx) · [회차별 편집 가이드](docs/letuin/README.md) · [HTML 강의 초안](lecture/letuin-vod-weeks12-14.html) · [기업 공식 기술 자료](docs/letuin/company-evidence.md) · [그림·영상 자료](docs/letuin/media-guide.md)
