@@ -1,0 +1,6 @@
+# Keep source files and earlier HTML exports out of the published course.
+exclude:
+  - "2026 SID_전시.pptx"
+  - "s26u-fmp.gif"
+  - "gif/"
+  - "html/"
