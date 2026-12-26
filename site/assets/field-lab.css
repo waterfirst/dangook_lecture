@@ -1,0 +1,46 @@
+/* In-class exercises in the nine lesson pages */
+.field-lab {
+  --ink:#123e48; --teal:#09675e;
+  color:#183743; font-size:1rem; line-height:1.65; letter-spacing:normal;
+  background:#f2f8fa; border:1px solid #c7dfe3; border-radius:17px;
+  padding:clamp(15px,2.4vw,28px); margin:22px 0; scroll-margin-top:90px;
+  min-width:0; word-break:keep-all; overflow-wrap:anywhere;
+}
+.field-lab [hidden]{display:none!important}
+.field-lab .fl-tag{color:var(--teal);font-size:.84rem;font-weight:800;letter-spacing:.02em}
+.field-lab h3{font-size:clamp(1.25rem,2.2vw,1.6rem);line-height:1.36;margin:.35em 0;color:var(--ink)}
+.field-lab h4{font-size:1.06rem;margin:1rem 0 .35em}
+.field-lab p{font-size:1rem;margin:.55em 0 .85em}
+.field-lab small{font-size:.89rem;color:#475f6b}
+.field-lab :is(button,select,.fl-action){
+  background:white;color:#115c58;border:1px solid #89b5b3;border-radius:10px;
+  min-height:44px;max-width:100%;padding:.53em .9em;font:inherit;font-weight:700;
+  line-height:1.45;cursor:pointer;display:inline-block;text-decoration:none;white-space:normal;
+}
+.field-lab button:not([aria-pressed=true]):hover{background:#e1f1ee;color:#115c58}
+.field-lab :is(button[aria-pressed=true],.fl-action){background:#09675e;color:white;border-color:#09675e}
+.field-lab .fl-action:hover{background:#104b46;color:white}
+.field-lab :focus-visible{outline:3px solid #af5900;outline-offset:3px}
+.field-lab :is(input,select){accent-color:var(--teal);max-width:100%}
+.field-lab .fl-controls{display:flex;gap:8px;flex-wrap:wrap;margin:.85em 0}
+.field-lab .fl-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0}
+.field-lab .fl-grid>*{min-width:0}
+.field-lab .fl-card,.field-lab .fl-note{background:white;padding:14px 16px;border-radius:10px}
+.field-lab .fl-note{border-left:4px solid #198579;margin:.85em 0 0}
+.field-lab .fl-card h4{margin-top:0}
+.field-lab .fl-stat{display:block;font-size:clamp(1.27rem,3vw,1.95rem);font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+.field-lab table{border-collapse:collapse;min-width:0;width:100%;background:white;table-layout:fixed;font-variant-numeric:tabular-nums}
+.field-lab :is(th,td){font-size:.97rem;text-align:center;padding:.54em .25em;white-space:normal;border:1px solid #c7dfe3}
+.field-lab th{color:#174954;background:#e2f0f3}
+.field-lab .fl-alert{color:#8b3505;background:#fff1dd;font-weight:800}
+.field-lab .fl-answers{display:grid;gap:8px;margin:.65em 0}
+.field-lab .fl-answers button{text-align:left}
+.field-lab .fl-next{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:15px}
+.field-lab .fl-record{background:white;padding:.7em;border-radius:8px;margin:12px 0}
+.field-lab .fl-record b{color:var(--teal)}
+@media(max-width:650px){
+  .field-lab .fl-grid{grid-template-columns:minmax(0,1fr);gap:9px}
+  .field-lab{scroll-margin-top:12px;margin:16px -6px;padding:13px}
+  .field-lab :is(th,td){font-size:.85rem}
+}
+@media print{.field-lab{break-inside:avoid}.field-lab .fl-next{display:none}}
