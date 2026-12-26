@@ -5,6 +5,30 @@
   if (lab.dataset.lesson === '14-1') {
     // site/oled-patents.csv, unique (company, publication), categories split on ' | '.
     // Keep the aggregate in the lesson so the exercise works from file:// as well.
+    const lookup = document.getElementById('ep-lookup')
+    if (lookup && window.epSample) {
+      const {docs, companies:names, cats} = window.epSample
+      const record = document.getElementById('ep-record')
+      const hint = record.textContent
+      lookup.addEventListener('reset', () => { record.textContent = hint })
+      lookup.addEventListener('submit', event => {
+        event.preventDefault()
+        const id = document.getElementById('ep-number').value.toUpperCase().replace(/[\s-]/g, '')
+        const row = docs.find(d => d[0] === id)
+        if (!row) {
+          record.textContent = '839건 표본에 없는 번호다. 입력과 문헌 종류를 확인하자. 표본 밖 문헌도 있다.'
+          return
+        }
+        const link = document.createElement('a')
+        link.href = 'https://patents.google.com/patent/' + row[0] + '/en'
+        link.target = '_blank'
+        link.rel = 'noopener noreferrer'
+        link.textContent = row[0] + ' 원문 ↗'
+        const tags = row[3].map(k => cats[k])
+        record.replaceChildren(link, ' · ' + names[row[1]] + ' · 공개번호 1건 / 분류 ' +
+          tags.length + '개 (' + tags.join(', ') + '). 회사 전체에는 한 번, 각 분류에는 한 번씩 반영한다.')
+      })
+    }
     const companies = ['Samsung Display', 'LG Display', 'BOE', 'TCL CSOT', 'Visionox', 'Tianma', 'Apple']
     const totals = [345, 202, 235, 20, 9, 11, 17]
     const counts = {
@@ -92,8 +116,8 @@
       }
     ]
     lab.innerHTML = `
-      <div class="fl-tag">AI 요약 교정 · 3분</div>
-      <h3>AI가 잘못 쓴 세 문장을 고쳐 보자</h3>
+      <div class="fl-tag">논문·특허 근거 검증 · 3분</div>
+      <h3>세 문장을 논문·도면·공개 청구항과 대조하자</h3>
       <p>오류를 넣은 수업용 요약이다. 원문으로 확인할 수 있는 문장을 하나씩 고른 뒤, 짝에게 바꾼 이유를 설명하자.</p>
       <div class="pat-cases"></div>
       <p class="fl-note" aria-live="polite"></p>`
