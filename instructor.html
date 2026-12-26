@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self'; style-src 'self'; form-action 'none'; base-uri 'none'">
+  <title>강의자용 스크립트 · 단국대 디스플레이</title>
+  <link rel="stylesheet" href="site/assets/instructor.css">
+  <script src="site/assets/instructor.js" defer></script>
+</head>
+<body>
+  <main id="gate">
+    <form id="unlock" autocomplete="off">
+      <div class="label">단국대 디스플레이 · 강의자용</div>
+      <h1><span id="course"></span> 스크립트</h1>
+      <p id="title"></p>
+      <label for="pin">강의자 비밀번호</label>
+      <div class="enter">
+        <input type="password" id="pin" inputmode="numeric" required maxlength="32" autocomplete="off" autofocus>
+        <button class="primary" id="submit" type="submit">열기</button>
+      </div>
+      <p role="status" id="message"></p>
+      <small>녹화할 때는 강의 화면만 공유하세요.<br>새로고침하거나 창을 닫으면 다시 잠깁니다.</small>
+    </form>
+  </main>
+  <main id="reader" hidden>
+    <header>
+      <div class="toolbar">
+        <strong id="heading"></strong>
+        <button type="button" id="smaller" aria-label="글자 작게">가−</button>
+        <button type="button" id="bigger" aria-label="글자 크게">가+</button>
+        <button type="button" id="lock">잠금</button>
+      </div>
+      <div class="toolbar">
+        <select id="parts" aria-label="녹화 구간 선택"></select>
+        <button type="button" id="sync">강의 이동</button>
+      </div>
+      <div class="toolbar timing">
+        <span id="clock" role="timer">00:00</span><span> / 25:00</span>
+        <button type="button" id="start">타이머 시작</button>
+        <button type="button" id="reset">초기화</button>
+      </div>
+    </header>
+    <article id="notes" tabindex="-1"></article>
+    <div id="help" role="status"></div>
+    <footer>
+      <button type="button" id="prev">← 이전</button>
+      <span id="count"></span>
+      <button type="button" class="primary" id="next">다음 →</button>
+    </footer>
+    <details>
+      <summary>녹화 안내와 파일 저장</summary>
+      <p>구간은 직접 넘깁니다. 좌우 방향키로 앞뒤를 살펴보고, ‘강의 이동’으로 강의 창에 해당 구간을 표시하세요. 주황색 링크에서 시연할 자료를 확인하세요.</p>
+      <p>‘파일 저장’은 이 차시 전체를 잠금 없는 개인용 텍스트 파일로 저장합니다.</p>
+      <button type="button" id="save">파일 저장 (.txt)</button>
+    </details>
+  </main>
+</body>
+</html>
