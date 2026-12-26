@@ -107,7 +107,7 @@
       filter.value = lesson
       filter.dispatchEvent(new Event('change'))
       for (let i=1;i<n;i++) doc.getElementById('next').click()
-      el('help').textContent = '강의 창에 ' + n + '번째 슬라이드를 표시했습니다.'
+      el('help').textContent = '강의 창에 ' + n + '번째 발표 화면을 표시했습니다.'
     } else if (!doc || !jump(doc,'#s'+n)) {
       window.open(lecture.href+'#s'+n,'_blank','noopener')
     }
