@@ -1,0 +1,25 @@
+.motion-links{display:flex;flex-wrap:wrap;align-items:center;gap:7px 10px;margin:12px 0;line-height:1.35}
+.motion-links a.motion-open{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border:1px solid #97c5d1;border-radius:8px;background:#f0f8fa;color:#0c5065;font:700 15px/1.4 "Malgun Gothic",system-ui,sans-serif;text-decoration:none;word-break:keep-all;letter-spacing:-.02em}
+.motion-open:before{content:"▶  GIF";color:#fff;background:#11637b;font-size:12px;padding:3px 7px;border-radius:5px;white-space:nowrap;letter-spacing:.01em}
+.motion-links a.motion-open:hover,.motion-links a.motion-open:focus-visible{background:#dff1f6;border-color:#11637b;text-decoration:underline;text-underline-offset:3px}
+.motion-links small{font-size:14px;color:#476373}
+.slide .motion-links{margin:6px 0 12px}
+.slide .motion-links small{display:none}
+body:has(#motion-viewer[open]){overflow:hidden}
+#motion-viewer{width:min(1050px,96vw);max-width:96vw;max-height:96dvh;background:#fff;color:#16334b;border:0;border-radius:14px;padding:clamp(10px,1.8vw,20px);box-sizing:border-box;box-shadow:0 18px 80px #061a3055;font:16px/1.5 "Malgun Gothic",system-ui,sans-serif;overscroll-behavior:contain}
+#motion-viewer::backdrop{background:#091e35c9}
+#motion-viewer [hidden]{display:none!important}
+#motion-viewer .mv-top,#motion-viewer .mv-controls{display:flex;gap:12px;align-items:center}
+#motion-viewer .mv-top{justify-content:space-between;margin-bottom:10px}
+#motion-viewer .mv-title{font-size:clamp(17px,2vw,22px);letter-spacing:-.04em;line-height:1.4;word-break:keep-all}
+#motion-viewer .mv-frame{position:relative;display:grid;place-items:center;aspect-ratio:16/9;width:min(100%,calc((100dvh - 230px)*16/9));min-width:min(100%,260px);background:#0e1322;margin:auto;border-radius:9px;overflow:hidden}
+#motion-viewer canvas,#motion-viewer img{display:block;width:100%;max-height:none;height:auto;object-fit:contain;grid-area:1/1;margin:0}
+#motion-viewer .mv-controls{flex-wrap:wrap;margin-top:12px}
+#motion-viewer input{flex:1;min-width:85px;accent-color:#136a79;cursor:pointer;margin:0;width:auto}
+#motion-viewer button,#motion-viewer select{background:white;color:#124668;border:1px solid #a5c1d3;font-weight:700;line-height:1.4;font-family:inherit;font-size:15px;min-height:38px;padding:6px 11px;border-radius:7px;white-space:nowrap;cursor:pointer}
+#motion-viewer .mv-play{background:#125c76;color:#fff;min-width:84px}
+#motion-viewer .mv-count{font:14px system-ui;font-variant-numeric:tabular-nums}
+#motion-viewer .mv-note{color:#16334b;margin:12px 0 0;font:inherit;word-break:keep-all}
+#motion-viewer .mv-source{display:inline-block;color:#23597b;font-size:13px;margin-top:7px;text-decoration:underline}
+@media(max-width:620px){#motion-viewer .mv-controls{gap:8px}#motion-viewer .mv-controls input{order:1;flex-basis:100%}#motion-viewer .mv-count{margin-left:auto}#motion-viewer .mv-note{font-size:15px}}
+@media print{.motion-links,#motion-viewer{display:none!important}}
