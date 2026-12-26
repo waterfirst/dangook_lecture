@@ -20,26 +20,6 @@
     if (selected >= 0) choose(selected)
   }
 
-  function exhibition() {
-    lab.innerHTML = `<div class="fl-tag">전시 문구 검증 · 2분 · 가상 시료</div>
-      <h3>“최대 3,000 니트”라면 A가 항상 더 밝을까?</h3>
-      <p>같은 흰색 패턴으로 A와 B를 측정했다. 면적을 고정하고 시간만 바꾼 뒤, 시점을 고정하고 면적만 바꿔 보자.</p>
-      <div class="fl-controls" id="area-choice" role="group" aria-label="흰 창 면적"></div>
-      <div class="fl-controls" id="time-choice" role="group" aria-label="표시 후 측정 시점"></div>
-      <div class="fl-grid"><div class="fl-card">시료 A<strong class="fl-stat"></strong></div><div class="fl-card">시료 B<strong class="fl-stat"></strong></div></div>
-      <div class="fl-note" role="status"></div>
-      <p><b>짝 토론</b>　상대가 “A가 더 밝다”고 말하면 그 결론이 뒤집히는 조건을 한 가지 제시하자. 두 시점 사이의 휘도도 알 수 있을까?</p>`
-    const measurements = [[[3000,2300],[1600,1900]],[[850,1050],[650,900]]]
-    let area = 0, time = 0
-    function show() {
-      const values = measurements[area][time]
-      lab.querySelectorAll('.fl-stat').forEach((node,i) => node.textContent = values[i].toLocaleString('ko-KR') + ' cd/m²')
-      find('[role=status]').textContent = `흰 창 ${area ? 100 : 10}%, ${time ? 30 : 1}초 후에는 ${values[0] > values[1] ? 'A' : 'B'}가 ${Math.abs(values[0]-values[1])} cd/m² 더 밝다. 이 결론은 선택한 조건에서만 확인했다.`
-    }
-    choices('#area-choice',['흰 창 10%','전체 화면 100%'], i => { area = i; show() })
-    choices('#time-choice',['1초 후','30초 후'], i => { time = i; show() })
-  }
-
   function process() {
     lab.innerHTML = `<div class="fl-tag">양산 수율 판단 · 3분 · 가상 파일럿 라인</div>
       <h3>마스크를 없애면 불량도 사라질까?</h3>
@@ -119,6 +99,6 @@
       ][i]
     })
   }
-  const cases = {'12-1':exhibition,'12-3':process,'13-1':applications,'13-2':repeatability}
+  const cases = {'12-3':process,'13-1':applications,'13-2':repeatability}
   cases[lab.dataset.lesson]()
 })()

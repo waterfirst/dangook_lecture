@@ -315,13 +315,13 @@
   <h2 id="srcTitle">⑧ 공개 출처 · 표기</h2>
   <p class="lead">FMP의 명칭·개념과 UL 검증 수치는 아래 공개 자료에서 직접 확인해 인용함. 시뮬레이터의 곡선·기본값은 교육용 합성 모델임.</p>
   <ul class="cite">
-    <li>통합 강의 슬라이드: <a href="../letuin-slides-2026-12-25.html#13-2" target="_blank" rel="noopener">letuin-slides-2026-12-25.html</a> — 13-2 “FMP 시야각 검증: 평균 합격의 함정”, UL V326752 언급, 13-2 실습 가상 데이터.</li>
+    <li>통합 강의 발표 화면: <a href="../letuin-slides-2026-12-25.html#13-2" target="_blank" rel="noopener">letuin-slides-2026-12-25.html</a> — 13-2 “FMP 시야각 검증: 평균 합격의 함정”, UL V326752 언급, 13-2 실습 가상 데이터.</li>
     <li>13-2 강의안: <a href="../letuin-13-2.html" target="_blank" rel="noopener">letuin-13-2.html</a> — 프라이버시와 듀얼뷰 구분, 평균·최대값 병기, 기존 강의안 가상 데이터 표.</li>
     <li>삼성디스플레이 공개 발표(2026-02-26): <a href="https://global.samsungdisplay.com/31429" target="_blank" rel="noopener">global.samsungdisplay.com/31429</a> — FMP = Flex Magic Pixel™, 다층 BM 차광 구조 + LEAD™ 무편광판 OLED 결합, UL “Privacy Display” 검증, 일반 스마트폰 측면 약 40% 설명.</li>
     <li>UL Verify V326752: <a href="https://verify.ul.com/verifications/1652" target="_blank" rel="noopener">verify.ul.com/verifications/1652</a> — OLED 6.X, “Privacy Display dL &lt; 3.5% at θ=45°, &lt; 0.9% at θ=60°”, IDMS 9.4 기준.</li>
     <li>삼성전자 Galaxy S26 Ultra Privacy Display 지원 문서: <a href="https://www.samsung.com/us/support/answer/ANS10010349/" target="_blank" rel="noopener">samsung.com/us/support/answer/ANS10010349</a> (슬라이드 링크).</li>
     <li>Sharp Dual Directional Viewing LCDs: <a href="https://global.sharp/products/device/technology/lcd/dual/index.html" target="_blank" rel="noopener">global.sharp/.../dual</a> — 듀얼뷰 개념(프라이버시와 시험 목적이 다름).</li>
-    <li>13-2 실습 가상 데이터 CSV: <a href="https://github.com/waterfirst/dangook_lecture/blob/main/docs/week03/lesson08-synthetic-dualview.csv" target="_blank" rel="noopener">lesson08-synthetic-dualview.csv</a>.</li>
+    <li>13-2 실습 가상 데이터 CSV: <a href="../docs/week03/lesson08-synthetic-dualview.csv" target="_blank" rel="noopener">lesson08-synthetic-dualview.csv</a>.</li>
   </ul>
   <p class="foot">공개 수업용 · 교육용 합성 모델(실측 데이터 아님) · 그래프 제작 · Plotly FMP·Flex Magic Pixel·LEAD·LEAD 2.0은 삼성디스플레이의 공개 상표·기술 명칭임.</p>
 </section>
@@ -589,7 +589,7 @@
         '<li><span>60° 합성 외삽 d60 (≤0.9%?)</span><b>' + res.d60Pct.toFixed(3) + '% <span class="pill ' + (res.ulPass60 ? 'ok' : 'bad') + '">' + (res.ulPass60 ? '외삽 ≤0.9%' : '초과') + '</span></b></li>' +
         '<li><span>45° 입력 d45 (인증값 아님)</span><b>' + res.d45Pct.toFixed(2) + '% <span class="pill ' + (res.ulPass45 ? 'ok' : 'bad') + '">' + (res.ulPass45 ? '가정 ≤3.5%' : '초과') + '</span></b></li>' +
         '<li><span>40° 합성 외삽 d40</span><b>' + res.d40Pct.toFixed(2) + '%</b></li>' +
-        '<li><span>d60≤0.9% 임계 d45</span><b>' + res.d45ForUl60Pct.toFixed(2) + '%</b></li>' +
+        '<li><span>d60 = 0.9%일 때의 d45</span><b>' + res.d45ForUl60Pct.toFixed(2) + '%</b></li>' +
         '<li><span>시험 구분(핵심)</span><b>스마트폰 휘도비 ≠ 차량 누설률</b></li>' +
         '<li><span>반사 휘도 L_refl</span><b>' + res.lRefl.toFixed(2) + ' cd/m²</b></li>' +
         '<li><span>UL 공개 검증(45°/60°)</span><b>&lt;3.5% / &lt;0.9%</b></li>' +

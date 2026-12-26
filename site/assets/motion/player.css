@@ -31,3 +31,11 @@ body:has(#motion-viewer[open]){overflow:hidden}
 #motion-viewer .mv-source{display:inline-block;color:#23597b;font-size:13px;margin-top:7px;text-decoration:underline}
 @media(max-width:620px){#motion-viewer .mv-controls{gap:8px}#motion-viewer .mv-controls input{order:1;flex-basis:100%}#motion-viewer .mv-count{margin-left:auto}#motion-viewer .mv-note{font-size:15px}}
 @media print{.motion-links,#motion-viewer{display:none!important}}
+
+#motion-viewer .mv-cues{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:12px}
+#motion-viewer .mv-cues:before{content:"장면 해설";color:#0d5952;font-weight:750;font-size:.9rem;margin-right:4px}
+#motion-viewer .mv-cues button{font-size:14px;color:#0a5d58;border-color:#94bcb6;min-height:34px}
+#motion-viewer .mv-cues button[aria-pressed=true]{background:#08675b;color:#fff}
+#motion-viewer .mv-explain{background:#e9f6f2;color:#123d38;padding:10px 14px;border-radius:8px;word-break:keep-all;margin:8px 0 0;font-size:16px;line-height:1.6}
+#motion-viewer:has(.mv-explain:not([hidden])) .mv-note{display:none}
+#motion-viewer:has(.mv-cues:not([hidden])) .mv-frame{width:min(100%,max(275px,calc((100dvh - 320px)*16/9)))}
