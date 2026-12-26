@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>13-1 · CoE / MLA OLED 광추출·전력 Trade-off 시뮬레이터 (교육용 합성 모델)</title>
+<style>
+  :root{
+    --bg:#eef2f7; --card:#ffffff; --ink:#0f172a; --muted:#475569; --line:#dbe3ee;
+    --accent:#0f766e; --warn:#b45309; --danger:#b91c1c; --ok:#15803d; --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:'Apple SD Gothic Neo','Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.55; -webkit-text-size-adjust:100%;
+    overflow-x:hidden;
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:16px 14px 48px}
+  .hero{
+    background:linear-gradient(135deg,#0f172a 0%,#134e4a 100%);
+    color:#f8fafc;border-radius:20px;padding:22px 20px;margin-bottom:16px;
+    box-shadow:0 10px 28px rgba(15,23,42,.18);
+  }
+  .eyebrow{font-size:13px;letter-spacing:.02em;color:#99f6e4;font-weight:700;margin-bottom:6px}
+  h1{font-size:clamp(21px,4.2vw,31px);line-height:1.25;margin:0 0 8px}
+  .sub{margin:0;font-size:clamp(14px,2.2vw,16px);color:#e2e8f0;max-width:920px}
+  .badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .badge{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;padding:6px 11px;border-radius:999px;background:rgba(255,255,255,.12);color:#e2e8f0;border:1px solid rgba(255,255,255,.22)}
+  .badge.warn{background:#fef3c7;color:#92400e;border-color:#f59e0b}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:16px;box-shadow:0 2px 8px rgba(15,23,42,.04)}
+  .card h2{font-size:clamp(17px,3vw,21px);margin:0 0 4px}
+  .card .lead{font-size:14px;color:var(--muted);margin:0 0 12px}
+  .controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px 20px}
+  .ctrl{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fbfdff}
+  .ctrl-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:14px;font-weight:700}
+  .ctrl-head output{font-size:15px;color:var(--accent);font-weight:800;white-space:nowrap}
+  .ctrl input[type=range]{width:100%;height:34px;accent-color:var(--accent);cursor:pointer;touch-action:manipulation;margin:2px 0 0}
+  .hint{font-size:12.5px;color:var(--muted);line-height:1.4}
+  .preset-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+  .btn{border:1px solid var(--line);background:#fff;color:var(--ink);padding:9px 13px;border-radius:10px;font-size:13.5px;font-weight:700;cursor:pointer;min-height:42px;font-family:inherit}
+  .btn:hover{background:#f1f5f9}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn.primary:hover{background:#0d5f59}
+  .stack-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:12px}
+  .stack-card{border:1px solid var(--line);border-top:5px solid var(--c,#334155);border-radius:14px;padding:13px 14px;background:#fff}
+  .stack-top{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+  .dot{width:11px;height:11px;border-radius:50%;background:var(--c);flex:0 0 auto}
+  .stack-top h3{font-size:15.5px;margin:0}
+  .big{font-size:30px;font-weight:900;letter-spacing:-.02em;line-height:1.1;margin:6px 0 0;color:var(--c)}
+  .big span{font-size:15px;font-weight:800}
+  .cap{font-size:12.5px;color:var(--muted);margin-bottom:8px}
+  .stack-card ul{list-style:none;margin:0;padding:0;font-size:13px}
+  .stack-card li{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-top:1px dashed #e2e8f0;align-items:center}
+  .stack-card li span{color:var(--muted)}
+  .stack-card li b{white-space:nowrap}
+  .pill{display:inline-block;font-size:11.5px;font-weight:800;padding:2px 7px;border-radius:999px}
+  .pill.ok{background:#dcfce7;color:#166534}
+  .pill.bad{background:#fee2e2;color:#991b1b}
+  .pill.inf{background:#e0f2fe;color:#075985}
+  .chart-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px}
+  .chart-box{border:1px solid var(--line);border-radius:14px;padding:10px 10px 6px;background:#fff;min-width:0}
+  .chart-box h3{font-size:14.5px;margin:2px 4px 2px}
+  .chart-box .cnote{font-size:12px;color:var(--muted);margin:0 4px 4px}
+  .sch-wrap svg{display:block;width:100%;height:auto;max-width:100%}
+  .svg text{font-family:'Apple SD Gothic Neo','Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif}
+  .bval{font-size:12.5px;font-weight:800;fill:#0f172a}
+  .blab{font-size:11.5px;font-weight:700;fill:#334155}
+  .axis{font-size:11px;fill:#475569}
+  .alab{font-size:12px;font-weight:700;fill:#334155}
+  .svg.compact .axis{font-size:13px}
+  .svg.compact .alab{font-size:13.5px}
+  .gridl{stroke:#e2e8f0;stroke-width:1}
+  .trade-note{margin-top:10px;padding:11px 13px;background:#f8fafc;border:1px solid var(--line);border-radius:12px;font-size:13.5px;line-height:1.7}
+  .trade-note b{font-weight:800}
+  details{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:#fff;margin-bottom:16px}
+  details summary{cursor:pointer;font-weight:800;font-size:15.5px;list-style-position:inside}
+  .eqbox{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:10px;margin-top:12px}
+  .eq{border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:#f8fafc;font-size:13.5px;overflow-wrap:anywhere}
+  .eq .f{font-family:ui-monospace,'Noto Sans Mono CJK KR',Consolas,monospace;font-size:13px;font-weight:700;color:#0f172a;display:block;margin-bottom:3px}
+  .eq small{color:var(--muted);font-size:12px;display:block;line-height:1.45}
+  .assume{margin:12px 0 0;padding-left:18px;font-size:13px;color:var(--muted)}
+  .assume li{margin:3px 0}
+  .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+  table{border-collapse:collapse;width:100%;min-width:680px;font-size:13px}
+  th,td{padding:8px 10px;border-bottom:1px solid #e5eaf2;text-align:left;vertical-align:top}
+  th{background:#f1f5f9;font-size:12.5px;white-space:nowrap}
+  tr:last-child td{border-bottom:0}
+  td.num{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
+  .test-badge{font-weight:900;font-size:12px;padding:2px 8px;border-radius:999px;white-space:nowrap}
+  .test-badge.pass{background:#dcfce7;color:#166534}
+  .test-badge.fail{background:#fee2e2;color:#991b1b}
+  .foot{font-size:12.5px;color:var(--muted);margin-top:8px}
+  .cite{font-size:12.5px;color:var(--muted);line-height:1.7;padding-left:18px;margin:8px 0 0}
+  .cite a{color:#0f766e;word-break:break-all}
+  .sch-wrap{border:1px solid var(--line);border-radius:14px;padding:8px;background:#fbfdff;overflow-x:auto;max-width:100%}
+  .sch-wrap svg{min-width:760px}
+  .sch-scroll-hint{display:none;font-size:12px;color:var(--muted);margin:0 0 6px}
+  @media (max-width:520px){
+    .wrap{padding:10px 10px 36px}
+    .hero{padding:17px 14px;border-radius:16px}
+    .card{padding:12px 11px}
+    .big{font-size:26px}
+    .btn{padding:9px 11px;font-size:13px}
+    .sch-scroll-hint{display:block}
+  }
+
+  nav{display:flex;flex-wrap:wrap;gap:8px 18px;padding:0 0 12px}
+  nav a{color:var(--accent);font-size:15px;font-weight:700}
+  .wrap,.card,.chart-grid,.chart-box,.eq,.practice-box,.js-plotly-plot{min-width:0}
+  .foot,li{overflow-wrap:anywhere}
+  @media(max-width:620px){
+    .controls,.eqbox,.chart-grid,.sum-grid,.stack-grid{grid-template-columns:minmax(0,1fr)}
+    .wrap{padding:10px}.card{padding:12px}.chart-box{padding:7px 4px}
+    .sum-card li{flex-wrap:wrap}
+  }
+</style>
+<script src="vendor/plotly-basic.min.js"></script>
+<script src="plots.js"></script>
+</head>
+<body>
+<div class="wrap">
+
+<nav aria-label="강의 이동"><a href="../letuin-13-1.html">← 13-1 강의안</a><a href="../letuin-slides-2026-12-25.html#13-1">13-1 슬라이드</a><a href="../index.html">전체 목차</a></nav>
+<header class="hero">
+  <div class="eyebrow">단국대·렛유인 13-1 · 공개 수업용</div>
+  <h1>CoE · MLA OLED 광추출·전력 Trade-off 시뮬레이터</h1>
+  <p class="sub">같은 정면 휘도(cd/m²)에서 <strong>기준(편광판) · CoE(무편광판) · MLA · CoE+MLA</strong> 4가지 적층의 <strong>광추출 효율 · 상대 소비전력 · 추정 ACR(외광 대비비)</strong>을 비교함.</p>
+  <div class="badges">
+    <span class="badge warn">교육용 합성 모델 (실측 데이터 아님)</span>
+    <span class="badge">sim 폴더 전체를 저장하면 오프라인 실습 가능</span>
+    <span class="badge">13-1 개념: 편광판 기능 통합 vs 내부 광추출</span>
+  </div>
+</header>
+
+<section class="card" aria-labelledby="ctrlTitle">
+  <h2 id="ctrlTitle">① 조작 조건</h2>
+  <p class="lead">모든 슬라이더 기본값은 <strong>교육용 합성 파라미터</strong>임. 실제 특정 패널·회사의 측정값이 아님.</p>
+  <div class="controls" id="controls"></div>
+  <div class="preset-row">
+    <button type="button" class="btn" data-lux="0">암실 0 lx</button>
+    <button type="button" class="btn" data-lux="1000">실내 1,000 lx</button>
+    <button type="button" class="btn" data-lux="10000">직사광 10,000 lx</button>
+    <button type="button" class="btn primary" id="resetBtn">초기값 복원</button>
+  </div>
+</section>
+
+<section class="card" aria-labelledby="sumTitle">
+  <h2 id="sumTitle">② 4가지 적층 비교 (동일 정면 휘도 · 가정 APL 100% 정규화 · 합성 모델)</h2>
+  <p class="lead" style="margin-bottom:8px"><strong>아래 전력 절감률은 실제 제품 수치가 아닌 교육용 합성 계산값임.</strong> CoE는 컬러필터·블랙매트릭스(반사 저감), MLA는 광추출 경로 변경 메커니즘이며 <strong>CoE+MLA의 단순 곱셈은 두 기술의 광학 상호작용 미반영 가정</strong>임.</p>
+  <p class="lead" id="sumLead"></p>
+  <div class="stack-grid" id="stackCards"></div>
+</section>
+
+<section class="card" aria-labelledby="chartTitle">
+  <h2 id="chartTitle">③ 실시간 차트</h2>
+  <p class="lead">막대 3종(광학 추출 지수 · 상대 소비전력 · 추정 ACR)과 외광 조도 스윕 Trade-off 곡선임.</p>
+  <div class="chart-grid" id="barCharts"></div>
+</section>
+
+<section class="card" aria-labelledby="tradeTitle">
+  <h2 id="tradeTitle">④ Trade-off 곡선: 외광 조도 vs ACR</h2>
+  <p class="lead">조도가 커질수록 반사 휘도가 증가해 ACR이 떨어짐. CoE는 편광판을 제거하므로 반사율 관리가 핵심 trade-off임.</p>
+  <div class="chart-box" id="tradeoffChart"><h3>외광 조도별 ACR · 로그 눈금</h3><p class="cnote">세로 점선은 현재 조도, 가로 점선은 가독성 가이드 10이다. 암실 0 lx는 로그 축에서 제외한다.</p><div id="luxPlot"></div></div>
+  <div class="trade-note" id="tradeNote"></div>
+</section>
+
+<section class="card" aria-labelledby="schTitle">
+  <h2 id="schTitle">⑤ 광선 경로 개념 모식도 (직접 작성 SVG · 실제 단면 아님)</h2>
+  <p class="lead">편광판(흡수 손실) · CoE(무편광판, CF+BM으로 반사 관리) · MLA(내부 전반사 광을 정면으로 추출)의 차이를 구분해 보여줌.</p>
+  <p class="sch-scroll-hint">모바일에서는 그림을 옆으로 밀어서 볼 수 있음 →</p>
+  <div class="sch-wrap">
+  <svg viewBox="0 0 960 326" role="img" aria-label="편광판, CoE, MLA 광선 경로 비교 모식도">
+    <defs>
+      <marker id="arrO" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="#d97706"/>
+      </marker>
+      <marker id="arrA" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+      </marker>
+      <marker id="arrT" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="#0d9488"/>
+      </marker>
+    </defs>
+    <!-- panel frames -->
+    <rect x="6" y="6" width="306" height="314" rx="14" fill="#ffffff" stroke="#dbe3ee"/>
+    <rect x="327" y="6" width="306" height="314" rx="14" fill="#ffffff" stroke="#dbe3ee"/>
+    <rect x="648" y="6" width="306" height="314" rx="14" fill="#ffffff" stroke="#dbe3ee"/>
+
+    <!-- Panel 1: Polarizer -->
+    <text x="159" y="32" text-anchor="middle" class="alab" font-size="14">① 기준: 편광판 (Polarizer)</text>
+    <!-- eye -->
+    <ellipse cx="159" cy="78" rx="23" ry="12" fill="#fff" stroke="#334155" stroke-width="2"/>
+    <circle cx="159" cy="78" r="5" fill="#334155"/>
+    <text x="159" y="108" text-anchor="middle" class="axis">정면 시청자</text>
+    <!-- emitted ray -->
+    <line x1="159" y1="244" x2="159" y2="112" stroke="#d97706" stroke-width="4" marker-end="url(#arrO)"/>
+    <text x="169" y="140" class="axis" fill="#b45309" font-weight="700">출사광</text>
+    <!-- layer -->
+    <rect x="36" y="180" width="246" height="36" rx="7" fill="#ddd6fe" stroke="#7c3aed" stroke-width="2"/>
+    <text x="159" y="203" text-anchor="middle" class="axis" fill="#4c1d95" font-weight="800" id="schTpol">편광판 T_pol = 43%</text>
+    <!-- emitter -->
+    <rect x="36" y="244" width="246" height="32" rx="7" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+    <text x="159" y="265" text-anchor="middle" class="axis" fill="#92400e" font-weight="800">OLED 발광층</text>
+    <!-- ambient -->
+    <line x1="52" y1="124" x2="118" y2="178" stroke="#64748b" stroke-width="2.4" marker-end="url(#arrA)"/>
+    <line x1="112" y1="180" x2="52" y2="142" stroke="#64748b" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arrA)"/>
+    <text x="42" y="120" class="axis" fill="#475569">외광</text>
+    <text x="42" y="302" class="axis" fill="#475569">편광판이 외광 반사를 억제하지만</text>
+    <text x="42" y="315" class="axis" fill="#475569">출사광도 크게 흡수 손실함.</text>
+
+    <!-- Panel 2: CoE -->
+    <text x="480" y="32" text-anchor="middle" class="alab" font-size="14">② CoE: 무편광판 (CF + BM)</text>
+    <ellipse cx="480" cy="78" rx="23" ry="12" fill="#fff" stroke="#334155" stroke-width="2"/>
+    <circle cx="480" cy="78" r="5" fill="#334155"/>
+    <text x="480" y="108" text-anchor="middle" class="axis">정면 시청자</text>
+    <!-- emitted ray -->
+    <line x1="480" y1="244" x2="480" y2="112" stroke="#0d9488" stroke-width="5" marker-end="url(#arrT)"/>
+    <text x="490" y="140" class="axis" fill="#0f766e" font-weight="700">출사광 (손실 작음)</text>
+    <!-- layer -->
+    <rect x="357" y="180" width="246" height="36" rx="7" fill="#99f6e4" stroke="#0d9488" stroke-width="2"/>
+    <text x="480" y="203" text-anchor="middle" class="axis" fill="#134e4a" font-weight="800" id="schTcf">봉지 위 CF + BM · T_CF = 72%</text>
+    <rect x="357" y="244" width="246" height="32" rx="7" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+    <text x="480" y="265" text-anchor="middle" class="axis" fill="#92400e" font-weight="800">OLED 발광층</text>
+    <!-- ambient -->
+    <line x1="373" y1="124" x2="439" y2="178" stroke="#64748b" stroke-width="2.4" marker-end="url(#arrA)"/>
+    <line x1="433" y1="180" x2="373" y2="142" stroke="#64748b" stroke-width="3.2" marker-end="url(#arrA)"/>
+    <text x="363" y="120" class="axis" fill="#475569">외광</text>
+    <text x="363" y="302" class="axis" fill="#475569">편광판 흡수 손실 제거, 대신</text>
+    <text x="363" y="315" class="axis" fill="#475569">BM·CF 반사 관리(반사율 ↑ 가능).</text>
+
+    <!-- Panel 3: MLA -->
+    <text x="801" y="32" text-anchor="middle" class="alab" font-size="14">③ MLA: 미세렌즈 광추출</text>
+    <ellipse cx="801" cy="78" rx="23" ry="12" fill="#fff" stroke="#334155" stroke-width="2"/>
+    <circle cx="801" cy="78" r="5" fill="#334155"/>
+    <text x="801" y="108" text-anchor="middle" class="axis">정면 시청자</text>
+    <!-- emitter -->
+    <rect x="678" y="244" width="246" height="32" rx="7" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+    <text x="801" y="265" text-anchor="middle" class="axis" fill="#92400e" font-weight="800">OLED 발광층</text>
+    <!-- base encapsulation -->
+    <rect x="678" y="216" width="246" height="16" rx="5" fill="#e2e8f0" stroke="#94a3b8"/>
+    <!-- lens row -->
+    <g fill="#fde68a" stroke="#b45309" stroke-width="1.6">
+      <path d="M678,190 A17,17 0 0 1 712,190 Z"/>
+      <path d="M712,190 A17,17 0 0 1 746,190 Z"/>
+      <path d="M746,190 A17,17 0 0 1 780,190 Z"/>
+      <path d="M780,190 A17,17 0 0 1 814,190 Z"/>
+      <path d="M814,190 A17,17 0 0 1 848,190 Z"/>
+      <path d="M848,190 A17,17 0 0 1 882,190 Z"/>
+      <path d="M882,190 A17,17 0 0 1 916,190 Z"/>
+    </g>
+    <text x="897" y="160" text-anchor="end" class="axis" fill="#92400e" font-weight="800" id="schGmla">미세렌즈 · G_MLA = 1.35×</text>
+    <!-- normal ray -->
+    <line x1="801" y1="244" x2="801" y2="112" stroke="#d97706" stroke-width="4" marker-end="url(#arrO)"/>
+    <!-- trapped ray redirected -->
+    <polyline points="720,244 720,214 765,192 780,110" fill="none" stroke="#d97706" stroke-width="3" stroke-dasharray="6 3" marker-end="url(#arrO)"/>
+    <text x="695" y="302" class="axis" fill="#475569">내부 전반사 광을 렌즈로 정면 추출.</text>
+    <text x="695" y="315" class="axis" fill="#475569">모델에서는 반사율 변화를 0으로 가정.</text>
+  </svg>
+  </div>
+</section>
+
+<details class="card" open>
+  <summary>⑥ 모델 · 수식 · 가정 (펼치기/접기)</summary>
+  <p class="lead" style="margin-top:10px">아래는 이 페이지의 모든 출력에 사용하는 정확한 교육용 합성 모델임. 실제 양산 패널의 측정·예측값이 아님.</p>
+  <div class="eqbox">
+    <div class="eq"><span class="f">η_s = T_s × G_s</span><small>광학 추출 계수. 기준/MLA: T_s = T_pol, CoE/CoE+MLA: T_s = T_CF. MLA 계열만 G_s = G_MLA, 그 외 G_s = 1.</small></div>
+    <div class="eq"><span class="f">j_s = (L_target / L_ref) × (T_pol / η_s)</span><small>동일 정면 휘도 L_target을 내기 위한 상대 구동 전류밀도. 기준 패널이 L_ref=300 cd/m²에서 j=1이 되도록 정규화.</small></div>
+    <div class="eq"><span class="f">v_s = (1 − k_R) + k_R · j_s</span><small>정규화 구동 전압. k_R은 직렬 저항·IR 강하 손실 비중(합성 파라미터). 전류가 낮아지면 전압 손실도 함께 줄어듦.</small></div>
+    <div class="eq"><span class="f">P_s = j_s · v_s , &nbsp; P_rel,s = 100 · P_s / P_baseline</span><small>상대 소비전력(동일 정면 휘도, 기준=100%). 절감률 = 100 − P_rel,s [%].</small></div>
+    <div class="eq"><span class="f">L_refl,s = E_amb · R_s / π</span><small>주변 조도 E_amb[lx]가 만드는 확산 반사 휘도[cd/m²]. R_s는 표면 반사율(기준·MLA: R_base, CoE 계열: R_CoE).</small></div>
+    <div class="eq"><span class="f">ACR_s = (L_target + L_refl,s) / (L_black + L_refl,s)</span><small>OLED 흑 레벨 L_black=0으로 두면 E_amb&gt;0에서 ACR = 1 + L_target / L_refl,s, E_amb=0(암실)에서는 ACR = ∞.</small></div>
+    <div class="eq"><span class="f">R_max(ACR ≥ 10) = π · L_target / (E_amb · (10 − 1))</span><small>현재 조도·휘도에서 교육용 가독성 가이드(ACR ≥ 10)를 지키기 위한 최대 허용 반사율.</small></div>
+    <div class="eq"><span class="f">절감률(강의 실습 검산) = (P_A − P_B) / P_A × 100</span><small>13-1 강의 가상 데이터 300 cd/m², A 1.20 W, B 1.02 W → 15.00% (강의 제공 가상 예시, 실측 아님).</small></div>
+  </div>
+  <ul class="assume">
+    <li><strong>교육용 합성 모델 (실측 데이터 아님):</strong> 기본값 L_ref=300 cd/m², T_pol=0.43, T_CF=0.72, R_base=5.0%, R_CoE=8.0%, G_MLA=1.35, k_R=0.18, 가독성 가이드 ACR_MIN=10은 모두 수업 설명용으로 정한 가정값임.</li>
+    <li>MLA는 내부 광추출 이득 G_MLA만 바꾸고 표면 반사율은 동일하다고 가정함(MLA 계열 반사율 = 기준 계열과 같은 R). 실제 미세렌즈·편광판 상호작용은 단순 곱셈으로 표현되지 않을 수 있음.</li>
+    <li>기준 스택은 편광판 흡수를 T_pol 하나로, CoE 스택은 무편광판 출사 손실을 유효 CF 투과율 T_CF 하나로 요약함. 실제 적층·공정은 회사·제품별로 다름.</li>
+    <li>전력은 패널 모듈 입력의 상대 비교이며 단말 전체 전력·발열·수명·시야각 변화는 포함하지 않음. 휘도–전류 효율 droop은 k_R 항으로 단순화함.</li>
+    <li>ACR은 확산 반사(Lambertian)와 L_black=0을 가정한 교육용 추정치임. 정면 휘도만 맞추고 측면 휘도·색좌표·외광 반사 조건을 동일하다고 가정하지 않음.</li>
+  </ul>
+</details>
+
+<section class="card" aria-labelledby="testTitle">
+  <h2 id="testTitle">⑦ 초기 · 경계 · 정상 테스트 (모델 자체 검증)</h2>
+  <p class="lead">슬라이더 현재값과 무관하게, 핵심 케이스별로 모델을 다시 계산해 항등·경계 조건을 확인한 결과임. (강의 실습 15% 행은 강의 제공 가상 데이터 검산)</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>테스트 케이스</th><th>계산 상세</th><th>판정</th></tr></thead>
+      <tbody id="testBody"></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="card" aria-labelledby="srcTitle">
+  <h2 id="srcTitle">⑧ 공개 출처 · 표기</h2>
+  <p class="lead">개념·공개 발표 사실만 아래 공개 자료에서 확인해 인용함. 시뮬레이터의 수치 기본값과 출력은 교육용 합성 모델임.</p>
+  <ul class="cite">
+    <li>통합 강의 슬라이드: <a href="../letuin-slides-2026-12-25.html#13-1" target="_blank" rel="noopener">letuin-slides-2026-12-25.html</a> — 13-1 “CoE·마이크로렌즈: 빛을 더 잘 쓰는 방법”, 실습 가상 데이터 A 1.20 W / B 1.02 W.</li>
+    <li>13-1 강의안: <a href="../letuin-13-1.html" target="_blank" rel="noopener">letuin-13-1.html</a> — CoE/OCF는 편광판 기능 통합, MLA는 내부 광추출, 같은 휘도·패턴·주사율·온도 조건 비교 원칙.</li>
+    <li>삼성디스플레이 OCF(MWC 2025) 공개 발표: <a href="https://global.samsungdisplay.com/31344" target="_blank" rel="noopener">global.samsungdisplay.com/31344</a> — OCF/CoE는 편광판 제거로 휘도 손실을 줄이고 박막화·저전력에 관계(공개 발표).</li>
+    <li>LG디스플레이 META Technology 2.0(CES 2024) 공개 발표: <a href="https://www.lgcorp.com/media/release/27209" target="_blank" rel="noopener">lgcorp.com/media/release/27209</a> — MLA+는 마이크로 렌즈로 광추출을 개선(공개 발표).</li>
+  </ul>
+  <p class="foot">공개 수업용 · 교육용 합성 모델(실측 데이터 아님) · 그래프 제작 · Plotly</p>
+</section>
+
+</div>
+<script>
+/* ==== MODEL_CORE_START ==== */
+(function(root){
+  'use strict';
+  var STACK_KEYS = ['baseline','coe','mla','coe_mla'];
+  var STACK_META = {
+    baseline: { short:'기준', l1:'기준', l2:'(편광판)', name:'기준 (편광판)', color:'#475569' },
+    coe:      { short:'CoE', l1:'CoE', l2:'(무편광판)', name:'CoE (무편광판)', color:'#0f766e' },
+    mla:      { short:'MLA', l1:'MLA', l2:'(편광판+렌즈)', name:'MLA (편광판+렌즈)', color:'#b45309' },
+    coe_mla:  { short:'CoE+MLA', l1:'CoE+MLA', l2:'(무편광판+렌즈)', name:'CoE + MLA', color:'#1d4ed8' }
+  };
+  var DEFAULTS = Object.freeze({
+    L_target: 300, T_pol: 0.43, T_CF: 0.72, R_CoE: 8.0, G_MLA: 1.35,
+    E_amb: 1000, k_R: 0.18,
+    L_ref: 300, R_base: 5.0, L_black: 0, ACR_MIN: 10
+  });
+  function acrAtLux(L, Rfrac, E, Lblack){
+    var lb = Lblack || 0;
+    var lr = (E > 0 && Rfrac > 0) ? (E * Rfrac / Math.PI) : 0;
+    var denom = lb + lr;
+    if (!(denom > 0)) return Infinity;
+    return (L + lr) / denom;
+  }
+  function compute(params){
+    var q = Object.assign({}, DEFAULTS, params || {});
+    var optical = {
+      baseline: q.T_pol,
+      coe: q.T_CF,
+      mla: q.T_pol * q.G_MLA,
+      coe_mla: q.T_CF * q.G_MLA
+    };
+    var refl = {
+      baseline: q.R_base / 100,
+      coe: q.R_CoE / 100,
+      mla: q.R_base / 100,
+      coe_mla: q.R_CoE / 100
+    };
+    var etaBase = optical.baseline;
+    var jBase = q.L_target / q.L_ref;
+    var vBase = (1 - q.k_R) + q.k_R * jBase;
+    var pBase = jBase * vBase;
+    var stacks = STACK_KEYS.map(function(key){
+      var eta = optical[key];
+      var j = (q.L_target / q.L_ref) * (q.T_pol / eta);
+      var v = (1 - q.k_R) + q.k_R * j;
+      var p = j * v;
+      var Lrefl = q.E_amb > 0 ? q.E_amb * refl[key] / Math.PI : 0;
+      var acr = acrAtLux(q.L_target, refl[key], q.E_amb, q.L_black);
+      return {
+        key: key,
+        eta: eta,
+        gain: eta / etaBase,
+        etaRelPct: 100 * eta / etaBase,
+        j: j, v: v, p: p,
+        powerRelPct: 100 * p / pBase,
+        powerSavingPct: 100 * (1 - p / pBase),
+        reflPct: 100 * refl[key],
+        Lrefl: Lrefl,
+        acr: acr,
+        readable: acr >= q.ACR_MIN
+      };
+    });
+    var byKey = {};
+    stacks.forEach(function(s){ byKey[s.key] = s; });
+    var rMaxPct = q.E_amb > 0 ? 100 * Math.PI * q.L_target / (q.E_amb * (q.ACR_MIN - 1)) : Infinity;
+    var acrRatioPct = 100;
+    if (isFinite(byKey.coe.acr) && isFinite(byKey.baseline.acr) && isFinite(byKey.baseline.acr - 1) && (byKey.baseline.acr - 1) > 0){
+      acrRatioPct = 100 * (byKey.coe.acr - 1) / (byKey.baseline.acr - 1);
+    }
+    return { q: q, stacks: stacks, byKey: byKey, rMaxPct: rMaxPct, acrRatioPct: acrRatioPct };
+  }
+  function lectureCheck(){
+    var A = 1.20, B = 1.02;
+    return { A: A, B: B, abs: A - B, pct: 100 * (A - B) / A };
+  }
+  function near(a, b, tol){ return Math.abs(a - b) <= tol; }
+  function runSelfTests(){
+    var results = [];
+    function add(name, pass, detail){ results.push({ name: name, pass: !!pass, detail: detail }); }
+    var d = compute(DEFAULTS);
+    var b = d.byKey.baseline, c = d.byKey.coe, m = d.byKey.mla, cm = d.byKey.coe_mla;
+    add('초기 상태: 기준 광학 추출 지수 = 100%', near(b.etaRelPct, 100, 1e-9),
+      '기준 ' + b.etaRelPct.toFixed(1) + '% · CoE ' + c.etaRelPct.toFixed(1) + '% · MLA ' + m.etaRelPct.toFixed(1) + '% · CoE+MLA ' + cm.etaRelPct.toFixed(1) + '%');
+    add('초기 상태: 기준 상대 소비전력 = 100%', near(b.powerRelPct, 100, 1e-9),
+      '기준 ' + b.powerRelPct.toFixed(2) + '% · CoE+MLA ' + cm.powerRelPct.toFixed(2) + '% (절감 ' + cm.powerSavingPct.toFixed(2) + '%)');
+    var dark = compute(Object.assign({}, DEFAULTS, { E_amb: 0, L_black: 0 }));
+    add('경계 0 lx · L_black=0 (분모 0): 반사=0 · ACR=N/A', STACK_KEYS.every(function(k){ return dark.byKey[k].Lrefl === 0 && !isFinite(dark.byKey[k].acr); }),
+      'L_black+L_refl=0 → N/A (그래프 제외)');
+    var darkFinite = compute(Object.assign({}, DEFAULTS, { E_amb: 0, L_black: 0.005 }));
+    add('경계 0 lx · L_black=0.005: 유한 ACR 계산', STACK_KEYS.every(function(k){ return isFinite(darkFinite.byKey[k].acr) && near(darkFinite.byKey[k].acr, 60000, 1e-6); }),
+      'ACR = ' + darkFinite.byKey.baseline.acr.toFixed(0) + ' (L_black>0이면 암실도 유한)');
+    add('경계 0 lx: 소비전력은 조도와 무관', near(dark.byKey.coe_mla.powerRelPct, cm.powerRelPct, 1e-12),
+      'CoE+MLA ' + dark.byKey.coe_mla.powerRelPct.toFixed(2) + '%');
+    var sun = compute(Object.assign({}, DEFAULTS, { E_amb: 10000 }));
+    add('경계 10,000 lx: CoE ACR < 기준 ACR < 10', sun.byKey.coe.acr < sun.byKey.baseline.acr && sun.byKey.baseline.acr < 10,
+      '기준 ' + sun.byKey.baseline.acr.toFixed(2) + ' · CoE ' + sun.byKey.coe.acr.toFixed(2) + ' (둘 다 가이드 10 미달)');
+    var ident = compute(Object.assign({}, DEFAULTS, { G_MLA: 1.0 }));
+    add('MLA 항등(G_MLA=1): MLA=기준, CoE+MLA=CoE',
+      near(ident.byKey.mla.eta, ident.byKey.baseline.eta, 1e-12) && near(ident.byKey.coe_mla.eta, ident.byKey.coe.eta, 1e-12) && near(ident.byKey.mla.powerRelPct, 100, 1e-9),
+      'MLA η=' + ident.byKey.mla.eta.toFixed(3) + ' = 기준 η=' + ident.byKey.baseline.eta.toFixed(3) + ' · MLA 상대전력 ' + ident.byKey.mla.powerRelPct.toFixed(2) + '%');
+    var lim = compute(Object.assign({}, DEFAULTS, { T_pol: 1.0 }));
+    add('이론 극한 T_pol=1.0: 기준=100%, CoE=72%',
+      near(lim.byKey.baseline.etaRelPct, 100, 1e-9) && near(lim.byKey.coe.etaRelPct, 72, 1e-9),
+      'CoE ' + lim.byKey.coe.etaRelPct.toFixed(1) + '% · CoE+MLA ' + lim.byKey.coe_mla.etaRelPct.toFixed(1) + '% (무손실 편광판 대비)');
+    var ideal = compute(Object.assign({}, DEFAULTS, { k_R: 0 }));
+    var cons = STACK_KEYS.every(function(k){ return near(ideal.byKey[k].powerRelPct * ideal.byKey[k].gain, 100, 1e-9); });
+    add('보존(k_R=0): P_rel × 광학 gain = 100%', cons,
+      '기준 ' + ideal.byKey.baseline.powerRelPct.toFixed(1) + '% × ' + ideal.byKey.baseline.gain.toFixed(3) + ' = 100% · CoE+MLA ' + ideal.byKey.coe_mla.powerRelPct.toFixed(1) + '% × ' + ideal.byKey.coe_mla.gain.toFixed(3) + ' = 100%');
+    var lc = lectureCheck();
+    add('13-1 강의 실습 검산: (1.20−1.02)/1.20×100', near(lc.pct, 15, 1e-9),
+      lc.pct.toFixed(2) + '% (강의 제공 가상 데이터: 300 cd/m², A 1.20 W, B 1.02 W)');
+    return results;
+  }
+  root.MODEL1 = {
+    STACK_KEYS: STACK_KEYS, STACK_META: STACK_META, DEFAULTS: DEFAULTS,
+    acrAtLux: acrAtLux, compute: compute, lectureCheck: lectureCheck, runSelfTests: runSelfTests
+  };
+})(typeof window !== 'undefined' ? window : globalThis);
+/* ==== MODEL_CORE_END ==== */
+
+(function(){
+  'use strict';
+  var M = window.MODEL1;
+  var state = Object.assign({}, M.DEFAULTS);
+  var SLIDERS = [
+    { key:'L_target', label:'목표 정면 휘도 L_target', min:100, max:1500, step:10, unit:'cd/m²',
+      fmt:function(v){ return v.toFixed(0) + ' cd/m²'; },
+      hint:'동일 정면 휘도를 맞추는 기준. 높을수록 직렬 저항 손실(k_R) 때문에 광추출 이득의 전력 효과가 커짐.' },
+    { key:'T_pol', label:'편광판 투과율 T_pol', min:0.30, max:0.70, step:0.01, unit:'',
+      fmt:function(v){ return (v*100).toFixed(0) + '%'; },
+      hint:'기준 스택 편광판의 출사광 투과율. 편광판은 외광 반사도 줄임.' },
+    { key:'T_CF', label:'CoE 유효 컬러필터 투과율 T_CF', min:0.50, max:0.95, step:0.01, unit:'',
+      fmt:function(v){ return (v*100).toFixed(0) + '%'; },
+      hint:'CoE 스택에서 무편광판 출사 손실을 요약한 유효 투과율(교육용 합성값).' },
+    { key:'R_CoE', label:'CoE 유효 외광 반사율 R_CoE', min:2.0, max:16.0, step:0.5, unit:'%',
+      fmt:function(v){ return v.toFixed(1) + '%'; },
+      hint:'무편광판에서 BM·CF 구조로 관리하는 표면 반사율(합성값). 기준 반사율 R_base=5.0%는 고정 가정.' },
+    { key:'G_MLA', label:'MLA 광추출 이득 G_MLA', min:1.00, max:1.60, step:0.01, unit:'×',
+      fmt:function(v){ return v.toFixed(2) + '×'; },
+      hint:'미세렌즈가 내부 전반사 광을 정면으로 꺼내는 이득(합성값). 1.00이면 항등(효과 없음).' },
+    { key:'E_amb', label:'주변 조도 E_amb', min:0, max:20000, step:100, unit:'lux',
+      fmt:function(v){ return v.toLocaleString('ko-KR') + ' lx'; },
+      hint:'0 lx는 암실(분모가 0이면 ACR 계산 불가), 10,000 lx는 강한 야외광 가정.' },
+    { key:'k_R', label:'직렬 저항·IR 강하 계수 k_R', min:0, max:0.40, step:0.01, unit:'',
+      fmt:function(v){ return (v*100).toFixed(0) + '%'; },
+      hint:'전류가 클수록 구동 전압 손실이 커지는 정도(합성값). 0이면 이상적 P ∝ 1/η.' }
+  ];
+
+  function el(id){ return document.getElementById(id); }
+  function fmtAcr(a){ return isFinite(a) ? a.toFixed(2) : 'N/A (분모 0)'; }
+  function fmtLux(lx){ return lx.toLocaleString('ko-KR') + ' lx'; }
+  function fmtSaving(pct){
+    // 표시: "절감 44.6%" 또는 "증가 4.2%" (음수일 수 있음)
+    return pct >= 0 ? '절감 ' + pct.toFixed(1) + '%' : '증가 ' + Math.abs(pct).toFixed(1) + '%';
+  }
+
+  function buildControls(){
+    var html = SLIDERS.map(function(s){
+      var val = state[s.key];
+      return '<div class="ctrl">' +
+        '<div class="ctrl-head"><label for="' + s.key + '">' + s.label + '</label>' +
+        '<output id="' + s.key + '_out" for="' + s.key + '">' + s.fmt(val) + '</output></div>' +
+        '<input type="range" id="' + s.key + '" min="' + s.min + '" max="' + s.max + '" step="' + s.step + '" value="' + val + '" aria-label="' + s.label + '">' +
+        '<div class="hint">' + s.hint + '</div></div>';
+    }).join('');
+    el('controls').innerHTML = html;
+    SLIDERS.forEach(function(s){
+      var input = el(s.key);
+      input.addEventListener('input', function(){
+        state[s.key] = parseFloat(input.value);
+        el(s.key + '_out').textContent = s.fmt(state[s.key]);
+        renderAll();
+      });
+    });
+  }
+  function syncOutputs(){
+    SLIDERS.forEach(function(s){
+      var input = el(s.key);
+      input.value = state[s.key];
+      el(s.key + '_out').textContent = s.fmt(state[s.key]);
+    });
+  }
+
+  function renderSummary(res){
+    var q = res.q;
+    el('sumLead').innerHTML = '목표 정면 휘도 <b>' + q.L_target.toFixed(0) + ' cd/m²</b> · 주변 조도 <b>' + fmtLux(q.E_amb) + '</b> · ' +
+      '모든 수치는 교육용 합성 모델 계산값임(실측 아님).';
+    var html = res.stacks.map(function(s){
+      var meta = M.STACK_META[s.key];
+      var acrPill;
+      if (!isFinite(s.acr)) acrPill = '<span class="pill inf">N/A (분모 0)</span>';
+      else if (s.readable) acrPill = '<span class="pill ok">가이드 충족 ≥10</span>';
+      else acrPill = '<span class="pill bad">가이드 미달 &lt;10</span>';
+      return '<article class="stack-card" style="--c:' + meta.color + '">' +
+        '<div class="stack-top"><span class="dot"></span><h3>' + meta.name + '</h3></div>' +
+        '<div class="big">' + s.powerRelPct.toFixed(1) + '<span>%</span></div>' +
+        '<div class="cap">상대 소비전력 (합성 모델 · 동일 휘도·APL 100%·기준=100%)</div>' +
+        '<ul>' +
+        '<li><span>광학 추출 지수</span><b>' + s.etaRelPct.toFixed(1) + '% (×' + s.gain.toFixed(2) + ')</b></li>' +
+        '<li><span>전력 절감률</span><b>' + fmtSaving(s.powerSavingPct) + '</b></li>' +
+        '<li><span>추정 ACR @ ' + fmtLux(q.E_amb) + '</span><b>' + fmtAcr(s.acr) + ' ' + acrPill + '</b></li>' +
+        '<li><span>표면 반사율 R</span><b>' + s.reflPct.toFixed(1) + '%</b></li>' +
+        '</ul></article>';
+    }).join('');
+    el('stackCards').innerHTML = html;
+  }
+
+  function renderTradeoff(res){
+    LessonPlot.optics(res, M);
+    var q = res.q;
+    var b = res.byKey.baseline, c = res.byKey.coe, cm = res.byKey.coe_mla;
+    var note;
+    if (q.E_amb === 0){
+      var darkAcrText = isFinite(b.acr) ? ('ACR ' + b.acr.toFixed(0)) : 'ACR N/A (분모 0 · L_black=0)';
+      note = '<b>현재 0 lx(암실):</b> 반사 휘도 0 → ' + darkAcrText + ' · CoE+MLA는 기준 대비 <b>' + fmtSaving(cm.powerSavingPct) + '</b>. 외광 반사 trade-off는 조도가 커질수록 나타남.';
+    } else {
+      var verdict = q.R_CoE <= res.rMaxPct;
+      note = '<b>현재 ' + fmtLux(q.E_amb) + ':</b> 기준 ACR <b>' + fmtAcr(b.acr) + '</b> · CoE+MLA ACR <b>' + fmtAcr(cm.acr) + '</b> ' +
+        '(기준 대비 신호/반사 비 <b>' + res.acrRatioPct.toFixed(1) + '%</b>) · CoE+MLA 전력 <b>' + fmtSaving(cm.powerSavingPct) + '</b> · ' +
+        'ACR ≥ 10 허용 반사율 <b>R_max = ' + res.rMaxPct.toFixed(2) + '%</b> (현재 R_CoE ' + q.R_CoE.toFixed(1) + '%) ' +
+        '<span class="pill ' + (verdict ? 'ok' : 'bad') + '">' + (verdict ? '반사율 예산 충족' : '반사율 예산 초과') + '</span>';
+    }
+    el('tradeNote').innerHTML = note;
+  }
+
+  function renderTests(){
+    var results = M.runSelfTests();
+    el('testBody').innerHTML = results.map(function(r){
+      return '<tr><td><b>' + r.name + '</b></td><td class="num" style="font-weight:500">' + r.detail + '</td>' +
+        '<td><span class="test-badge ' + (r.pass ? 'pass' : 'fail') + '">' + (r.pass ? 'PASS' : 'FAIL') + '</span></td></tr>';
+    }).join('');
+  }
+
+  function renderSchematic(){
+    var q = state;
+    el('schTpol').textContent = '편광판 T_pol = ' + (q.T_pol*100).toFixed(0) + '%';
+    el('schTcf').textContent = '봉지 위 CF + BM · T_CF = ' + (q.T_CF*100).toFixed(0) + '%';
+    el('schGmla').textContent = '미세렌즈 · G_MLA = ' + q.G_MLA.toFixed(2) + '×';
+  }
+
+  function renderAll(){
+    var res = M.compute(state);
+    renderSummary(res);
+
+    renderTradeoff(res);
+    renderSchematic();
+  }
+
+  function init(){
+    buildControls();
+    renderAll();
+    renderTests();
+    var resizeTimer = null;
+    window.addEventListener('resize', function(){
+      if (resizeTimer) clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(function(){ renderAll(); }, 150);
+    });
+    el('resetBtn').addEventListener('click', function(){
+      state = Object.assign({}, M.DEFAULTS);
+      syncOutputs();
+      renderAll();
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-lux]'), function(btn){
+      btn.addEventListener('click', function(){
+        var lux = parseFloat(btn.getAttribute('data-lux'));
+        state.E_amb = lux;
+        syncOutputs();
+        renderAll();
+      });
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>폴더블 OLED의 CoE와 Black PDL | 단국대 디스플레이</title>
+<link rel="stylesheet" href="site/assets/motion/player.css">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f0f4f8;color:#202124;font:17px/1.7 "Malgun Gothic",system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:1160px;width:94%;margin:auto;padding:25px 0 48px}
+nav{display:flex;flex-wrap:wrap;gap:10px 20px;margin:0 0 22px}
+a{color:#0a5c9e;text-underline-offset:4px}nav a{font-size:15px;font-weight:bold}
+h1,h2,h3{color:#133b58;margin:0 0 12px;line-height:1.34;letter-spacing:-.04em;text-wrap:balance}
+h1{font-size:clamp(28px,4vw,45px)}h2{font-size:clamp(23px,2.7vw,31px)}h3{font-size:19px}
+p{margin:0 0 13px}section{margin:18px 0;background:white;border-radius:14px;border:1px solid #cbdcea;padding:clamp(15px,3vw,30px);scroll-margin-top:12px}
+.pair{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(16px,3vw,36px)}
+figure{margin:0;min-width:0}figure img{display:block;width:100%;max-height:435px;object-fit:contain;cursor:zoom-in}
+figcaption,footer{font-size:14px;color:#4b6276;margin:10px 0}
+.tag{font-size:15px;font-weight:bold;color:#116a62;margin:0 0 8px}
+li{margin:8px 0}ul,ol{padding-left:1.25em}details{background:#eef6fe;border-left:4px solid #1a73e8;padding:13px 16px;margin:14px 0}summary{font-weight:700;color:#153e65;cursor:pointer}details p{margin:10px 0 0}
+.cta{background:#10675e;color:white;display:inline-block;font-weight:bold;padding:9px 15px;border-radius:8px;text-decoration:none}
+@media(max-width:760px){.pair{grid-template-columns:1fr}body{font-size:16px}}
+@media print{section{break-inside:avoid}nav,.cta{display:none}}
+</style></head>
+<body><main>
+<nav><a href="index.html#week12">← 강의 목차</a><a href="letuin-12-2.html#s2">12-2 삼성 OLED</a><a href="letuin-13-1.html#s2">13-1 광학·전력</a><a href="letuin-14-2.html#s3">14-2 특허와 구조</a></nav>
+<header><p class="tag">갤럭시 Z 폴드3 개발 사례 · 강사 세미나 자료</p>
+<h1>편광판을 뺀 OLED에서 빛과 압력을 다루는 법</h1>
+<p>편광판이 흡수하던 빛을 더 많이 꺼내면서 외광 반사를 줄이려면 무엇을 바꿔야 할까? 단면을 위에서 아래로 읽고, 개발 중에 만난 암점과 박리 문제를 각각 살펴보자.</p></header>
+<section class="pair" id="stack">
+<figure><a href="site/assets/coe-case/stack.jpg" target="_blank" rel="noopener"><img src="site/assets/coe-case/stack.jpg" alt="색필터, Black PDL, VIA 위치를 표시한 도 5C"></a><figcaption>세미나 11쪽 · <a href="https://patents.google.com/patent/US20220069014A1/en">US20220069014A1, 도 5C</a>에 강사가 층 이름을 표시한 자료</figcaption></figure>
+<div><p class="tag">01 &nbsp; 광학 설계</p><h2>색필터와 검은 화소정의막의 위치</h2>
+<ul>
+<li><b>색필터(Color Filter)</b>는 봉지층 위에 있다. CoE는 Color Filter on Encapsulation의 약자다. 화소의 발광색을 통과시키고 외광 중 일부를 흡수한다.</li>
+<li><b>Black PDL</b>은 발광 영역의 경계를 정하는 검은 화소정의막이다. 빛을 내지 않는 부분에서 외광을 흡수한다. 봉지층 위 색필터 사이의 블랙 매트릭스와 위치가 다르다.</li>
+<li><b>VIA 평탄화층</b>은 아래쪽 회로의 단차를 완화한다. 화소 전극으로 이어지는 연결부를 그림에서 찾아보자.</li>
+</ul>
+<div class="motion-links"><a class="motion-open" href="site/assets/motion/coe.gif" data-note="먼저 외광이 들어오는 방향을 확인하고, 다음에는 발광층에서 관찰자로 향하는 빛을 따라가 보자.">편광판과 CoE의 빛 경로</a></div>
+</div></section>
+<section id="power"><p class="tag">02 &nbsp; 13-1 시뮬레이션</p><h2>전력을 줄이면 야외에서 더 잘 보일까?</h2>
+<p>목표 휘도를 300 nit로 고정하고 실내 1,000 lx와 밝은 환경 10,000 lx를 번갈아 선택한다. 같은 영상에서 기준 패널과 CoE의 상대 전력, 외광 대비비(ACR)를 각각 기록한다. 다음에는 조도를 고정하고 CoE 반사율만 낮춰 보자.</p>
+<a class="cta" href="sim/sim-13-1-coe-mla.html" target="_blank" rel="noopener">광추출·전력 시뮬레이터 열기 ↗</a>
+<details><summary>결과 해석 · 외광이 강해지면 어떤 값이 달라지는가?</summary><p>이 모형은 목표 휘도와 광학 조건이 같을 때 주변 조도가 전력에 직접 영향을 주지 않는다고 가정한다. 조도가 높아지면 반사광이 검은 화면까지 밝게 만들어 대비비가 낮아진다. 따라서 같은 휘도에서 소비전력이 작아도 야외 가독성이 더 좋다고 단정할 수 없다.</p></details></section>
+<section class="pair" id="defect"><div><p class="tag">03 &nbsp; 전기적 결함</p><h2>Black PDL 아래에서 암점의 원인 찾기</h2>
+<p>단면에서 ITO/Ag/ITO 전극과 격벽을 찾는다. 공개공보는 금속 결함이 성장해 공통 전극에 닿거나 전계가 집중되면 단락이 생기고, 해당 화소가 빛을 내지 못할 수 있다고 설명한다.</p>
+<p>강의 자료의 실험 예에서는 겹침 폭(Overlap)이 커지면서 암점률이 낮아졌다. 그래프에 표시된 <b>2.0 μm 이상</b>은 해당 시편의 설계 단서다. 다른 공정에 적용하려면 겹치는 층의 정의와 공정 편차부터 확인해야 한다.</p>
+<details><summary>검증 질문 · 겹침 폭은 넓을수록 좋을까?</summary><p>겹침 폭을 바꾼 시험군별로 암점률과 유효 발광 면적을 함께 기록한다. 정렬 오차와 개구부 면적이 어떻게 달라지는지 확인해야 설계 범위를 정할 수 있다.</p></details></div>
+<figure><a href="site/assets/coe-case/defect.jpg" target="_blank" rel="noopener"><img src="site/assets/coe-case/defect.jpg" alt="Black PDL과 ITO Ag ITO 화소 전극 사이의 결함 B"></a><figcaption>세미나 12~13쪽 · <a href="https://patents.google.com/patent/KR20200119946A/ko">KR20200119946A</a> 도면과 강사 실험 사례를 구분해 읽는다.</figcaption></figure></section>
+<section id="adhesion"><p class="tag">04 &nbsp; 기계적 신뢰성 · 14-2 특허 읽기</p><h2>펜으로 누를 때 어느 계면이 떨어질까?</h2>
+<p>강의 사례에서는 검은 화소정의막과 정공주입층(HIL) 사이의 접착에 주목했다. 테이프 시험으로 계면의 차이를 확인하고, 압력을 받는 스페이서의 수와 접촉 면적을 바꾸는 두 설계안을 비교한다.</p>
+<div class="pair">
+<figure><a href="site/assets/coe-case/interface.jpg" target="_blank" rel="noopener"><img src="site/assets/coe-case/interface.jpg" alt="스페이서 재료와 Black PDL 위 기능층의 테이프 박리 시험"></a><figcaption>세미나 31쪽 · 테이프를 떼어낼 때 HIL이 남는 위치를 비교한다.</figcaption></figure>
+<figure><a href="site/assets/coe-case/options.jpg" target="_blank" rel="noopener"><img src="site/assets/coe-case/options.jpg" alt="스페이서 개수를 늘리는 1안과 지지부를 넓히는 2안"></a><figcaption>세미나 33쪽 · 지지점을 늘리는 1안과 낮은 지지부를 넓히는 2안</figcaption></figure>
+</div>
+<details><summary>강의 사례에서 선택한 설계와 확인해야 할 근거</summary><div class="pair"><div><p>강사는 2안에서 해결의 실마리를 찾고 형상을 최적화한 과정을 소개한다. 같은 하중과 위치에서 박리, 잔류 압입 깊이, 발광 영역의 변화를 각각 확인해 보자.</p><p>오른쪽 공개공보에서 개구부와 스페이서가 어디에 놓이는지 찾는다. 그림에 나온 모든 형상이 독립청구항의 필수 요소인지는 청구항을 별도로 읽어야 한다.</p></div>
+<figure><a href="site/assets/coe-case/spacer.jpg" target="_blank" rel="noopener"><img src="site/assets/coe-case/spacer.jpg" alt="스페이서 현미경 사진과 공개공보 도 13 패턴 및 단면"></a><figcaption>세미나 34~35쪽 · <a href="https://patents.google.com/patent/US20220415979A1/en">US20220415979A1, 도 13</a></figcaption></figure></div></details>
+</section>
+<footer>자료 · 최낙초, 「디스플레이 기술 세미나」 9~13쪽과 28~35쪽을 바탕으로 재구성. 공개공보의 실시예와 상용 제품의 실제 단면은 다를 수 있다. 도면을 누르면 크게 볼 수 있다.</footer>
+</main><script src="site/assets/motion/player.js"></script></body></html>

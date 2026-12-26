@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>13-2 · FMP 시야각·휘도·대비 시뮬레이터 (교육용 합성 모델)</title>
+<style>
+  :root{
+    --bg:#eef2f7; --card:#ffffff; --ink:#0f172a; --muted:#475569; --line:#dbe3ee;
+    --accent:#6d28d9; --teal:#0f766e; --warn:#b45309; --danger:#b91c1c; --ok:#15803d; --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:'Apple SD Gothic Neo','Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.55; -webkit-text-size-adjust:100%;
+    overflow-x:hidden;
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:16px 14px 48px}
+  .hero{
+    background:linear-gradient(135deg,#1e1b4b 0%,#4c1d95 55%,#0f766e 100%);
+    color:#f8fafc;border-radius:20px;padding:22px 20px;margin-bottom:16px;
+    box-shadow:0 10px 28px rgba(15,23,42,.18);
+  }
+  .eyebrow{font-size:13px;letter-spacing:.02em;color:#ddd6fe;font-weight:700;margin-bottom:6px}
+  h1{font-size:clamp(21px,4.2vw,31px);line-height:1.25;margin:0 0 8px}
+  .sub{margin:0;font-size:clamp(14px,2.2vw,16px);color:#ede9fe;max-width:940px}
+  .sub b{color:#fff}
+  .badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .badge{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;padding:6px 11px;border-radius:999px;background:rgba(255,255,255,.12);color:#ede9fe;border:1px solid rgba(255,255,255,.22)}
+  .badge.warn{background:#fef3c7;color:#92400e;border-color:#f59e0b}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:16px;box-shadow:0 2px 8px rgba(15,23,42,.04)}
+  .card h2{font-size:clamp(17px,3vw,21px);margin:0 0 4px}
+  .card .lead{font-size:14px;color:var(--muted);margin:0 0 12px}
+  .controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px 20px}
+  .ctrl{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fbfdff}
+  .ctrl-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:14px;font-weight:700}
+  .ctrl-head output{font-size:15px;color:var(--accent);font-weight:800;white-space:nowrap}
+  .ctrl input[type=range]{width:100%;height:34px;accent-color:var(--accent);cursor:pointer;touch-action:manipulation;margin:2px 0 0}
+  .hint{font-size:12.5px;color:var(--muted);line-height:1.4}
+  .preset-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+  .btn{border:1px solid var(--line);background:#fff;color:var(--ink);padding:9px 13px;border-radius:10px;font-size:13.5px;font-weight:700;cursor:pointer;min-height:42px;font-family:inherit}
+  .btn:hover{background:#f5f3ff}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn.primary:hover{background:#5b21b6}
+  .btn.toggle-on{background:#ede9fe;border-color:#8b5cf6;color:#4c1d95}
+  .btn.toggle-off{background:#f1f5f9;border-color:#94a3b8;color:#334155}
+  .sum-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:12px}
+  .sum-card{border:1px solid var(--line);border-top:5px solid var(--c,#334155);border-radius:14px;padding:13px 14px;background:#fff}
+  .sum-card h3{font-size:15.5px;margin:0 0 6px;display:flex;align-items:center;gap:8px}
+  .dot{width:11px;height:11px;border-radius:50%;background:var(--c);flex:0 0 auto}
+  .big{font-size:30px;font-weight:900;letter-spacing:-.02em;line-height:1.1;margin:4px 0 0;color:var(--c)}
+  .big span{font-size:15px;font-weight:800}
+  .cap{font-size:12.5px;color:var(--muted);margin-bottom:8px}
+  .sum-card ul{list-style:none;margin:0;padding:0;font-size:13px}
+  .sum-card li{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-top:1px dashed #e2e8f0;align-items:center}
+  .sum-card li span{color:var(--muted)}
+  .sum-card li b{white-space:nowrap}
+  .pill{display:inline-block;font-size:11.5px;font-weight:800;padding:2px 7px;border-radius:999px}
+  .pill.ok{background:#dcfce7;color:#166534}
+  .pill.bad{background:#fee2e2;color:#991b1b}
+  .pill.info{background:#ede9fe;color:#4c1d95}
+  .chart-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+  .chart-box{border:1px solid var(--line);border-radius:14px;padding:10px 10px 6px;background:#fff;min-width:0}
+  .chart-box h3{font-size:14.5px;margin:2px 4px 2px}
+  .chart-box .cnote{font-size:12px;color:var(--muted);margin:0 4px 4px}
+  .sch-wrap svg{display:block;width:100%;height:auto;max-width:100%}
+  .svg text{font-family:'Apple SD Gothic Neo','Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif}
+  .axis{font-size:11px;fill:#475569}
+  .alab{font-size:12px;font-weight:700;fill:#334155}
+  .gridl{stroke:#e2e8f0;stroke-width:1}
+  .val{font-size:11px;font-weight:800;fill:#0f172a}
+  details{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:#fff;margin-bottom:16px}
+  details summary{cursor:pointer;font-weight:800;font-size:15.5px;list-style-position:inside}
+  .eqbox{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:10px;margin-top:12px}
+  .eq{border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:#f8fafc;font-size:13.5px;overflow-wrap:anywhere}
+  .eq .f{font-family:ui-monospace,'Noto Sans Mono CJK KR',Consolas,monospace;font-size:13px;font-weight:700;color:#0f172a;display:block;margin-bottom:3px}
+  .eq small{color:var(--muted);font-size:12px;display:block;line-height:1.45}
+  .assume{margin:12px 0 0;padding-left:18px;font-size:13px;color:var(--muted)}
+  .assume li{margin:3px 0}
+  .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+  table{border-collapse:collapse;width:100%;min-width:660px;font-size:13px}
+  th,td{padding:8px 10px;border-bottom:1px solid #e5eaf2;text-align:left;vertical-align:top}
+  th{background:#f5f3ff;font-size:12.5px;white-space:nowrap}
+  tr:last-child td{border-bottom:0}
+  td.num{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
+  .test-badge{font-weight:900;font-size:12px;padding:2px 8px;border-radius:999px;white-space:nowrap}
+  .test-badge.pass{background:#dcfce7;color:#166534}
+  .test-badge.fail{background:#fee2e2;color:#991b1b}
+  .foot{font-size:12.5px;color:var(--muted);margin-top:8px}
+  .cite{font-size:12.5px;color:var(--muted);line-height:1.7;padding-left:18px;margin:8px 0 0}
+  .cite a{color:#6d28d9;word-break:break-all}
+  .sch-wrap{border:1px solid var(--line);border-radius:14px;padding:8px;background:#fbfdff;overflow-x:auto}
+  .sch-wrap svg{min-width:760px}
+  .practice-box{display:grid;grid-template-columns:1fr;gap:10px}
+  .practice-box .chart-box{max-width:520px}
+  .practice-note{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13.5px;padding:10px 12px;background:#f8fafc;border:1px solid var(--line);border-radius:12px}
+  .fmp-strip{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+  .stat{flex:1 1 150px;border:1px solid var(--line);border-radius:12px;padding:8px 10px;background:#faf5ff}
+  .stat .k{font-size:12px;color:var(--muted)}
+  .stat .v{font-size:18px;font-weight:900;color:#4c1d95;line-height:1.25}
+  .stat .v small{font-size:12px;color:var(--muted);font-weight:600}
+  @media (max-width:520px){
+    .wrap{padding:10px 10px 36px}
+    .hero{padding:17px 14px;border-radius:16px}
+    .card{padding:12px 11px}
+    .big{font-size:26px}
+    .btn{padding:9px 11px;font-size:13px}
+  }
+
+  nav{display:flex;flex-wrap:wrap;gap:8px 18px;padding:0 0 12px}
+  nav a{color:var(--accent);font-size:15px;font-weight:700}
+  .wrap,.card,.chart-grid,.chart-box,.eq,.practice-box,.js-plotly-plot{min-width:0}
+  .foot,li{overflow-wrap:anywhere}
+  @media(max-width:620px){
+    .controls,.eqbox,.chart-grid,.sum-grid,.stack-grid{grid-template-columns:minmax(0,1fr)}
+    .wrap{padding:10px}.card{padding:12px}.chart-box{padding:7px 4px}
+    .sum-card li{flex-wrap:wrap}
+  }
+</style>
+<script src="vendor/plotly-basic.min.js"></script>
+<script src="plots.js"></script>
+</head>
+<body>
+<div class="wrap">
+
+<nav aria-label="강의 이동"><a href="../letuin-13-2.html">← 13-2 강의안</a><a href="../letuin-slides-2026-12-25.html#13-2">13-2 슬라이드</a><a href="../index.html">전체 목차</a></nav>
+<header class="hero">
+  <div class="eyebrow">단국대·렛유인 13-2 · 공개 수업용</div>
+  <h1>FMP 시야각·휘도·대비 시뮬레이터</h1>
+  <p class="sub"><b>FMP = Flex Magic Pixel™</b> (삼성디스플레이의 패널 일체형 사생활 보호 기술: 다층 BM 차광 구조 + 무편광판 OLED LEAD™ 결합 = LEAD 2.0™) 공개 설명을 바탕으로, 시야각 θ=0°~80°에서 <b>정규화 휘도 · 주변광 대비비 CR(θ) · 누설 특성</b>을 비교함.</p>
+  <div class="badges">
+    <span class="badge warn">교육용 합성 모델 (실측 데이터 아님)</span>
+    <span class="badge">sim 폴더 전체를 저장하면 오프라인 실습 가능</span>
+    <span class="badge">13-2 핵심: 평균 합격의 함정 · 시야각·조도·의도 영상·누설</span>
+  </div>
+</header>
+
+<section class="card" aria-labelledby="ctrlTitle">
+  <h2 id="ctrlTitle">① 조작 조건</h2>
+  <p class="lead">모든 기본값은 <strong>교육용 합성 파라미터</strong>임. UL V326752의 공개 검증 조건은 45°에서 3.5% 미만, 60°에서 0.9% 미만이다. 여기서는 경계값 3.5%를 초기 입력으로 사용한다. 아래 곡선으로 인증 여부를 판정할 수 없다.</p>
+  <div class="controls" id="controls"></div>
+  <div class="preset-row">
+    <button type="button" class="btn" data-lux="0">암실 0 lx</button>
+    <button type="button" class="btn" data-lux="1000">실내 1,000 lx</button>
+    <button type="button" class="btn" data-lux="10000">직사광 10,000 lx</button>
+    <button type="button" class="btn primary" id="resetBtn">초기값 복원</button>
+    <button type="button" class="btn toggle-on" id="fmpToggle" aria-pressed="true">FMP 프라이버시 모드: ON</button>
+  </div>
+</section>
+
+<section class="card" aria-labelledby="sumTitle">
+  <h2 id="sumTitle">② 기준 vs FMP 비교 요약</h2>
+  <p class="lead" id="sumLead"></p>
+  <div class="sum-grid" id="sumCards"></div>
+</section>
+
+<section class="card" aria-labelledby="chartTitle">
+  <h2 id="chartTitle">③ 실시간 시야각 곡선</h2>
+  <p class="lead">왼쪽: 정규화 휘도 L(θ)/L₀, 오른쪽: 주변광 대비비 CR(θ) (로그 눈금, 점선 = 교육용 읽기 가이드 CR 10).</p>
+  <div class="chart-grid" id="angleCharts"></div>
+</section>
+
+<section class="card" aria-labelledby="schTitle">
+  <h2 id="schTitle">④ 정면 · 측면 광선 경로 개념 모식도 (직접 작성 SVG · 실제 단면 아님)</h2>
+  <p class="lead">FMP의 다층 BM 차광 구조가 측면으로 퍼지는 빛을 막고, 일반 패널은 측면으로도 빛이 퍼지는 차이를 개념적으로 보여줌. 모바일에서는 그림을 옆으로 밀어 볼 수 있음.</p>
+  <div class="sch-wrap">
+  <svg viewBox="0 0 900 330" role="img" aria-label="FMP 정면, FMP 측면, 일반 패널 측면 광선 경로 개념 모식도">
+    <defs>
+      <marker id="aP" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/>
+      </marker>
+      <marker id="aO" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="#d97706"/>
+      </marker>
+      <marker id="aG" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+      </marker>
+    </defs>
+    <!-- frames -->
+    <rect x="6" y="6" width="290" height="318" rx="14" fill="#fff" stroke="#dbe3ee"/>
+    <rect x="305" y="6" width="290" height="318" rx="14" fill="#fff" stroke="#dbe3ee"/>
+    <rect x="604" y="6" width="290" height="318" rx="14" fill="#fff" stroke="#dbe3ee"/>
+
+    <!-- Panel 1: FMP frontal -->
+    <text x="151" y="30" text-anchor="middle" class="alab" font-size="13.5" fill="#4c1d95">① FMP 정면 (θ ≈ 0°)</text>
+    <ellipse cx="151" cy="72" rx="21" ry="11" fill="#fff" stroke="#334155" stroke-width="2"/>
+    <circle cx="151" cy="72" r="4.5" fill="#334155"/>
+    <text x="151" y="98" text-anchor="middle" class="axis">정면 사용자 · 의도 영상 선명</text>
+    <!-- BM walls -->
+    <g fill="#1f2937">
+      <rect x="94" y="168" width="12" height="66"/>
+      <rect x="111" y="176" width="10" height="50"/>
+      <rect x="196" y="168" width="12" height="66"/>
+      <rect x="181" y="176" width="10" height="50"/>
+    </g>
+    <text x="80" y="160" class="axis" fill="#111827" font-weight="800">다층 BM</text>
+    <text x="196" y="160" class="axis" fill="#111827" font-weight="800">차광 구조</text>
+    <rect x="40" y="234" width="222" height="28" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+    <text x="151" y="253" text-anchor="middle" class="axis" fill="#92400e" font-weight="800">OLED 발광층 (서브픽셀)</text>
+    <rect x="40" y="206" width="222" height="14" rx="4" fill="#ede9fe" stroke="#8b5cf6"/>
+    <text x="151" y="217" text-anchor="middle" class="axis" fill="#4c1d95" font-size="10">봉지 · CF · BM</text>
+    <!-- emitted ray straight through opening -->
+    <line x1="151" y1="234" x2="151" y2="88" stroke="#d97706" stroke-width="4.5" marker-end="url(#aO)"/>
+    <text x="161" y="138" class="axis" fill="#b45309" font-weight="700">출사광 통과</text>
+    <!-- ambient small reflect -->
+    <line x1="34" y1="116" x2="92" y2="168" stroke="#64748b" stroke-width="2.2" marker-end="url(#aG)"/>
+    <line x1="88" y1="170" x2="40" y2="140" stroke="#64748b" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#aG)"/>
+    <text x="30" y="112" class="axis">외광</text>
+    <text x="40" y="292" class="axis" fill="#475569">정면은 BM 개구부로 빛이 나와</text>
+    <text x="40" y="306" class="axis" fill="#475569">고휘도·고대비를 유지함.</text>
+
+    <!-- Panel 2: FMP side blocked -->
+    <text x="450" y="30" text-anchor="middle" class="alab" font-size="13.5" fill="#4c1d95">② FMP 측면 (θ = 45°~60°)</text>
+    <!-- side eye placed upper-left -->
+    <ellipse cx="360" cy="108" rx="21" ry="11" fill="#fff" stroke="#334155" stroke-width="2" transform="rotate(-28 360 108)"/>
+    <circle cx="360" cy="108" r="4.5" fill="#334155"/>
+    <text x="392" y="98" class="axis">측면 관찰자</text>
+    <text x="392" y="112" class="axis" fill="#b91c1c" font-weight="800">의도 영상 거의 안 보임</text>
+    <!-- BM walls -->
+    <g fill="#1f2937">
+      <rect x="393" y="168" width="12" height="66"/>
+      <rect x="410" y="176" width="10" height="50"/>
+      <rect x="495" y="168" width="12" height="66"/>
+      <rect x="480" y="176" width="10" height="50"/>
+    </g>
+    <text x="398" y="160" text-anchor="middle" class="axis" fill="#111827" font-weight="800" stroke="#fff" stroke-width="3" paint-order="stroke">다층 BM</text>
+    <text x="498" y="160" text-anchor="middle" class="axis" fill="#111827" font-weight="800" stroke="#fff" stroke-width="3" paint-order="stroke">측면광 차단</text>
+    <rect x="339" y="234" width="222" height="28" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+    <text x="450" y="253" text-anchor="middle" class="axis" fill="#92400e" font-weight="800">OLED 발광층 (서브픽셀)</text>
+    <rect x="339" y="206" width="222" height="14" rx="4" fill="#ede9fe" stroke="#8b5cf6"/>
+    <!-- blocked side rays -->
+    <line x1="450" y1="234" x2="413" y2="184" stroke="#d97706" stroke-width="3.5" marker-end="url(#aO)"/>
+    <line x1="450" y1="234" x2="486" y2="184" stroke="#d97706" stroke-width="3.5" marker-end="url(#aO)"/>
+    <text x="412" y="199" class="axis" fill="#b91c1c" font-weight="900">✕</text>
+    <text x="480" y="199" class="axis" fill="#b91c1c" font-weight="900">✕</text>
+    <text x="448" y="131" text-anchor="middle" class="axis" fill="#b91c1c" font-weight="700" stroke="#fff" stroke-width="3.5" paint-order="stroke">45° &lt;3.5% · 60° &lt;0.9%</text>
+    <!-- ambient reflection reaches side eye -->
+    <line x1="492" y1="186" x2="382" y2="122" stroke="#64748b" stroke-width="2.4" marker-end="url(#aG)"/>
+    <line x1="520" y1="150" x2="490" y2="188" stroke="#64748b" stroke-width="2" stroke-dasharray="4 3"/>
+    <text x="524" y="144" class="axis" stroke="#fff" stroke-width="3" paint-order="stroke">주변 반사광</text>
+    <text x="339" y="292" class="axis" fill="#475569">측면 시청자는 반사광 위주로 보여</text>
+    <text x="339" y="306" class="axis" fill="#475569">내용을 판독하기 어려움(프라이버시 ON).</text>
+
+    <!-- Panel 3: conventional side leakage -->
+    <text x="749" y="30" text-anchor="middle" class="alab" font-size="13.5">③ 일반 패널 측면 (대조)</text>
+    <ellipse cx="659" cy="108" rx="21" ry="11" fill="#fff" stroke="#334155" stroke-width="2" transform="rotate(-28 659 108)"/>
+    <circle cx="659" cy="108" r="4.5" fill="#334155"/>
+    <text x="691" y="98" class="axis">측면 관찰자</text>
+    <text x="691" y="112" class="axis" fill="#b45309" font-weight="800">화면 내용 식별 가능</text>
+    <!-- single BM -->
+    <g fill="#64748b">
+      <rect x="692" y="168" width="9" height="66"/>
+      <rect x="794" y="168" width="9" height="66"/>
+    </g>
+    <text x="798" y="160" text-anchor="middle" class="axis" fill="#334155" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">단일 BM</text>
+    <rect x="638" y="234" width="222" height="28" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+    <text x="749" y="253" text-anchor="middle" class="axis" fill="#92400e" font-weight="800">OLED 발광층 (서브픽셀)</text>
+    <rect x="638" y="206" width="222" height="14" rx="4" fill="#e2e8f0" stroke="#94a3b8"/>
+    <!-- slanted ray to side eye -->
+    <line x1="749" y1="234" x2="672" y2="122" stroke="#d97706" stroke-width="4" marker-end="url(#aO)"/>
+    <text x="734" y="196" class="axis" fill="#b45309" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">측면 누설광</text>
+    <text x="714" y="144" class="axis" fill="#b45309" font-weight="800" stroke="#fff" stroke-width="3" paint-order="stroke">측면 약 ~40%</text>
+    <line x1="822" y1="150" x2="790" y2="186" stroke="#64748b" stroke-width="2" stroke-dasharray="4 3"/>
+    <text x="638" y="292" class="axis" fill="#475569">일반 스마트폰 OLED는 측면에서도</text>
+    <text x="638" y="306" class="axis" fill="#475569">정면 밝기의 약 40% 수준으로 보임.</text>
+  </svg>
+  </div>
+</section>
+
+<section class="card" aria-labelledby="practiceTitle">
+  <h2 id="practiceTitle">⑤ 13-2 강의 실습 검산: 평균 합격의 함정</h2>
+  <p class="lead">13-2 강의안 가상 조건(1,000 lx, 후보 A, −15°, 의도 영상 250 cd/m², 반복별 비의도 누설 10·14·13 cd/m², 교육용 상한 5.0%)의 검산임. 아래 값은 <strong>기존 강의안 가상 데이터</strong>이며 시뮬레이터의 각도 곡선 계산값이 아님.</p>
+  <div class="practice-box">
+    <div class="chart-box" id="practiceChart"></div>
+  </div>
+  <div class="practice-note" id="practiceNote" style="margin-top:10px"></div>
+</section>
+
+<details class="card" open>
+  <summary>⑥ 모델 · 수식 · 가정 (펼치기/접기)</summary>
+  <p class="lead" style="margin-top:10px">아래는 이 페이지의 모든 각도·CR 출력에 사용하는 정확한 교육용 합성 모델임. 실제 FMP 패널의 측정·예측값이 아님.</p>
+  <div class="eqbox">
+    <div class="eq"><span class="f">f_baseline(θ) = cos^m(θ)</span><small>기준(일반 OLED) 각도 분포. m은 Lambertian 지수(합성 파라미터). m=1이면 이상적 Lambertian(45° 70.7%), m=2.6이면 45° 약 40.6%.</small></div>
+    <div class="eq"><span class="f">σ_FMP = 45° / √(ln(1 / d₄₅))</span><small>FMP 프라이버시 ON 각도 차단 폭. d₄₅ = dL(45°)를 소수(예: 3.5% → 0.035)로 넣음. 초기 입력은 45° 경계값 3.5%로 가정함.</small></div>
+    <div class="eq"><span class="f">f_FMP(θ) = exp(−(θ / σ_FMP)²)</span><small>FMP 정규화 각도 분포(가우시안 차단). FMP OFF이면 f_FMP(θ)=f_baseline(θ). d₆₀ = f_FMP(60°)로 60° 모델값을 구해 0.9%와 비교함.</small></div>
+    <div class="eq"><span class="f">L_white(θ) = L₀ · f(θ)</span><small>각도 θ에서의 백색 휘도[cd/m²]. θ=0°에서 L₀.</small></div>
+    <div class="eq"><span class="f">L_refl = E_amb · R_s / π</span><small>주변 조도 E_amb[lx]에 의한 확산 반사 휘도[cd/m²]. R_s는 표면 반사율[%]/100. 각도 무관(Lambertian)으로 가정.</small></div>
+    <div class="eq"><span class="f">CR(θ) = (L_white(θ) + L_refl) / (L_dark + L_refl)</span><small>주변광 대비비. L_dark는 흑 레벨 누설[cd/m²]. E_amb=0이고 L_dark→0이면 CR → ∞.</small></div>
+    <div class="eq"><span class="f">θ₅₀ : f(θ₅₀) = 0.5 , &nbsp; θ_CR10 : CR(θ_CR10) = 10</span><small>휘도가 정면의 50%가 되는 각도와, 교육용 읽기 가이드 CR≥10을 유지하는 최대 각도(0°~80° 이분탐색).</small></div>
+    <div class="eq"><span class="f">누설률[%] = 비의도 누설 휘도 / 의도 영상 휘도 × 100</span><small>13-2 강의안의 차량 듀얼뷰 간이 지표(교육용). FMP 스마트폰의 측면/정면 휘도비와 측정 정의·용도가 다름.</small></div>
+  </div>
+  <ul class="assume">
+    <li><strong>교육용 합성 모델 (실측 데이터 아님):</strong> L₀=250 cd/m², m=2.6, E_amb=1,000 lx, R_s=5.0%, L_dark=0.005 cd/m², d₄₅=3.5%, CR 가이드=10은 수업 설명용 가정값임.</li>
+    <li>FMP는 Flex Magic Pixel™(삼성디스플레이 패널 일체형 사생활 보호 기술) 공개 발표 설명을 바탕으로 한 개념 모델임. 실제 다층 BM·무편광판 OLED 적층의 복합 각도 의존성, 파장·색좌표 이동, 각도별 반사율 변화, FMP OFF 시 LEAD의 정면 휘도·전력 이점은 포함하지 않음.</li>
+    <li>기준 패널 f(θ)=cos^m(θ)는 이상화한 분포이며, m=2.6은 공개 설명 “일반 스마트폰 측면 약 40%”에 45° 값을 맞춘 합성값임(실측 곡선 아님).</li>
+    <li>FMP 곡선은 UL V326752의 45° 3.5% 경계값에서 가우시안 폭 σ를 정해 60° 예측값을 계산함. 이는 UL의 실제 360° 회전·IDMS 9.4 측정 절차를 재현한 것이 아니라 단순화한 모델임.</li>
+    <li>표면 반사는 확산(Lambertian)·각도 무관, 기준과 FMP의 R_s는 동일하다고 가정함. 흑 레벨 L_dark도 각도 무관으로 단순화함.</li>
+    <li>13-2 강의 실습의 누설률 4.00%·5.60%·5.20%, 평균 4.93%, 최대 5.60%는 강의안 가상 데이터 검산이며 실제 제품 실측이 아님. 평균 기준과 반복 전부 기준의 판정이 다름을 보여줌.</li>
+  </ul>
+</details>
+
+<section class="card" aria-labelledby="testTitle">
+  <h2 id="testTitle">⑦ 초기 · 경계 · 정상 테스트 (모델 자체 검증)</h2>
+  <p class="lead">슬라이더 현재값과 무관하게 핵심 케이스별로 모델을 다시 계산해 항등·경계·단조 조건을 확인한 결과임.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>테스트 케이스</th><th>계산 상세</th><th>판정</th></tr></thead>
+      <tbody id="testBody"></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="card" aria-labelledby="srcTitle">
+  <h2 id="srcTitle">⑧ 공개 출처 · 표기</h2>
+  <p class="lead">FMP의 명칭·개념과 UL 검증 수치는 아래 공개 자료에서 직접 확인해 인용함. 시뮬레이터의 곡선·기본값은 교육용 합성 모델임.</p>
+  <ul class="cite">
+    <li>통합 강의 슬라이드: <a href="../letuin-slides-2026-12-25.html#13-2" target="_blank" rel="noopener">letuin-slides-2026-12-25.html</a> — 13-2 “FMP 시야각 검증: 평균 합격의 함정”, UL V326752 언급, 13-2 실습 가상 데이터.</li>
+    <li>13-2 강의안: <a href="../letuin-13-2.html" target="_blank" rel="noopener">letuin-13-2.html</a> — 프라이버시와 듀얼뷰 구분, 평균·최대값 병기, 기존 강의안 가상 데이터 표.</li>
+    <li>삼성디스플레이 공개 발표(2026-02-26): <a href="https://global.samsungdisplay.com/31429" target="_blank" rel="noopener">global.samsungdisplay.com/31429</a> — FMP = Flex Magic Pixel™, 다층 BM 차광 구조 + LEAD™ 무편광판 OLED 결합, UL “Privacy Display” 검증, 일반 스마트폰 측면 약 40% 설명.</li>
+    <li>UL Verify V326752: <a href="https://verify.ul.com/verifications/1652" target="_blank" rel="noopener">verify.ul.com/verifications/1652</a> — OLED 6.X, “Privacy Display dL &lt; 3.5% at θ=45°, &lt; 0.9% at θ=60°”, IDMS 9.4 기준.</li>
+    <li>삼성전자 Galaxy S26 Ultra Privacy Display 지원 문서: <a href="https://www.samsung.com/us/support/answer/ANS10010349/" target="_blank" rel="noopener">samsung.com/us/support/answer/ANS10010349</a> (슬라이드 링크).</li>
+    <li>Sharp Dual Directional Viewing LCDs: <a href="https://global.sharp/products/device/technology/lcd/dual/index.html" target="_blank" rel="noopener">global.sharp/.../dual</a> — 듀얼뷰 개념(프라이버시와 시험 목적이 다름).</li>
+    <li>13-2 실습 가상 데이터 CSV: <a href="https://github.com/waterfirst/dangook_lecture/blob/main/docs/week03/lesson08-synthetic-dualview.csv" target="_blank" rel="noopener">lesson08-synthetic-dualview.csv</a>.</li>
+  </ul>
+  <p class="foot">공개 수업용 · 교육용 합성 모델(실측 데이터 아님) · 그래프 제작 · Plotly FMP·Flex Magic Pixel·LEAD·LEAD 2.0은 삼성디스플레이의 공개 상표·기술 명칭임.</p>
+</section>
+
+</div>
+<script>
+/* ==== MODEL_CORE_START ==== */
+(function(root){
+  'use strict';
+  var DEG = Math.PI / 180;
+  var DEFAULTS = Object.freeze({
+    L0: 250, m: 2.6, E_amb: 1000, R_s: 5.0, L_dark: 0.005, d45: 3.5,
+    fmpOn: true, CR_GUIDE: 10, UL_D45: 3.5, UL_D60: 0.9,
+    LECTURE: Object.freeze({ intended: 250, leaks: [10, 14, 13], cap: 5.0 })
+  });
+  function profileBaseline(thetaDeg, m){
+    var c = Math.cos(thetaDeg * DEG);
+    return c > 0 ? Math.pow(c, m) : 0;
+  }
+  function sigmaFmp(d45Pct){
+    var d = d45Pct / 100;
+    return 45 / Math.sqrt(Math.log(1 / d));
+  }
+  function profileFmp(thetaDeg, d45Pct){
+    var s = sigmaFmp(d45Pct);
+    var u = thetaDeg / s;
+    return Math.exp(-u * u);
+  }
+  function compute(params){
+    var q = Object.assign({}, DEFAULTS, params || {});
+    var sig = sigmaFmp(q.d45);
+    var lRefl = q.E_amb * (q.R_s / 100) / Math.PI;
+    var denom = q.L_dark + lRefl;
+    function crOf(Lw){
+      if (denom <= 0) return Lw > 0 ? Infinity : 1;
+      return (Lw + lRefl) / denom;
+    }
+    function prof(type, theta){
+      if (type === 'base') return profileBaseline(theta, q.m);
+      return q.fmpOn ? profileFmp(theta, q.d45) : profileBaseline(theta, q.m);
+    }
+    function point(thetaDeg){
+      var pb = profileBaseline(thetaDeg, q.m);
+      var pfRaw = profileFmp(thetaDeg, q.d45);
+      var pfEff = q.fmpOn ? pfRaw : pb;
+      var LwBase = q.L0 * pb;
+      var LwFmp = q.L0 * pfEff;
+      return {
+        theta: thetaDeg,
+        baseNormPct: 100 * pb,
+        fmpNormPct: 100 * pfEff,
+        fmpRawPct: 100 * pfRaw,
+        LwBase: LwBase,
+        LwFmp: LwFmp,
+        crBase: crOf(LwBase),
+        crFmp: crOf(LwFmp)
+      };
+    }
+    function findAngleForCR(type, targetCr){
+      var p0 = prof(type, 0);
+      if (crOf(q.L0 * p0) < targetCr) return 0;
+      if (crOf(q.L0 * prof(type, 80)) > targetCr) return null;
+      var lo = 0, hi = 80;
+      for (var i = 0; i < 70; i++){
+        var mid = (lo + hi) / 2;
+        if (crOf(q.L0 * prof(type, mid)) > targetCr) lo = mid; else hi = mid;
+      }
+      return (lo + hi) / 2;
+    }
+    var theta50BaseDeg = Math.acos(Math.pow(0.5, 1 / q.m)) / DEG;
+    var theta50FmpDeg = q.fmpOn ? sig * Math.sqrt(Math.log(2)) : theta50BaseDeg;
+    var p0 = point(0), p30 = point(30), p40 = point(40), p45 = point(45), p60 = point(60), p80 = point(80);
+    return {
+      q: q,
+      sigmaDeg: sig,
+      d40Pct: 100 * profileFmp(40, q.d45),
+      d45Pct: 100 * profileFmp(45, q.d45),
+      d60Pct: 100 * profileFmp(60, q.d45),
+      lRefl: lRefl,
+      p0: p0, p30: p30, p40: p40, p45: p45, p60: p60, p80: p80,
+      baseAt45Pct: 100 * profileBaseline(45, q.m),
+      theta50BaseDeg: theta50BaseDeg,
+      theta50FmpDeg: theta50FmpDeg,
+      thetaCR10BaseDeg: findAngleForCR('base', q.CR_GUIDE),
+      thetaCR10FmpDeg: findAngleForCR('fmp', q.CR_GUIDE),
+      ulPass45: q.d45 <= DEFAULTS.UL_D45 + 1e-9,
+      ulPass60: 100 * profileFmp(60, q.d45) <= DEFAULTS.UL_D60 + 1e-9,
+      d45ForUl60Pct: 100 * Math.exp(-Math.log(1 / (DEFAULTS.UL_D60 / 100)) / Math.pow(60 / 45, 2))
+    };
+  }
+  function sampleCurve(params, step){
+    var q = Object.assign({}, DEFAULTS, params || {});
+    var st = step || 1;
+    var out = { thetas: [], baseNormPct: [], fmpNormPct: [], fmpRawPct: [], crBase: [], crFmp: [] };
+    for (var th = 0; th <= 80 + 1e-9; th += st){
+      var pb = profileBaseline(th, q.m);
+      var pfRaw = profileFmp(th, q.d45);
+      var pf = q.fmpOn ? pfRaw : pb;
+      var lRefl = q.E_amb * (q.R_s / 100) / Math.PI;
+      var denom = q.L_dark + lRefl;
+      function cr(Lw){ if (denom <= 0) return Lw > 0 ? Infinity : 1; return (Lw + lRefl) / denom; }
+      out.thetas.push(th);
+      out.baseNormPct.push(100 * pb);
+      out.fmpNormPct.push(100 * pf);
+      out.fmpRawPct.push(100 * pfRaw);
+      out.crBase.push(cr(q.L0 * pb));
+      out.crFmp.push(cr(q.L0 * pf));
+    }
+    return out;
+  }
+  function lecturePractice(){
+    var L = DEFAULTS.LECTURE;
+    var rates = L.leaks.map(function(v){ return 100 * v / L.intended; });
+    var mean = rates.reduce(function(a, b){ return a + b; }, 0) / rates.length;
+    var max = Math.max.apply(null, rates);
+    return {
+      leaks: L.leaks.slice(), intended: L.intended, cap: L.cap, rates: rates, meanPct: mean, maxPct: max,
+      meanPass: mean <= L.cap + 1e-12,
+      allPass: rates.every(function(r){ return r <= L.cap + 1e-12; })
+    };
+  }
+  function near(a, b, tol){ return Math.abs(a - b) <= tol; }
+  function runSelfTests(){
+    var results = [];
+    function add(name, pass, detail){ results.push({ name: name, pass: !!pass, detail: detail }); }
+    var d = compute(DEFAULTS);
+    add('초기 상태: FMP 45° 정규화 휘도 = 3.50%', near(d.p45.fmpNormPct, 3.5, 1e-9),
+      'f_FMP(45°) = ' + d.p45.fmpNormPct.toFixed(2) + '% (d45 입력값 3.5%)');
+    add('교육용 모델 60° 외삽값 d60 = ' + d.d60Pct.toFixed(2) + '% ≤ 0.9%', d.d60Pct <= 0.9 + 1e-12,
+      'σ_FMP = ' + d.sigmaDeg.toFixed(2) + '° → d60 = ' + d.d60Pct.toFixed(3) + '%');
+    add('기준 패널 45° 잔존율 ≈ 40.6% (일반 스마트폰 약 40% 설명 정렬)', near(d.baseAt45Pct, 40.6, 0.15),
+      'cos^' + d.q.m.toFixed(2) + '(45°) = ' + d.baseAt45Pct.toFixed(2) + '%');
+    add('경계 θ=0°: 기준·FMP 모두 100.00%', near(d.p0.baseNormPct, 100, 1e-12) && near(d.p0.fmpNormPct, 100, 1e-12),
+      '기준 ' + d.p0.baseNormPct.toFixed(2) + '% · FMP ' + d.p0.fmpNormPct.toFixed(2) + '%');
+    var cv = sampleCurve(DEFAULTS, 1);
+    var monoB = true, monoF = true, monoCB = true, monoCF = true, finiteAll = true;
+    for (var i = 1; i < cv.thetas.length; i++){
+      if (!(cv.baseNormPct[i] <= cv.baseNormPct[i-1] + 1e-12)) monoB = false;
+      if (!(cv.fmpNormPct[i] <= cv.fmpNormPct[i-1] + 1e-12)) monoF = false;
+      if (!(cv.crBase[i] <= cv.crBase[i-1] + 1e-12)) monoCB = false;
+      if (!(cv.crFmp[i] <= cv.crFmp[i-1] + 1e-12)) monoCF = false;
+      if (!isFinite(cv.baseNormPct[i]) || !isFinite(cv.fmpNormPct[i])) finiteAll = false;
+    }
+    add('단조성(0→80°, 1° 간격): 휘도·CR 비증가', monoB && monoF && monoCB && monoCF && finiteAll,
+      '기준 80° ' + d.p80.baseNormPct.toFixed(2) + '% · FMP 80° ' + d.p80.fmpNormPct.toFixed(4) + '%');
+    var zeroE = compute(Object.assign({}, DEFAULTS, { E_amb: 0 }));
+    add('경계 0 lx: CR(0°) = L0 / L_dark = 50,000 (유한)', near(zeroE.p0.crBase, 50000, 1e-6) && near(zeroE.p0.crFmp, 50000, 1e-6),
+      '기준 ' + zeroE.p0.crBase.toFixed(1) + ' · FMP ' + zeroE.p0.crFmp.toFixed(1));
+    var zeroR = compute(Object.assign({}, DEFAULTS, { R_s: 0 }));
+    add('경계 R_s=0%: L_refl=0 → 0 lx와 동일', zeroR.lRefl === 0 && near(zeroR.p0.crBase, 50000, 1e-6),
+      'L_refl = ' + zeroR.lRefl.toFixed(3) + ' cd/m² · CR(0°) = ' + zeroR.p0.crBase.toFixed(1));
+    var crit = compute(Object.assign({}, DEFAULTS, { d45: d.d45ForUl60Pct }));
+    add('경계 d45 임계: d60=0.90%가 되는 d45 = ' + d.d45ForUl60Pct.toFixed(2) + '%', near(crit.d60Pct, 0.9, 1e-9),
+      'd45=' + d.d45ForUl60Pct.toFixed(3) + '% → d60=' + crit.d60Pct.toFixed(3) + '%');
+    var off = compute(Object.assign({}, DEFAULTS, { fmpOn: false }));
+    add('FMP OFF: 모든 각도에서 FMP = 기준 곡선', near(off.p45.fmpNormPct, off.p45.baseNormPct, 1e-12) && near(off.p60.fmpNormPct, off.p60.baseNormPct, 1e-12),
+      '45° ' + off.p45.fmpNormPct.toFixed(2) + '% = 기준 ' + off.p45.baseNormPct.toFixed(2) + '%');
+    var lp = lecturePractice();
+    add('13-2 강의 실습: 평균 4.93% (평균 기준 PASS) vs 최대 5.60% (반복 전부 기준 FAIL)',
+      lp.meanPass === true && lp.allPass === false && near(lp.meanPct, 4.9333333333, 1e-8) && near(lp.maxPct, 5.6, 1e-12),
+      '누설률 ' + lp.rates.map(function(r){ return r.toFixed(2) + '%'; }).join(' · ') + ' · 평균 ' + lp.meanPct.toFixed(2) + '% · 최대 ' + lp.maxPct.toFixed(2) + '%');
+    return results;
+  }
+  root.MODEL2 = {
+    DEFAULTS: DEFAULTS, DEG: DEG,
+    profileBaseline: profileBaseline, sigmaFmp: sigmaFmp, profileFmp: profileFmp,
+    compute: compute, sampleCurve: sampleCurve, lecturePractice: lecturePractice, runSelfTests: runSelfTests
+  };
+})(typeof window !== 'undefined' ? window : globalThis);
+/* ==== MODEL_CORE_END ==== */
+
+(function(){
+  'use strict';
+  var M = window.MODEL2;
+  var state = Object.assign({}, M.DEFAULTS, { fmpOn: true });
+  var SLIDERS = [
+    { key:'L0', label:'정면 피크 휘도 L₀', min:50, max:1500, step:10,
+      fmt:function(v){ return v.toFixed(0) + ' cd/m²'; },
+      hint:'각도 0°에서의 백색 휘도. 13-2 실습 가상 데이터의 의도 영상 250 cd/m²에 맞춘 기본값.' },
+    { key:'m', label:'기준 패널 각도 지수 m (cos^m θ)', min:1.00, max:5.00, step:0.05,
+      fmt:function(v){ return v.toFixed(2); },
+      hint:'m=1은 이상적 Lambertian(45° 70.7%). m≈2.6에서 45° 약 40.6% (일반 스마트폰 측면 약 40% 공개 설명 정렬).' },
+    { key:'E_amb', label:'주변 조도 E_amb', min:0, max:20000, step:100,
+      fmt:function(v){ return v.toLocaleString('ko-KR') + ' lx'; },
+      hint:'0 lx는 암실(반사 휘도 0), 1,000 lx는 13-2 실습 가상 조건, 10,000 lx는 강한 야외광.' },
+    { key:'R_s', label:'표면 반사율 R_s', min:0.5, max:12.0, step:0.1,
+      fmt:function(v){ return v.toFixed(1) + '%'; },
+      hint:'기준·FMP 동일 반사율 가정(교육용 합성값). 반사 휘도 L_refl = E_amb · R_s / π.' },
+    { key:'L_dark', label:'흑 레벨 누설 L_dark', min:0, max:0.200, step:0.001,
+      fmt:function(v){ return v.toFixed(3) + ' cd/m²'; },
+      hint:'OLED 암부 누설 휘도(합성값). 0 lx에서 CR을 결정함(0이면 CR=∞ 처리).' },
+    { key:'d45', label:'FMP 45° 잔존율 dL(45°)', min:0.5, max:15.0, step:0.1,
+      fmt:function(v){ return v.toFixed(1) + '%'; },
+      hint:'FMP 측면/정면 휘도비의 45° 값. 기본값 3.5%는 교육용 입력값. 가우시안 폭 σ를 정해 60° 예측값을 검산함.' }
+  ];
+
+  function el(id){ return document.getElementById(id); }
+  function fmtAcr(a){ return isFinite(a) ? a.toFixed(2) : '∞'; }
+  function fmtPct(v, d){ return isFinite(v) ? v.toFixed(d == null ? 2 : d) + '%' : '∞'; }
+  function fmtLux(lx){ return lx.toLocaleString('ko-KR') + ' lx'; }
+
+  function buildControls(){
+    el('controls').innerHTML = SLIDERS.map(function(s){
+      var val = state[s.key];
+      return '<div class="ctrl">' +
+        '<div class="ctrl-head"><label for="' + s.key + '">' + s.label + '</label>' +
+        '<output id="' + s.key + '_out" for="' + s.key + '">' + s.fmt(val) + '</output></div>' +
+        '<input type="range" id="' + s.key + '" min="' + s.min + '" max="' + s.max + '" step="' + s.step + '" value="' + val + '" aria-label="' + s.label + '">' +
+        '<div class="hint">' + s.hint + '</div></div>';
+    }).join('');
+    SLIDERS.forEach(function(s){
+      var input = el(s.key);
+      input.addEventListener('input', function(){
+        state[s.key] = parseFloat(input.value);
+        el(s.key + '_out').textContent = s.fmt(state[s.key]);
+        renderAll();
+      });
+    });
+  }
+  function syncOutputs(){
+    SLIDERS.forEach(function(s){
+      var input = el(s.key);
+      input.value = state[s.key];
+      el(s.key + '_out').textContent = s.fmt(state[s.key]);
+    });
+    var btn = el('fmpToggle');
+    btn.textContent = 'FMP 프라이버시 모드: ' + (state.fmpOn ? 'ON' : 'OFF');
+    btn.className = 'btn ' + (state.fmpOn ? 'toggle-on' : 'toggle-off');
+    btn.setAttribute('aria-pressed', state.fmpOn ? 'true' : 'false');
+  }
+
+  function renderSummary(res){
+    var q = res.q;
+    el('sumLead').innerHTML = '정면 휘도 <b>' + q.L0.toFixed(0) + ' cd/m²</b> · 주변 조도 <b>' + fmtLux(q.E_amb) + '</b> · 표면 반사율 <b>' + q.R_s.toFixed(1) + '%</b> · ' +
+      'FMP 프라이버시 모드 <b>' + (q.fmpOn ? 'ON' : 'OFF (기준과 같은 각도 분포)') + '</b> · 모든 값은 교육용 합성 모델 계산값임(실측 아님).';
+    var baseColor = '#475569', fmpColor = '#6d28d9';
+    function card(title, color, at45, at60, p0cr, p45cr, p60cr, theta50, thetaCR10, isFmp){
+      var cr10text = thetaCR10 == null ? '80° 이상' : (thetaCR10 <= 0 ? '정면부터 미달' : thetaCR10.toFixed(1) + '°');
+      return '<article class="sum-card" style="--c:' + color + '">' +
+        '<h3><span class="dot"></span>' + title + '</h3>' +
+        '<div class="big">' + fmtPct(at45) + '<span> @45°</span></div>' +
+        '<div class="cap">정면 대비 정규화 휘도 L(θ)/L₀ (합성 곡선)</div>' +
+        '<ul>' +
+        '<li><span>30° 정규화 휘도</span><b>' + fmtPct(res.p30[isFmp ? 'fmpNormPct' : 'baseNormPct']) + '</b></li>' +
+        '<li><span>40° 정규화 휘도</span><b>' + fmtPct(res.p40[isFmp ? 'fmpNormPct' : 'baseNormPct']) + '</b></li>' +
+        '<li><span>60° 정규화 휘도</span><b>' + fmtPct(at60, 3) + '</b></li>' +
+        '<li><span>θ₅₀ (휘도 50% 각도)</span><b>' + theta50.toFixed(1) + '°</b></li>' +
+        '<li><span>CR(0°)</span><b>' + fmtAcr(p0cr) + '</b></li>' +
+        '<li><span>CR(45°)</span><b>' + fmtAcr(p45cr) + '</b></li>' +
+        '<li><span>CR(60°)</span><b>' + fmtAcr(p60cr) + '</b></li>' +
+        '<li><span>CR ≥ 10 유지 각도</span><b>' + cr10text + '</b></li>' +
+        '</ul></article>';
+    }
+    var fmpTitle = q.fmpOn ? 'FMP 프라이버시 ON' : 'FMP 프라이버시 OFF';
+    var html = card('기준 (일반 OLED, cos^m θ)', baseColor, res.p45.baseNormPct, res.p60.baseNormPct,
+        res.p0.crBase, res.p45.crBase, res.p60.crBase, res.theta50BaseDeg, res.thetaCR10BaseDeg, false) +
+      card(fmpTitle, fmpColor, res.p45.fmpNormPct, res.p60.fmpNormPct,
+        res.p0.crFmp, res.p45.crFmp, res.p60.crFmp, res.theta50FmpDeg, res.thetaCR10FmpDeg, true) +
+      '<article class="sum-card" style="--c:#0f766e">' +
+        '<h3><span class="dot"></span>FMP 각도 차단 파라미터</h3>' +
+        '<div class="big">' + res.d45Pct.toFixed(1) + '<span>% @45°</span></div>' +
+        '<div class="cap">ON 모드 가정 · 초기 45° 입력 3.5%</div>' +
+        '<ul>' +
+        '<li><span>가우시안 폭 σ_FMP</span><b>' + res.sigmaDeg.toFixed(2) + '°</b></li>' +
+        '<li><span>60° 합성 외삽 d60 (≤0.9%?)</span><b>' + res.d60Pct.toFixed(3) + '% <span class="pill ' + (res.ulPass60 ? 'ok' : 'bad') + '">' + (res.ulPass60 ? '외삽 ≤0.9%' : '초과') + '</span></b></li>' +
+        '<li><span>45° 입력 d45 (인증값 아님)</span><b>' + res.d45Pct.toFixed(2) + '% <span class="pill ' + (res.ulPass45 ? 'ok' : 'bad') + '">' + (res.ulPass45 ? '가정 ≤3.5%' : '초과') + '</span></b></li>' +
+        '<li><span>40° 합성 외삽 d40</span><b>' + res.d40Pct.toFixed(2) + '%</b></li>' +
+        '<li><span>d60≤0.9% 임계 d45</span><b>' + res.d45ForUl60Pct.toFixed(2) + '%</b></li>' +
+        '<li><span>시험 구분(핵심)</span><b>스마트폰 휘도비 ≠ 차량 누설률</b></li>' +
+        '<li><span>반사 휘도 L_refl</span><b>' + res.lRefl.toFixed(2) + ' cd/m²</b></li>' +
+        '<li><span>UL 공개 검증(45°/60°)</span><b>&lt;3.5% / &lt;0.9%</b></li>' +
+        '</ul></article>';
+    el('sumCards').innerHTML = html;
+  }
+
+  function angleChart(){
+    return LessonPlot.box('brightnessPlot','정면 대비 휘도 (%)');
+  }
+  function crChart(){
+    return LessonPlot.box('contrastPlot','주변광 대비비 CR · 로그 눈금');
+  }
+  function renderCharts(res){
+    el('angleCharts').innerHTML = angleChart(res) + crChart(res);
+  }
+
+  function renderPractice(){
+    var lp = M.lecturePractice();
+    el('practiceChart').innerHTML = '<h3>반복별 누설률 (%) · 강의용 가상 데이터</h3>' +
+      '<p class="cnote">1,000 lx · −15° · 기준 휘도 250 nit · 가상 상한 5.0% (점선)</p><div id="repeatPlot"></div>';
+    LessonPlot.practice(lp);
+    el('practiceNote').innerHTML =
+      '<b>평균 ' + lp.meanPct.toFixed(2) + '%</b> <span class="pill ' + (lp.meanPass ? 'ok' : 'bad') + '">평균 기준 ≤5.0% ' + (lp.meanPass ? '충족' : '미달') + '</span>' +
+      '<b>최대 ' + lp.maxPct.toFixed(2) + '%</b> <span class="pill ' + (lp.allPass ? 'ok' : 'bad') + '">반복 전부 ≤5.0% ' + (lp.allPass ? '충족' : '미달') + '</span>' +
+      '<span>→ 평균은 통과하지만 2회(5.60%, 5.20%)가 상한 초과. 평균값이 위험 반복을 가릴 수 있음(강의안 가상 데이터).</span>';
+  }
+
+  function renderTests(){
+    var results = M.runSelfTests();
+    el('testBody').innerHTML = results.map(function(r){
+      return '<tr><td><b>' + r.name + '</b></td><td class="num" style="font-weight:500">' + r.detail + '</td>' +
+        '<td><span class="test-badge ' + (r.pass ? 'pass' : 'fail') + '">' + (r.pass ? 'PASS' : 'FAIL') + '</span></td></tr>';
+    }).join('');
+  }
+
+  function renderAll(){
+    var res = M.compute(state);
+    renderSummary(res);
+    if (!el('brightnessPlot')) renderCharts(res);
+    LessonPlot.angles(res, M);
+    if (!el('repeatPlot')) renderPractice();
+  }
+
+  function init(){
+    buildControls();
+    syncOutputs();
+    renderAll();
+    renderTests();
+    el('resetBtn').addEventListener('click', function(){
+      state = Object.assign({}, M.DEFAULTS, { fmpOn: true });
+      syncOutputs();
+      renderAll();
+    });
+    el('fmpToggle').addEventListener('click', function(){
+      state.fmpOn = !state.fmpOn;
+      syncOutputs();
+      renderAll();
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-lux]'), function(btn){
+      btn.addEventListener('click', function(){
+        state.E_amb = parseFloat(btn.getAttribute('data-lux'));
+        syncOutputs();
+        renderAll();
+      });
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+</body>
+</html>

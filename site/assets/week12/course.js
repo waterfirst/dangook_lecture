@@ -25,7 +25,7 @@
   if (typeof fitPresentation === 'function') {
     document.querySelectorAll('.w12 img').forEach(i => i.addEventListener('load', fitPresentation))
     document.querySelectorAll('.w12 details,.extras12').forEach(d => d.addEventListener('toggle', fitPresentation))
-    if (/^#12-[123]$/.test(location.hash)) {
+    if (/^#1[234]-[123]$/.test(location.hash)) {
       const filter = document.getElementById('filter')
       filter.value = location.hash.slice(1)
       filter.dispatchEvent(new Event('change'))
