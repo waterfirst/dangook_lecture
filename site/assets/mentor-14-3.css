@@ -4,16 +4,7 @@
 .mi-lecture .sample-nav button{padding:5px 10px}
 .mi-lecture :is(#mentoring,#rehearsal,#pa-lab){scroll-margin-top:95px}
 .mi-lead{font-size:18px;line-height:1.65}
-.mi-cards,.mi-pair,.mi-texts{display:grid;gap:14px;margin:16px 0;grid-template-columns:repeat(2,minmax(0,1fr))}
-.mi-cards{grid-template-columns:repeat(3,minmax(0,1fr))}
-.mi-cards article,.mi-pair>div,.mi-segment{border-radius:12px;border:1px solid #cddfe7;background:#fff;padding:16px}
-.mi-cards article{--tone:#09665f;--shade:#e1f4ef;display:flex;flex-direction:column;align-items:flex-start;border-top:4px solid var(--tone)}
-.mi-cards article:nth-child(2){--tone:#225a96;--shade:#e7f0fd}
-.mi-cards article:nth-child(3){--tone:#6b458c;--shade:#f3eaf9}
-.mi-cards article span{color:var(--tone);background:var(--shade);border-radius:6px;padding:3px 9px;font-size:13px;font-weight:750}
-.mi-cards article a{color:var(--tone);font-weight:700;margin-top:auto}
-.mi-cards article h3{margin:13px 0 4px;font-size:19px;line-height:1.4}
-.mi-cards article p{font-size:15px;margin-bottom:14px}
+.mi-pair,.mi-texts{display:grid;gap:14px;margin:16px 0;grid-template-columns:repeat(2,minmax(0,1fr))}
 .mi-pair>div:first-child{background:#f3f7fb}
 .mi-pair>div:last-child{background:#ebf8f4;border-color:#a9d8cc}
 .mi-pair p{margin:4px 0 0}
@@ -56,5 +47,13 @@
 .mi-check label{display:flex;align-items:baseline;gap:10px;margin:9px 0;padding:9px 12px;border-radius:8px;background:#f1f7fa}
 .mi-check input{accent-color:#106c60}
 @media(max-width:940px){.mi-lecture .sample-nav{position:relative}.mi-clock{top:6px}}
-@media(max-width:780px){.mi-cards,.mi-texts,.mi-pair,.mi-script>div{grid-template-columns:1fr}.mi-controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.mi-controls button{font-size:14px}.mi-lecture :is(#mentoring,#rehearsal,#pa-lab){scroll-margin-top:12px}.mi-clock{padding:8px;gap:6px 12px}.mi-clock .mi-links{font-size:14px;gap:8px}.mi-rows table{font-size:13px}.mi-script>div{gap:5px}.mi-script br{display:inline}.mi-script strong{word-spacing:2px}.mi-pair>div{padding:12px}.mi-links{font-size:14px}#mi-current{min-width:110px;font-size:14px}#mi-time{font-size:26px}}
-@media print{.mi-clock{position:static}.mi-segment textarea{min-height:8em}.mi-cards article,.mi-script>div{break-inside:avoid}}
+@media(max-width:780px){.mi-texts,.mi-pair,.mi-script>div{grid-template-columns:1fr}.mi-controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.mi-controls button{font-size:14px}.mi-lecture :is(#mentoring,#rehearsal,#pa-lab){scroll-margin-top:12px}.mi-clock{padding:8px;gap:6px 12px}.mi-clock .mi-links{font-size:14px;gap:8px}.mi-rows table{font-size:13px}.mi-script>div{gap:5px}.mi-script br{display:inline}.mi-script strong{word-spacing:2px}.mi-pair>div{padding:12px}.mi-links{font-size:14px}#mi-current{min-width:110px;font-size:14px}#mi-time{font-size:26px}}
+@media print{.mi-clock{position:static}.mi-segment textarea{min-height:8em}.mi-script>div{break-inside:avoid}}
+
+.mentor-poster{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:16px auto;padding:0;max-width:100%}
+.mentor-poster img{display:block;width:100%;height:auto;max-height:none;aspect-ratio:2/3;object-fit:cover;border-radius:0;background:white}
+.mentor-poster img:first-child{object-position:left center}
+.mentor-poster img:last-child{object-position:right center}
+#s-14-3-1 .mentor-poster{max-width:880px;margin:8px auto}
+@media screen and (max-width:700px){body:not(.presentation-mode) .mentor-poster{max-width:385px;grid-template-columns:1fr;gap:24px}}
+
