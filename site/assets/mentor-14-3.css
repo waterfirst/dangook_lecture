@@ -1,0 +1,60 @@
+.mi-lecture{word-break:keep-all;overflow-wrap:anywhere}
+.mi-lecture h2,.mi-lecture h1,.mi-lecture h3{text-wrap:balance}
+.mi-lecture .sample-nav{font-size:14px;gap:7px}
+.mi-lecture .sample-nav button{padding:5px 10px}
+.mi-lecture :is(#mentoring,#rehearsal,#pa-lab){scroll-margin-top:95px}
+.mi-lead{font-size:18px;line-height:1.65}
+.mi-cards,.mi-pair,.mi-texts{display:grid;gap:14px;margin:16px 0;grid-template-columns:repeat(2,minmax(0,1fr))}
+.mi-cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+.mi-cards article,.mi-pair>div,.mi-segment{border-radius:12px;border:1px solid #cddfe7;background:#fff;padding:16px}
+.mi-cards article{--tone:#09665f;--shade:#e1f4ef;display:flex;flex-direction:column;align-items:flex-start;border-top:4px solid var(--tone)}
+.mi-cards article:nth-child(2){--tone:#225a96;--shade:#e7f0fd}
+.mi-cards article:nth-child(3){--tone:#6b458c;--shade:#f3eaf9}
+.mi-cards article span{color:var(--tone);background:var(--shade);border-radius:6px;padding:3px 9px;font-size:13px;font-weight:750}
+.mi-cards article a{color:var(--tone);font-weight:700;margin-top:auto}
+.mi-cards article h3{margin:13px 0 4px;font-size:19px;line-height:1.4}
+.mi-cards article p{font-size:15px;margin-bottom:14px}
+.mi-pair>div:first-child{background:#f3f7fb}
+.mi-pair>div:last-child{background:#ebf8f4;border-color:#a9d8cc}
+.mi-pair p{margin:4px 0 0}
+.mi-box{padding:clamp(12px,2vw,22px);border:1px solid #c3dce4;border-radius:15px;background:#f3f8fa;margin:16px 0}
+.mi-box h3{font-size:21px;margin:4px 0 12px}
+.mi-controls{display:grid;grid-template-columns:1fr 1fr 1.5fr auto;align-items:end;gap:16px;margin-bottom:14px}
+.mi-controls label{font-size:14px;font-weight:700}
+.mi-controls select,.mi-controls input{display:block;width:100%;margin:4px 0 0;min-height:42px;border:1px solid #adc4cf;background:white;color:#16384a;font:inherit;border-radius:7px;padding:0 6px;accent-color:#127367}
+.mi-controls output{color:#09665f;font-size:17px}
+.mi-rows{overflow:auto;border-radius:8px}
+.mi-rows table{background:white;width:100%;min-width:0;margin:0;font-size:15px}
+.mi-rows th,.mi-rows td{text-align:center;vertical-align:middle;line-height:1.35;padding:9px 4px}
+.mi-rows thead th{background:#164655;color:white}
+.mi-rows tbody th{background:#fff}
+.mi-rows tr.over :is(th,td){background:#fff4e5;color:#864100}
+.mi-rows td:last-child{font-weight:700}
+#pa-lab .mi-pair>div{padding:13px;background:#fff}
+#pa-lab .mi-pair p{font-size:18px;font-weight:750;color:#116655}
+#pa-lab .mi-pair p.over{color:#984808}
+.mi-tip{background:#e3f0f2;border-radius:9px;padding:12px 15px}
+.mi-links,.mi-clock{display:flex;gap:10px 16px;align-items:center;flex-wrap:wrap}
+.mi-links{margin:12px 0 0;font-size:15px;font-weight:700}
+.mi-list{padding-left:1.5em}
+.mi-list li{margin:.65em 0}
+.mi-clock{justify-content:space-between;position:sticky;top:68px;z-index:1;background:#fff;padding:10px 16px;border:1px solid #c7dfe2;border-radius:12px}
+.mi-clock .mi-links{margin:0}
+#mi-time{display:block;color:#104c58;line-height:1.15;font-size:33px;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+#mi-current{font-size:16px;color:#145f57;font-weight:750;flex:1;min-width:155px}
+#mi-start,#mi-save{background:#106c60;color:white;border-color:#106c60}
+.mi-segment{display:flex;flex-direction:column;gap:6px;padding:13px}
+.mi-segment span{font-weight:700}
+.mi-segment b{color:#12665a;margin-right:6px}
+.mi-segment small{color:#405d6c;font-size:14px;margin-bottom:5px}
+.mi-segment textarea{display:block;resize:vertical;width:100%;min-height:100px;font:inherit;line-height:1.55;padding:9px 10px;border-radius:7px;box-sizing:border-box;border:1px solid #b7ccd4;color:#143549;background:#fcfeff;margin-top:auto}
+.mi-segment.active{box-shadow:0 0 0 2px #0f806e;background:#edfaf6}
+.mi-box :is(input,select,textarea):focus-visible{outline:3px solid #bc6b11;outline-offset:2px}
+.mi-script>div{display:grid;grid-template-columns:155px 1fr;gap:14px;padding:16px 6px;border-bottom:1px solid #d5e5ea}
+.mi-script p{margin:0}
+.mi-script strong{color:#11685c}
+.mi-check label{display:flex;align-items:baseline;gap:10px;margin:9px 0;padding:9px 12px;border-radius:8px;background:#f1f7fa}
+.mi-check input{accent-color:#106c60}
+@media(max-width:940px){.mi-lecture .sample-nav{position:relative}.mi-clock{top:6px}}
+@media(max-width:780px){.mi-cards,.mi-texts,.mi-pair,.mi-script>div{grid-template-columns:1fr}.mi-controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.mi-controls button{font-size:14px}.mi-lecture :is(#mentoring,#rehearsal,#pa-lab){scroll-margin-top:12px}.mi-clock{padding:8px;gap:6px 12px}.mi-clock .mi-links{font-size:14px;gap:8px}.mi-rows table{font-size:13px}.mi-script>div{gap:5px}.mi-script br{display:inline}.mi-script strong{word-spacing:2px}.mi-pair>div{padding:12px}.mi-links{font-size:14px}#mi-current{min-width:110px;font-size:14px}#mi-time{font-size:26px}}
+@media print{.mi-clock{position:static}.mi-segment textarea{min-height:8em}.mi-cards article,.mi-script>div{break-inside:avoid}}
