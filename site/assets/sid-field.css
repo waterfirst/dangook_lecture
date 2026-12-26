@@ -1,0 +1,16 @@
+.sid-field{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;gap:20px;padding:16px;background:#f0f6fc;color:#19354a;border:1px solid #c8dceb;border-radius:12px;margin:16px 0;scroll-margin-top:110px;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere;break-inside:avoid}
+.sid-field .sid-pics{display:flex;align-items:center;gap:8px;min-width:0}
+.sid-pics a{flex:1;min-width:0}
+.sid-field .sid-pics img{width:100%;height:auto;max-height:248px;display:block;object-fit:contain;border-radius:6px;box-shadow:none}
+.sid-field .sid-label{font-size:14px;letter-spacing:.035em;font-weight:750;color:#13675d}
+.sid-field .sid-question{font-size:clamp(18px,2vw,23px);line-height:1.36;letter-spacing:-.03em;display:block;margin:6px 0;color:#123550}
+.sid-field .sid-answer{font-size:16px;margin:6px 0 10px}
+.sid-field .sid-links{display:flex;gap:8px 16px;flex-wrap:wrap}
+.sid-field .sid-links a{color:#095ba9;font-size:15px;font-weight:750;text-underline-offset:4px}
+.sid-field .sid-links a:hover{text-decoration-thickness:2px}
+.slide .sid-field{margin:12px 0}
+.slide .sid-field .sid-answer{font-size:18px}
+.sid-more{margin:8px 0 15px}
+.sid-more summary{color:#075999;cursor:pointer;font-size:17px;font-weight:700}
+@media(max-width:700px){body:not(.presentation-mode) .sid-field{grid-template-columns:1fr;gap:10px;padding:12px}body:not(.presentation-mode) .sid-field .sid-answer{font-size:16px}}
+@media print{.sid-field{grid-template-columns:1fr 1.15fr;padding:6px;gap:10px}.sid-field .sid-pics img{max-height:38mm}.sid-field .sid-links{display:none}.sid-field .sid-answer,.slide .sid-field .sid-answer,.sid-field .sid-question{font-size:12pt}}
