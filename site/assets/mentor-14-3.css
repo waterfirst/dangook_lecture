@@ -57,3 +57,20 @@
 #s-14-3-1 .mentor-poster{max-width:880px;margin:8px auto}
 @media screen and (max-width:700px){body:not(.presentation-mode) .mentor-poster{max-width:385px;grid-template-columns:1fr;gap:24px}}
 
+
+.aj-controls{display:flex;flex-wrap:wrap;gap:10px}
+.aj-controls label{flex:1 1 185px;min-width:0;font-weight:bold}
+.aj-controls select,#aj-copy{display:block;width:100%;border:1px solid #85a7b2;color:#163749;border-radius:8px;background:#fff;padding:9px;font:inherit;font-size:15px;cursor:pointer}
+#aj-copy{width:auto}
+#agent-lab,#ai-work{scroll-margin-top:85px}
+#agent-lab .eye{color:#086859}
+#agent-lab pre,.aj-conversation{background:white;border-left:4px solid #137b77;padding:14px;overflow:auto}
+.aj-conversation{margin-top:16px}
+.aj-conversation p{margin:3px 0 10px}
+.aj-table{overflow:auto}
+.aj-table table{white-space:nowrap;min-width:530px;font-size:15px;width:100%;font-variant-numeric:tabular-nums}
+.aj-table tr.aj-current>*{background:#d7f4ec;color:#103939;font-weight:700}
+.mentor-poster .aj-poster{display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:5%;text-align:left;background:#eaf3fc;color:#153858;font-size:clamp(14px,1.6vw,21px);line-height:1.45;padding:9%;word-break:keep-all}
+.mentor-poster .aj-poster strong{font-size:1.28em;line-height:1.3}
+.aj-poster span{padding:8px 0;border-top:1px solid #8cb8d2}
+@media(max-width:700px){.aj-poster{min-height:240px}.aj-table table{font-size:14px}}

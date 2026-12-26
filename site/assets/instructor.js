@@ -125,7 +125,7 @@
     const owner = paired()
     const inLecture = owner && owner.location.pathname === lecture.pathname
     const motion = gif && inLecture && [...owner.querySelectorAll('a.motion-open')].find(item=>item.href===url.href)
-    const download = url.origin === lecture.origin && url.pathname.endsWith('.R')
+    const download = url.origin === lecture.origin && /\.(py|csv|zip)$/i.test(url.pathname)
     if (download) a.download = url.pathname.split('/').pop()
     const hint = download ? '파일 저장' : motion ? '강의 창 재생' : samePage && inLecture ? '강의 창 이동' : '새 탭 ↗'
     a.textContent = text.replace(/[↗↓→]\s*$/,'').trim() + '  ·  ' + hint

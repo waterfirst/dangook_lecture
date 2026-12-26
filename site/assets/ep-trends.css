@@ -1,0 +1,34 @@
+#ep-trends{width:100%;min-width:0;box-sizing:border-box;margin:24px 0;padding:clamp(12px,2.4vw,28px);border:1px solid #cbdde8;border-radius:18px;background:#f4f8fc;color:#18364e;line-height:1.6;font:16px/1.6 system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere;scroll-margin-top:80px}
+#ep-trends *{box-sizing:border-box}
+#ep-trends :is(h2,h3,p){margin:9px 0 14px;padding:0}
+#ep-trends h2{font-size:clamp(22px,3vw,30px);line-height:1.35}
+#ep-trends h3{font-size:20px;margin-top:24px;line-height:1.4}
+#ep-trends small{color:#465e70;font-size:14px}
+#ep-trends .ep-overline,#ep-caption{font-weight:750;color:#006862}
+#ep-caption{scroll-margin-top:85px}
+#ep-trends .ep-controls,#ep-trends .ep-heading{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+#ep-trends label{display:block;font-weight:650;font-size:14px;flex:1 1 176px;min-width:0}
+#ep-trends .ep-heading label{max-width:200px}
+#ep-trends :is(select,button){display:block;font:inherit;font-size:15px;color:inherit;padding:9px 11px;background:#fff;cursor:pointer;border:1px solid #a7bfcc;border-radius:9px;text-align:left;line-height:1.45}
+#ep-trends select{margin:4px 0 8px;width:100%;font-weight:500}
+#ep-trends .ep-comparison,#ep-rank{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:8px;margin:12px 0}
+#ep-trends button[aria-pressed=true],#ep-trends button:hover{background:#dfefef;border-color:#007972;box-shadow:inset 0 0 0 1px #007972}
+#ep-trends .ep-comparison button{display:grid;grid-template-columns:1fr auto;font-variant-numeric:tabular-nums;font-size:14px}
+#ep-trends .ep-comparison b{grid-column:1/-1;font-size:16px}
+#ep-trends .ep-up{color:#006b54}
+#ep-trends .ep-down{color:#a13b21}
+#ep-chart{background:white;min-width:0;margin-bottom:8px;border-radius:12px;overflow:hidden}
+#ep-chart svg{max-width:none}
+#ep-rank button{display:flex;justify-content:space-between;gap:4px}
+#ep-trends .ep-box,#ep-cases article{background:white;border-radius:12px;padding:15px;margin:12px 0}
+#ep-cases article{display:grid;grid-template-columns:30% 1fr;gap:16px;font-size:15px}
+#ep-cases article>div:first-child{color:#075e62}
+#ep-trends details{padding:10px 0;margin:10px 0;border:0;border-top:1px solid #c7d9df;background:transparent}
+#ep-trends summary{cursor:pointer;font-weight:650}
+#ep-trends a{color:#1058a2;text-decoration:underline}
+#ep-trends ul,#ep-trends .ep-scroll,#ep-rules{overflow:auto;max-height:300px}
+#ep-trends table{min-width:500px;width:100%;font-size:14px;border-collapse:collapse}
+#ep-trends :is(th,td){padding:5px 8px;border-bottom:1px solid #c7d9df;text-align:left}
+#ep-trends #ep-download{display:inline-block;margin:6px 0}
+#ep-trends code{white-space:normal;word-break:break-all}
+@media(max-width:650px){#ep-cases article{grid-template-columns:1fr;gap:10px}#ep-trends .ep-comparison,#ep-rank{grid-template-columns:1fr 1fr}#ep-trends .ep-comparison button,#ep-rank button{display:flex;flex-direction:column;gap:1px;font-size:13px;padding:8px}#ep-trends .ep-comparison b{font-size:14px}#ep-trends .ep-controls label{flex-basis:176px}}
