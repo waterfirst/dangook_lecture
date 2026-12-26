@@ -35,3 +35,19 @@
 @media(max-width:950px){body:not(.presentation-mode) .df-flow ol{grid-template-columns:1fr;gap:10px}body:not(.presentation-mode) .df-flow li a{display:grid;grid-template-columns:22px 26px minmax(90px,1fr) minmax(90px,1.2fr);gap:6px;text-align:left;padding:8px;border-top:1px solid #c9dcdf;border-left:3px solid var(--accent)}body:not(.presentation-mode) .df-flow li:not(:last-child)::after{top:auto;bottom:-7px;left:49%;transform:rotate(135deg);height:5px;width:5px}body:not(.presentation-mode) .df-flow a svg{width:23px;height:23px;margin:0}body:not(.presentation-mode) .df-joint{display:grid;justify-content:stretch;gap:4px;padding:12px 16px}body:not(.presentation-mode) .df-flow p.df-back{text-align:left}.df-lesson .df-focus{scroll-margin-top:12px}.df-lesson .sample-nav{position:relative}}
 @media(max-width:730px){.df-lesson .df-group{grid-template-columns:1fr}.df-lesson .df-group article{padding:12px}.df-lesson .df-group article p+p{margin-top:6px;padding-top:6px}}
 @media(max-width:380px){body:has(.slide.active[data-lesson="13-3"]) header #filter{max-width:100%;min-width:0}body:not(.presentation-mode) .df-flow li a{grid-template-columns:20px 20px 1fr 1fr;padding:6px 4px;gap:4px}body:not(.presentation-mode) .df-flow a strong{font-size:14px}}
+
+#chain-directory{scroll-margin-top:95px;border-top:1px solid #c6dedf;padding-top:18px}
+#chain-directory .chain-nav{margin:6px 0 14px}
+#chain-directory .chain-nav button{min-height:41px;line-height:1.35}
+#chain-directory .chain-nav button[aria-pressed=true]{background:#126b60;color:white}
+#chain-directory .chain-search{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin:10px 0 14px;font-size:15px}
+.chain-search input{font:inherit;border:1px solid #8cb3b8;border-radius:8px;padding:9px;min-width:0;max-width:100%;flex:1 1 190px}
+#chain-question{background:white;padding:12px 14px;border-left:4px solid #126b60;color:#164556;border-radius:6px}
+#chain-table th:first-child{width:24%}
+#chain-table th:nth-child(2){width:17%}
+#chain-table th:nth-child(3){width:24%}
+#chain-table th,#chain-table td{overflow-wrap:anywhere;white-space:normal}
+#chain-table small{margin-top:4px}
+@media screen{#chain-table tr[hidden],#chain-directory .chain-filters[hidden]{display:none!important}}
+@media(max-width:720px){#chain-table tbody th:first-child{width:100%}#chain-directory{scroll-margin-top:12px}}
+@media print{#chain-directory .chain-filters{display:none}#chain-table tr[hidden]{display:table-row!important}}
