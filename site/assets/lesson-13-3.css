@@ -1,0 +1,37 @@
+/* Shared product development diagram in lesson 13-3 and its first slide. */
+.df-flow{font-family:system-ui,"Malgun Gothic",sans-serif;word-break:keep-all;line-height:1.45;margin:16px 0;color:#103949}
+.df-flow ol{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:14px;list-style:none;margin:0;padding:0}
+.df-flow ol li{position:relative;margin:0;padding:0;min-width:0}
+.df-flow li:not(:last-child)::after{content:"";display:block;position:absolute;top:48%;right:-10px;width:6px;height:6px;border:solid #518094;border-width:2px 2px 0 0;transform:rotate(45deg)}
+.df-flow li a{--accent:#0b6e64;--tint:#edf9f5;display:flex;flex-direction:column;box-sizing:border-box;height:100%;align-items:center;text-align:center;gap:5px;padding:13px 2px 12px;border:1px solid #c9dcdf;border-top:3px solid var(--accent);border-radius:9px;background:var(--tint);color:var(--accent);text-decoration:none}
+.df-flow li:nth-child(n+3) a{--accent:#1b5e9e;--tint:#eff6ff}
+.df-flow li:nth-child(n+5) a{--accent:#654993;--tint:#f6f3ff}
+.df-flow li:last-child a{--accent:#0b6e64;--tint:#edf9f5}
+.df-flow li a:is(:hover,:focus-visible){outline:2px solid var(--accent);outline-offset:1px;background:white}
+.df-flow li a strong{color:#133849;font-size:15px;letter-spacing:-.04em;text-wrap:balance}
+.df-flow a span{font-size:12px;letter-spacing:-.04em;font-weight:650}
+.df-flow a .df-num{font-size:12px;letter-spacing:.06em;font-weight:800}
+.df-flow a svg{width:30px;height:30px;display:block;margin:1px 0 4px}
+.df-joint{display:flex;align-items:center;justify-content:space-around;gap:8px;flex-wrap:wrap;background:#f2f7fa;border-block:1px solid #bfd1dc;margin:13px 0 0;padding:12px 10px;font-size:14px;color:#23495e;font-weight:600}
+.df-joint strong{color:#09645a}
+.df-flow p.df-back{margin:0;padding:10px 5px;color:#13665e;font-size:14px;text-align:center;font-weight:650}
+.df-lesson .df-signal{margin:14px 0;background:#eef7f6;border-left:4px solid #13746b;padding:12px 16px;border-radius:6px;color:#123b44}
+.df-lesson .df-question{margin:12px 0 5px;font-size:clamp(17px,2.1vw,22px);font-weight:700;line-height:1.55;color:#143b50}
+.df-lesson .df-group{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
+.df-lesson .df-group article{border-radius:10px;padding:14px;border:1px solid #d1dfea;background:#f6fafe;word-break:keep-all}
+.df-lesson .df-group h3{font-size:18px;margin:0 0 6px;color:#174e77}
+.df-lesson .df-group p{margin:0;font-size:15px}
+.df-lesson .df-group article p+p{margin-top:10px;border-top:1px solid #ccdae2;padding-top:8px;color:#0d635a;font-weight:700}
+.df-lesson .df-focus{scroll-margin-top:96px}
+.df-lesson .df-focus:target h3,.df-lesson .df-focus:target h2{color:#075c55}
+.df-lesson .df-links{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:15px;font-weight:700;margin-top:10px}
+.df-lesson .df-title{font-size:21px;letter-spacing:-.03em;line-height:1.4;margin-top:20px}
+.df-lesson .df-along{font-weight:650;color:#165e58}
+.df-lesson .sample-nav{gap:6px;font-size:14px}
+.df-lesson .sample-nav button{padding:4px 9px}
+.df-lesson h2,.df-lesson .df-title,.df-lesson .df-question{word-break:keep-all;text-wrap:balance}
+.df-lesson #display-chain{margin-top:0}
+@media(min-width:801px){.presentation-mode .df-flow li a strong{font-size:19px}.presentation-mode .df-flow li a span,.presentation-mode .df-joint,.presentation-mode .df-flow p.df-back{font-size:16px}.presentation-mode .df-flow li a{padding:16px 4px}}
+@media(max-width:950px){body:not(.presentation-mode) .df-flow ol{grid-template-columns:1fr;gap:10px}body:not(.presentation-mode) .df-flow li a{display:grid;grid-template-columns:22px 26px minmax(90px,1fr) minmax(90px,1.2fr);gap:6px;text-align:left;padding:8px;border-top:1px solid #c9dcdf;border-left:3px solid var(--accent)}body:not(.presentation-mode) .df-flow li:not(:last-child)::after{top:auto;bottom:-7px;left:49%;transform:rotate(135deg);height:5px;width:5px}body:not(.presentation-mode) .df-flow a svg{width:23px;height:23px;margin:0}body:not(.presentation-mode) .df-joint{display:grid;justify-content:stretch;gap:4px;padding:12px 16px}body:not(.presentation-mode) .df-flow p.df-back{text-align:left}.df-lesson .df-focus{scroll-margin-top:12px}.df-lesson .sample-nav{position:relative}}
+@media(max-width:730px){.df-lesson .df-group{grid-template-columns:1fr}.df-lesson .df-group article{padding:12px}.df-lesson .df-group article p+p{margin-top:6px;padding-top:6px}}
+@media(max-width:380px){body:has(.slide.active[data-lesson="13-3"]) header #filter{max-width:100%;min-width:0}body:not(.presentation-mode) .df-flow li a{grid-template-columns:20px 20px 1fr 1fr;padding:6px 4px;gap:4px}body:not(.presentation-mode) .df-flow a strong{font-size:14px}}
